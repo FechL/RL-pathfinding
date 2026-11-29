@@ -30,3 +30,10 @@ class MaplessEnv(gym.Env):
 
     def step(self, action):
         return self._sim.step(action)
+
+    def state_dict(self):
+        return {'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state}
+
+    def load_state_dict(self,state):
+        self._sim.load_state_dict(state['simulator'])
+        self.np_random.bit_generator.state=state['rng']

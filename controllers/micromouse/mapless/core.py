@@ -204,6 +204,23 @@ class Simulator:
         self.raw_scan = self.geometry.scan(self.pose,self.config)
         return self.observation(), self.info()
 
+    def state_dict(self):
+        return {name: (value.tolist() if isinstance(value, np.ndarray) else value)
+                for name, value in ((key, getattr(self, key)) for key in
+                    ('pose','wheels','steps','path_length','episode_return','finished','raw_scan'))}
+
+    def load_state_dict(self, state):
+        required={'pose','wheels','steps','path_length','episode_return','finished','raw_scan'}
+        if set(state)!=required: raise ValueError('Invalid simulator checkpoint schema')
+        self.pose=np.asarray(state['pose'],dtype=float); self.wheels=np.asarray(state['wheels'],dtype=float)
+        self.steps=int(state['steps']); self.path_length=float(state['path_length'])
+        self.episode_return=float(state['episode_return']); self.finished=bool(state['finished'])
+        self.raw_scan=np.asarray(state['raw_scan'],dtype=np.float32)
+        if self.pose.shape!=(3,) or self.wheels.shape!=(2,) or self.raw_scan.shape!=(self.config.rays,):
+            raise ValueError('Invalid simulator checkpoint dimensions')
+        if not np.isfinite(self.pose).all() or not np.isfinite(self.wheels).all() or not np.isfinite(self.raw_scan).all():
+            raise ValueError('Nonfinite simulator checkpoint')
+
     def observation(self):
         c = self.config
         d,b = goal_relative(self.pose,self.goal)

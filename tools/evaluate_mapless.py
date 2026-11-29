@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Frozen policy evaluation on shared, pre-generated reset headings."""
+import argparse
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from stable_baselines3 import SAC
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'controllers/micromouse'))
+from mapless.env import MaplessEnv
+from mapless.q_agent import SparseQAgent
+from mapless.runtime import Jsonl, canonical_hash
+
+
+def evaluate(algo, checkpoint, headings, out, label):
+    env=MaplessEnv(); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl')
+    policy=SparseQAgent.load(checkpoint) if algo=='q_learning' else SAC.load(checkpoint,device='cpu')
+    totals=[]
+    for episode,heading in enumerate(headings):
+        obs,_=env.reset(seed=episode,options={'heading':float(heading)}); ret=0.; length=0; done=False
+        while not done:
+            if algo=='q_learning': action,qm=policy.act(obs,explore=False)
+            else: action,_=policy.predict(obs,deterministic=True); qm={}
+            nxt,reward,terminated,truncated,info=env.step(action); done=terminated or truncated
+            row={'algorithm':algo,'phase':'frozen_evaluation','checkpoint':str(checkpoint),'checkpoint_label':label,
+                'episode':episode,'episode_step':length+1,'global_step':None,'sim_time':info['simulation_time'],
+                'heading':float(heading),'pose':info['pose'],'goal':info['goal'],'distance':info['distance_to_goal'],
+                'bearing':info['relative_goal_bearing'],'lidar_raw':info['lidar_raw'],'observation':obs,
+                'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
+                'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],
+                'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
+                'terminated':terminated,'truncated':truncated,'termination_reason':info['termination_reason'],**qm}
+            steps.write(row); ret+=reward; length+=1; obs=nxt
+        summary={'algorithm':algo,'phase':'frozen_evaluation','checkpoint_label':label,'episode':episode,
+            'heading':float(heading),'steps':length,'return':ret,'success':bool(info['success']),
+            'collision':bool(info['collision']),'collision_count':int(info['collision_count']),
+            'termination_reason':info['termination_reason'],'path_length':float(info['path_length']),
+            'duration_simulated_seconds':float(info['simulation_time'])}
+        episodes.write(summary); totals.append(summary)
+    episodes.close(); steps.close(); env.close()
+    summary={'algorithm':algo,'checkpoint_label':label,'episodes':len(totals),
+        'successes':sum(x['success'] for x in totals),'success_rate':sum(x['success'] for x in totals)/len(totals),
+        'collision_episodes':sum(x['collision'] for x in totals),'mean_return':float(np.mean([x['return'] for x in totals])),
+        'mean_steps':float(np.mean([x['steps'] for x in totals])),'mean_path_length':float(np.mean([x['path_length'] for x in totals]))}
+    (out/f'{algo}_{label}_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('--q-checkpoint',required=True); p.add_argument('--sac-checkpoint',required=True)
+    p.add_argument('--output',required=True); p.add_argument('--study-id',default=time.strftime('study_%Y%m%d_%H%M%S'))
+    p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12)
+    a=p.parse_args(); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
+    headings=np.random.default_rng(a.headings_seed).uniform(-np.pi,np.pi,size=a.episodes).tolist()
+    manifest={'study_id':a.study_id,'headings_seed':a.headings_seed,'headings_radians':headings,
+        'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True}
+    (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    qs=evaluate('q_learning',a.q_checkpoint,headings,out,'matched')
+    ss=evaluate('sac',a.sac_checkpoint,headings,out,'matched')
+    (out/'paired_comparison.json').write_text(json.dumps({'reset_manifest':manifest,'q_learning':qs,'sac':ss},indent=2)+'\n')
+    return 0
+
+if __name__=='__main__': raise SystemExit(main())

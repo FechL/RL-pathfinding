@@ -12,13 +12,13 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 - [x] Audit world, geometry, LiDAR, motor constants and active dependency graph; document SYSTEM_ARCHITECTURE.md and MATHEMATICAL_MODEL.md. Original world hash verified; surrogate parameters distinguished from physical robot specs.
 - [x] Implement core transition kernel and Gymnasium Box adapter: goal-relative observation, differential-drive, collision, reset, reward, termination; no planner imports. Adapter integration pending below.
 - [x] Run core unit tests (6 passed), original-world reset test, 120-step random-action integrity check, static import audit and compileall. See docs/STAGE_B_VALIDATION.md. These are not training results.
-- [ ] Install dependencies locally, run `python -m pytest -q tests` with Gymnasium installed (expect no skipped tests), run Gymnasium `check_env` on actual maze in addition to fixture, inspect runtime dependency behavior; record actual outcomes. Resolve failures before Stage C. Webots physics remains a separate validation scope.
+- [x] Install declared test/training dependencies in `.venv`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 7 passed, 0 skipped, exit 0; actual-world Gymnasium `check_env` passed. Plain pytest first exposed an unrelated globally installed ROS plugin requiring PyYAML; disabling third-party plugin autoload isolated project tests. Gymnasium warns the physical Box bounds are asymmetric; bounds retained by protocol. Webots physics remains a separate validation scope.
 
 ## C. Q dan SAC
 - [ ] Sparse Q agent numerical keys, finite numeric candidates, epsilon/TD update, metrics dan safe resume. Catat precision dan action bank.
 - [ ] SAC dari awal, actor/twin critics, replay/entropy, frozen evaluation, checkpoint dengan replay/RNG/counters.
 - [ ] Telemetry per step, resource sampling, plot/video renderer dan validators. Uji frame mapping dan checkpoint.
-- [ ] Jalankan smoke kedua metode, verifikasi exact step accounting, shared environment, no planner; jangan campur smoke dengan final.
+- [x] Smoke Q dan SAC terpisah, termasuk SAC dengan gradient updates dan resume kedua metode; actual counters preserved (Q 110, SAC 30), shared MaplessEnv, no planner imports, and outputs separated under `output/mapless/smoke/`. Smoke is not final evidence.
 
 ## D. Freeze protocol dan training
 - [ ] Audit konfigurasi final; tulis config/hash, bounds, seed, success criterion, budget, hardware dan dependency. Gunakan batas pada EXPERIMENT_PROTOCOL; tidak perlu approval tambahan dalam batas yang dipilih saat user menjalankan Goal.
