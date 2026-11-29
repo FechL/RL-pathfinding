@@ -85,8 +85,8 @@ def main():
                 'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
                 'terminated':terminated,'truncated':truncated,'termination_reason':info['termination_reason'],
                 'state_key':qinfo['state_key'],'action_index':qinfo['action_index'],'epsilon':qinfo['epsilon'],
-                'new_state':qinfo['new_state'],'sparse_value_array_bytes':sum(v.nbytes for v in agent.table.values()),
-                'visit_array_bytes':sum(v.nbytes for v in agent.visits.values()),
+                'new_state':qinfo['new_state'],'sparse_value_array_bytes':len(agent.table)*len(agent.actions)*4,
+                'visit_array_bytes':len(agent.visits)*len(agent.actions)*4,
                 'q_before':update['q_before'],'q_after':update['q_after'],'td_error':update['td_error'],
                 'table_entries':update['table_entries'],'unique_states':update['unique_states'],
                 'unique_state_actions':update['unique_state_actions'],'state_action_visits':qinfo['state_action_visits']})

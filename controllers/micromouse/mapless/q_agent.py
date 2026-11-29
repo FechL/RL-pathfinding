@@ -30,7 +30,7 @@ class SparseQAgent:
         self.action_bank_sha256 = hashlib.sha256(self.actions.tobytes()).hexdigest()
         self.table: dict[tuple[float, ...], np.ndarray] = {}
         self.visits: dict[tuple[float, ...], np.ndarray] = {}
-        self.steps = 0
+        self.steps = 0; self.unique_state_actions = 0
 
     def key(self, observation):
         obs = np.asarray(observation, np.float32)
@@ -48,6 +48,7 @@ class SparseQAgent:
         epsilon = self.epsilon()
         index = int(self.rng.integers(len(self.actions))) if explore and self.rng.random() < epsilon else int(self.rng.choice(np.flatnonzero(q == q.max())))
         visits = self.visits.setdefault(key, np.zeros(len(self.actions), dtype=np.uint32))
+        if visits[index] == 0: self.unique_state_actions += 1
         visits[index] += 1
         return self.actions[index].copy(), {'state_key': key, 'action_index': index,
             'epsilon': epsilon, 'q_before': float(q[index]), 'state_action_visits': int(visits[index]),
@@ -65,8 +66,8 @@ class SparseQAgent:
         td = target-old; q[action_index] = old+self.alpha*td
         self.steps += 1
         return {'q_before': old, 'q_after': float(q[action_index]), 'td_error': td,
-                'table_entries': sum(len(row) for row in self.table.values()),
-                'unique_states': len(self.table), 'unique_state_actions': int(sum(np.count_nonzero(v) for v in self.visits.values())),
+                'table_entries': len(self.table)*len(self.actions),
+                'unique_states': len(self.table), 'unique_state_actions': self.unique_state_actions,
                 'epsilon': self.epsilon()}
 
     def save(self, path):
@@ -76,6 +77,7 @@ class SparseQAgent:
             'epsilon_end': self.epsilon_end, 'epsilon_decay_steps': self.epsilon_decay_steps,
             'initial_q': self.initial_q, 'actions': self.actions, 'action_bank_sha256': self.action_bank_sha256,
             'table': self.table, 'visits': self.visits, 'steps': self.steps,
+            'unique_state_actions':self.unique_state_actions,
             'rng_state': self.rng.bit_generator.state}
         with path.open('wb') as f: pickle.dump(payload, f, protocol=5)
         return path
@@ -89,6 +91,7 @@ class SparseQAgent:
             epsilon_decay_steps=p['epsilon_decay_steps'], initial_q=p['initial_q'])
         a.actions = p['actions']; a.action_bank_sha256 = p['action_bank_sha256']
         a.table, a.visits, a.steps = p['table'], p['visits'], p['steps']
+        a.unique_state_actions=p.get('unique_state_actions',int(sum(np.count_nonzero(v) for v in a.visits.values())))
         a.rng.bit_generator.state = p['rng_state']
         if hashlib.sha256(a.actions.tobytes()).hexdigest() != a.action_bank_sha256:
             raise ValueError('Q checkpoint action-bank hash mismatch')
