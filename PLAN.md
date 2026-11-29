@@ -73,3 +73,9 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] Freeze v7 training reset mixture: 75% route-aligned start headings with ±30° jitter, 25% uniformly random. Frozen benchmark and held-out evaluation continue to use explicit uniformly random headings.
 - [x] Tests: 15 passed; curriculum reset and explicit-heading bypass tests pass. Fresh v7 SAC training/evaluation pending.
 - [ ] Run v7 to 200k and evaluate frozen benchmark plus held-out headings.
+
+
+## Recovery v7/v8 waypoint feedback — 30 November 2026
+- [x] v7 stopped at checkpoint 60k after 60,472 telemetry rows: 410 episode endings, 398 collisions, 12 timeouts, 0 successes. Route-aligned reset mixture and richer observations still stalled at waypoint 7.
+- [x] Freeze v8 with an additional reward of +2 per physical A* waypoint advance; action selection remains SAC continuous motor control. Tests: 16 passed, 0 skipped.
+- [ ] Train fresh v8 SAC to 200k and evaluate on benchmark and held-out random headings.

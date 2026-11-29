@@ -72,9 +72,16 @@ class MaplessEnv(gym.Env):
 
     def step(self, action):
         target=self.route.waypoint if self.route else None
+        waypoint_index_before=self.route.waypoint_index if self.route else 0
         obs,reward,terminated,truncated,info=self._sim.step(action,progress_target=target)
         if self.route:
             self.route.advance(self._sim.pose[:2]); obs=self._route_observation(obs)
+            waypoint_count=self.route.waypoint_index-waypoint_index_before
+            waypoint_bonus=waypoint_count*self._sim.config.waypoint_progress_bonus
+            reward+=waypoint_bonus
+            self._sim.episode_return+=waypoint_bonus
+            info['reward_components']['waypoint_progress']=waypoint_bonus
+            info['episode_return']=self._sim.episode_return
             subgoal_d,subgoal_b=goal_relative(self._sim.pose,self.route.waypoint)
             info.update(navigation='astar',route_waypoint_index=self.route.waypoint_index,
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,

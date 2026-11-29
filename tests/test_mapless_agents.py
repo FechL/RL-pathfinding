@@ -116,3 +116,18 @@ def test_training_heading_curriculum_and_explicit_evaluation_heading():
     _,info=env.reset(seed=92,options={'heading':explicit})
     assert info['pose'][2]==pytest.approx(explicit)
     env.close()
+
+
+def test_astar_waypoint_progress_bonus_rewards_route_advance():
+    from mapless.core import Config
+    env=MaplessEnv(config=Config(waypoint_progress_bonus=2.),navigation='astar')
+    env.reset(seed=17,options={'heading':0.})
+    env._sim.pose[:2]=env.route.waypoint
+    env._sim.raw_scan=env._sim.geometry.scan(env._sim.pose,env._sim.config)
+    _,reward,terminated,truncated,info=env.step(np.array([0.,0.],np.float32))
+    assert not terminated and not truncated
+    assert info['route_waypoint_index']==2
+    assert info['reward_components']['waypoint_progress']==pytest.approx(2.)
+    assert reward==pytest.approx(sum(info['reward_components'].values()))
+    assert info['episode_return']==pytest.approx(reward)
+    env.close()

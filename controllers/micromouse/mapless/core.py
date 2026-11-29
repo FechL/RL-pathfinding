@@ -25,6 +25,7 @@ class Config:
     goal_tolerance: float = .09
     progress_weight: float = 4.
     heading_alignment_weight: float = 0.
+    waypoint_progress_bonus: float = 0.
     clearance_weight: float = .45
     safe_distance: float = .24
     time_cost: float = .025  # per nominal decision
@@ -45,7 +46,8 @@ class Config:
             if not math.isclose(interval, round(interval), abs_tol=1e-8) or interval < 1:
                 raise ValueError('Time intervals must be integer multiples')
         if not all(math.isfinite(x) and x >= 0 for x in (self.progress_weight,
-                   self.heading_alignment_weight,self.clearance_weight,self.time_cost,self.goal_bonus)) or not (
+                   self.heading_alignment_weight,self.waypoint_progress_bonus,self.clearance_weight,
+                   self.time_cost,self.goal_bonus)) or not (
                    math.isfinite(self.collision_penalty) and self.collision_penalty <= 0):
             raise ValueError('Invalid reward coefficients')
 

@@ -1,0 +1,38 @@
+{
+  "run_id": "astar_sac_seed42_v7_curriculum200k",
+  "status": "partial_stopped_at_checkpoint",
+  "stop_reason": "Stopped at checkpoint 60k after curriculum and shaping still left route-index stalls/timeouts; v8 adds direct waypoint-advance reward to the same navigation objective.",
+  "telemetry_complete_rows": 60472,
+  "telemetry_first_step": 1,
+  "telemetry_last_step": 60472,
+  "last_complete_checkpoint": "checkpoints/sac_00060000.zip",
+  "checkpoint_global_step": 60000,
+  "termination_events_observed": 410,
+  "success_events_observed": 0,
+  "collision_events_observed": 398,
+  "timeout_events_observed": 12,
+  "telemetry_shards": [
+    {
+      "file": "steps_partial_shard_01.jsonl.gz",
+      "rows": 25000,
+      "first_global_step": 1,
+      "last_global_step": 25000,
+      "bytes": 40531778
+    },
+    {
+      "file": "steps_partial_shard_02.jsonl.gz",
+      "rows": 25000,
+      "first_global_step": 25001,
+      "last_global_step": 50000,
+      "bytes": 40629715
+    },
+    {
+      "file": "steps_partial_shard_03.jsonl.gz",
+      "rows": 10472,
+      "first_global_step": 50001,
+      "last_global_step": 60472,
+      "bytes": 17010231
+    }
+  ],
+  "original_incomplete_gzip_preserved_locally": true
+}
