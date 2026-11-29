@@ -1,0 +1,8670 @@
+{
+  "video": "continuous_action_comparison.mp4",
+  "description": "Actual SAC executed continuous actions, sampled every 250 decisions and episode endings",
+  "frame_count": 1082,
+  "fps": 24,
+  "duration_seconds": 45.083333333333336,
+  "frame_mapping": [
+    {
+      "frame": 0,
+      "run": "SAC matched",
+      "global_step": 5,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 1,
+      "run": "SAC matched",
+      "global_step": 25,
+      "episode": null,
+      "episode_step": 20,
+      "heading": null
+    },
+    {
+      "frame": 2,
+      "run": "SAC matched",
+      "global_step": 32,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 3,
+      "run": "SAC matched",
+      "global_step": 41,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 4,
+      "run": "SAC matched",
+      "global_step": 51,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 5,
+      "run": "SAC matched",
+      "global_step": 61,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 6,
+      "run": "SAC matched",
+      "global_step": 70,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 7,
+      "run": "SAC matched",
+      "global_step": 75,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 8,
+      "run": "SAC matched",
+      "global_step": 85,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 9,
+      "run": "SAC matched",
+      "global_step": 110,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 10,
+      "run": "SAC matched",
+      "global_step": 149,
+      "episode": null,
+      "episode_step": 39,
+      "heading": null
+    },
+    {
+      "frame": 11,
+      "run": "SAC matched",
+      "global_step": 156,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 12,
+      "run": "SAC matched",
+      "global_step": 163,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 13,
+      "run": "SAC matched",
+      "global_step": 168,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 14,
+      "run": "SAC matched",
+      "global_step": 177,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 15,
+      "run": "SAC matched",
+      "global_step": 183,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 16,
+      "run": "SAC matched",
+      "global_step": 193,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 17,
+      "run": "SAC matched",
+      "global_step": 203,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 18,
+      "run": "SAC matched",
+      "global_step": 217,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 19,
+      "run": "SAC matched",
+      "global_step": 231,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 20,
+      "run": "SAC matched",
+      "global_step": 237,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 21,
+      "run": "SAC matched",
+      "global_step": 246,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 22,
+      "run": "SAC matched",
+      "global_step": 250,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 23,
+      "run": "SAC matched",
+      "global_step": 252,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 24,
+      "run": "SAC matched",
+      "global_step": 265,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 25,
+      "run": "SAC matched",
+      "global_step": 272,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 26,
+      "run": "SAC matched",
+      "global_step": 283,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 27,
+      "run": "SAC matched",
+      "global_step": 328,
+      "episode": null,
+      "episode_step": 45,
+      "heading": null
+    },
+    {
+      "frame": 28,
+      "run": "SAC matched",
+      "global_step": 336,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 29,
+      "run": "SAC matched",
+      "global_step": 346,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 30,
+      "run": "SAC matched",
+      "global_step": 353,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 31,
+      "run": "SAC matched",
+      "global_step": 358,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 32,
+      "run": "SAC matched",
+      "global_step": 373,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 33,
+      "run": "SAC matched",
+      "global_step": 383,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 34,
+      "run": "SAC matched",
+      "global_step": 404,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 35,
+      "run": "SAC matched",
+      "global_step": 429,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 36,
+      "run": "SAC matched",
+      "global_step": 436,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 37,
+      "run": "SAC matched",
+      "global_step": 443,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 38,
+      "run": "SAC matched",
+      "global_step": 472,
+      "episode": null,
+      "episode_step": 29,
+      "heading": null
+    },
+    {
+      "frame": 39,
+      "run": "SAC matched",
+      "global_step": 479,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 40,
+      "run": "SAC matched",
+      "global_step": 500,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 41,
+      "run": "SAC matched",
+      "global_step": 507,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 42,
+      "run": "SAC matched",
+      "global_step": 522,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 43,
+      "run": "SAC matched",
+      "global_step": 530,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 44,
+      "run": "SAC matched",
+      "global_step": 537,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 45,
+      "run": "SAC matched",
+      "global_step": 543,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 46,
+      "run": "SAC matched",
+      "global_step": 551,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 47,
+      "run": "SAC matched",
+      "global_step": 559,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 48,
+      "run": "SAC matched",
+      "global_step": 589,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 49,
+      "run": "SAC matched",
+      "global_step": 598,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 50,
+      "run": "SAC matched",
+      "global_step": 604,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 51,
+      "run": "SAC matched",
+      "global_step": 615,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 52,
+      "run": "SAC matched",
+      "global_step": 626,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 53,
+      "run": "SAC matched",
+      "global_step": 637,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 54,
+      "run": "SAC matched",
+      "global_step": 644,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 55,
+      "run": "SAC matched",
+      "global_step": 652,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 56,
+      "run": "SAC matched",
+      "global_step": 660,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 57,
+      "run": "SAC matched",
+      "global_step": 668,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 58,
+      "run": "SAC matched",
+      "global_step": 683,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 59,
+      "run": "SAC matched",
+      "global_step": 694,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 60,
+      "run": "SAC matched",
+      "global_step": 701,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 61,
+      "run": "SAC matched",
+      "global_step": 707,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 62,
+      "run": "SAC matched",
+      "global_step": 713,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 63,
+      "run": "SAC matched",
+      "global_step": 727,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 64,
+      "run": "SAC matched",
+      "global_step": 743,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 65,
+      "run": "SAC matched",
+      "global_step": 748,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 66,
+      "run": "SAC matched",
+      "global_step": 750,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 67,
+      "run": "SAC matched",
+      "global_step": 754,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 68,
+      "run": "SAC matched",
+      "global_step": 806,
+      "episode": null,
+      "episode_step": 52,
+      "heading": null
+    },
+    {
+      "frame": 69,
+      "run": "SAC matched",
+      "global_step": 832,
+      "episode": null,
+      "episode_step": 26,
+      "heading": null
+    },
+    {
+      "frame": 70,
+      "run": "SAC matched",
+      "global_step": 839,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 71,
+      "run": "SAC matched",
+      "global_step": 845,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 72,
+      "run": "SAC matched",
+      "global_step": 856,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 73,
+      "run": "SAC matched",
+      "global_step": 864,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 74,
+      "run": "SAC matched",
+      "global_step": 871,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 75,
+      "run": "SAC matched",
+      "global_step": 878,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 76,
+      "run": "SAC matched",
+      "global_step": 886,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 77,
+      "run": "SAC matched",
+      "global_step": 896,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 78,
+      "run": "SAC matched",
+      "global_step": 904,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 79,
+      "run": "SAC matched",
+      "global_step": 911,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 80,
+      "run": "SAC matched",
+      "global_step": 917,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 81,
+      "run": "SAC matched",
+      "global_step": 929,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 82,
+      "run": "SAC matched",
+      "global_step": 934,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 83,
+      "run": "SAC matched",
+      "global_step": 939,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 84,
+      "run": "SAC matched",
+      "global_step": 952,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 85,
+      "run": "SAC matched",
+      "global_step": 958,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 86,
+      "run": "SAC matched",
+      "global_step": 967,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 87,
+      "run": "SAC matched",
+      "global_step": 977,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 88,
+      "run": "SAC matched",
+      "global_step": 984,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 89,
+      "run": "SAC matched",
+      "global_step": 990,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 90,
+      "run": "SAC matched",
+      "global_step": 1000,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 91,
+      "run": "SAC matched",
+      "global_step": 1009,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 92,
+      "run": "SAC matched",
+      "global_step": 1019,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 93,
+      "run": "SAC matched",
+      "global_step": 1030,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 94,
+      "run": "SAC matched",
+      "global_step": 1039,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 95,
+      "run": "SAC matched",
+      "global_step": 1098,
+      "episode": null,
+      "episode_step": 59,
+      "heading": null
+    },
+    {
+      "frame": 96,
+      "run": "SAC matched",
+      "global_step": 1115,
+      "episode": null,
+      "episode_step": 17,
+      "heading": null
+    },
+    {
+      "frame": 97,
+      "run": "SAC matched",
+      "global_step": 1148,
+      "episode": null,
+      "episode_step": 33,
+      "heading": null
+    },
+    {
+      "frame": 98,
+      "run": "SAC matched",
+      "global_step": 1156,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 99,
+      "run": "SAC matched",
+      "global_step": 1183,
+      "episode": null,
+      "episode_step": 27,
+      "heading": null
+    },
+    {
+      "frame": 100,
+      "run": "SAC matched",
+      "global_step": 1192,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 101,
+      "run": "SAC matched",
+      "global_step": 1201,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 102,
+      "run": "SAC matched",
+      "global_step": 1209,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 103,
+      "run": "SAC matched",
+      "global_step": 1217,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 104,
+      "run": "SAC matched",
+      "global_step": 1225,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 105,
+      "run": "SAC matched",
+      "global_step": 1230,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 106,
+      "run": "SAC matched",
+      "global_step": 1238,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 107,
+      "run": "SAC matched",
+      "global_step": 1247,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 108,
+      "run": "SAC matched",
+      "global_step": 1250,
+      "episode": null,
+      "episode_step": 3,
+      "heading": null
+    },
+    {
+      "frame": 109,
+      "run": "SAC matched",
+      "global_step": 1252,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 110,
+      "run": "SAC matched",
+      "global_step": 1261,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 111,
+      "run": "SAC matched",
+      "global_step": 1276,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 112,
+      "run": "SAC matched",
+      "global_step": 1284,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 113,
+      "run": "SAC matched",
+      "global_step": 1296,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 114,
+      "run": "SAC matched",
+      "global_step": 1306,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 115,
+      "run": "SAC matched",
+      "global_step": 1316,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 116,
+      "run": "SAC matched",
+      "global_step": 1322,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 117,
+      "run": "SAC matched",
+      "global_step": 1375,
+      "episode": null,
+      "episode_step": 53,
+      "heading": null
+    },
+    {
+      "frame": 118,
+      "run": "SAC matched",
+      "global_step": 1381,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 119,
+      "run": "SAC matched",
+      "global_step": 1389,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 120,
+      "run": "SAC matched",
+      "global_step": 1396,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 121,
+      "run": "SAC matched",
+      "global_step": 1401,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 122,
+      "run": "SAC matched",
+      "global_step": 1413,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 123,
+      "run": "SAC matched",
+      "global_step": 1425,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 124,
+      "run": "SAC matched",
+      "global_step": 1431,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 125,
+      "run": "SAC matched",
+      "global_step": 1448,
+      "episode": null,
+      "episode_step": 17,
+      "heading": null
+    },
+    {
+      "frame": 126,
+      "run": "SAC matched",
+      "global_step": 1455,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 127,
+      "run": "SAC matched",
+      "global_step": 1466,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 128,
+      "run": "SAC matched",
+      "global_step": 1475,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 129,
+      "run": "SAC matched",
+      "global_step": 1488,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 130,
+      "run": "SAC matched",
+      "global_step": 1500,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 131,
+      "run": "SAC matched",
+      "global_step": 1507,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 132,
+      "run": "SAC matched",
+      "global_step": 1516,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 133,
+      "run": "SAC matched",
+      "global_step": 1525,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 134,
+      "run": "SAC matched",
+      "global_step": 1533,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 135,
+      "run": "SAC matched",
+      "global_step": 1541,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 136,
+      "run": "SAC matched",
+      "global_step": 1547,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 137,
+      "run": "SAC matched",
+      "global_step": 1553,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 138,
+      "run": "SAC matched",
+      "global_step": 1564,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 139,
+      "run": "SAC matched",
+      "global_step": 1573,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 140,
+      "run": "SAC matched",
+      "global_step": 1603,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 141,
+      "run": "SAC matched",
+      "global_step": 1614,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 142,
+      "run": "SAC matched",
+      "global_step": 1621,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 143,
+      "run": "SAC matched",
+      "global_step": 1652,
+      "episode": null,
+      "episode_step": 31,
+      "heading": null
+    },
+    {
+      "frame": 144,
+      "run": "SAC matched",
+      "global_step": 1659,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 145,
+      "run": "SAC matched",
+      "global_step": 1670,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 146,
+      "run": "SAC matched",
+      "global_step": 1689,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 147,
+      "run": "SAC matched",
+      "global_step": 1698,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 148,
+      "run": "SAC matched",
+      "global_step": 1706,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 149,
+      "run": "SAC matched",
+      "global_step": 1718,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 150,
+      "run": "SAC matched",
+      "global_step": 1743,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 151,
+      "run": "SAC matched",
+      "global_step": 1750,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 152,
+      "run": "SAC matched",
+      "global_step": 1772,
+      "episode": null,
+      "episode_step": 22,
+      "heading": null
+    },
+    {
+      "frame": 153,
+      "run": "SAC matched",
+      "global_step": 1781,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 154,
+      "run": "SAC matched",
+      "global_step": 1790,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 155,
+      "run": "SAC matched",
+      "global_step": 1797,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 156,
+      "run": "SAC matched",
+      "global_step": 1805,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 157,
+      "run": "SAC matched",
+      "global_step": 1813,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 158,
+      "run": "SAC matched",
+      "global_step": 1820,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 159,
+      "run": "SAC matched",
+      "global_step": 1835,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 160,
+      "run": "SAC matched",
+      "global_step": 1845,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 161,
+      "run": "SAC matched",
+      "global_step": 1856,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 162,
+      "run": "SAC matched",
+      "global_step": 1862,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 163,
+      "run": "SAC matched",
+      "global_step": 1866,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 164,
+      "run": "SAC matched",
+      "global_step": 1873,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 165,
+      "run": "SAC matched",
+      "global_step": 1881,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 166,
+      "run": "SAC matched",
+      "global_step": 1889,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 167,
+      "run": "SAC matched",
+      "global_step": 1898,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 168,
+      "run": "SAC matched",
+      "global_step": 1910,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 169,
+      "run": "SAC matched",
+      "global_step": 1916,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 170,
+      "run": "SAC matched",
+      "global_step": 1934,
+      "episode": null,
+      "episode_step": 18,
+      "heading": null
+    },
+    {
+      "frame": 171,
+      "run": "SAC matched",
+      "global_step": 1943,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 172,
+      "run": "SAC matched",
+      "global_step": 1949,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 173,
+      "run": "SAC matched",
+      "global_step": 1957,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 174,
+      "run": "SAC matched",
+      "global_step": 1971,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 175,
+      "run": "SAC matched",
+      "global_step": 1979,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 176,
+      "run": "SAC matched",
+      "global_step": 1992,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 177,
+      "run": "SAC matched",
+      "global_step": 2000,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 178,
+      "run": "SAC matched",
+      "global_step": 2005,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 179,
+      "run": "SAC matched",
+      "global_step": 2014,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 180,
+      "run": "SAC matched",
+      "global_step": 2024,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 181,
+      "run": "SAC matched",
+      "global_step": 2031,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 182,
+      "run": "SAC matched",
+      "global_step": 2042,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 183,
+      "run": "SAC matched",
+      "global_step": 2072,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 184,
+      "run": "SAC matched",
+      "global_step": 2081,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 185,
+      "run": "SAC matched",
+      "global_step": 2087,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 186,
+      "run": "SAC matched",
+      "global_step": 2092,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 187,
+      "run": "SAC matched",
+      "global_step": 2105,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 188,
+      "run": "SAC matched",
+      "global_step": 2110,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 189,
+      "run": "SAC matched",
+      "global_step": 2120,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 190,
+      "run": "SAC matched",
+      "global_step": 2127,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 191,
+      "run": "SAC matched",
+      "global_step": 2132,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 192,
+      "run": "SAC matched",
+      "global_step": 2137,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 193,
+      "run": "SAC matched",
+      "global_step": 2145,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 194,
+      "run": "SAC matched",
+      "global_step": 2154,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 195,
+      "run": "SAC matched",
+      "global_step": 2161,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 196,
+      "run": "SAC matched",
+      "global_step": 2173,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 197,
+      "run": "SAC matched",
+      "global_step": 2179,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 198,
+      "run": "SAC matched",
+      "global_step": 2188,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 199,
+      "run": "SAC matched",
+      "global_step": 2195,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 200,
+      "run": "SAC matched",
+      "global_step": 2205,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 201,
+      "run": "SAC matched",
+      "global_step": 2214,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 202,
+      "run": "SAC matched",
+      "global_step": 2225,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 203,
+      "run": "SAC matched",
+      "global_step": 2234,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 204,
+      "run": "SAC matched",
+      "global_step": 2239,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 205,
+      "run": "SAC matched",
+      "global_step": 2245,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 206,
+      "run": "SAC matched",
+      "global_step": 2250,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 207,
+      "run": "SAC matched",
+      "global_step": 2253,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 208,
+      "run": "SAC matched",
+      "global_step": 2258,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 209,
+      "run": "SAC matched",
+      "global_step": 2265,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 210,
+      "run": "SAC matched",
+      "global_step": 2276,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 211,
+      "run": "SAC matched",
+      "global_step": 2286,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 212,
+      "run": "SAC matched",
+      "global_step": 2293,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 213,
+      "run": "SAC matched",
+      "global_step": 2301,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 214,
+      "run": "SAC matched",
+      "global_step": 2308,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 215,
+      "run": "SAC matched",
+      "global_step": 2316,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 216,
+      "run": "SAC matched",
+      "global_step": 2326,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 217,
+      "run": "SAC matched",
+      "global_step": 2338,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 218,
+      "run": "SAC matched",
+      "global_step": 2345,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 219,
+      "run": "SAC matched",
+      "global_step": 2355,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 220,
+      "run": "SAC matched",
+      "global_step": 2363,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 221,
+      "run": "SAC matched",
+      "global_step": 2369,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 222,
+      "run": "SAC matched",
+      "global_step": 2379,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 223,
+      "run": "SAC matched",
+      "global_step": 2385,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 224,
+      "run": "SAC matched",
+      "global_step": 2396,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 225,
+      "run": "SAC matched",
+      "global_step": 2406,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 226,
+      "run": "SAC matched",
+      "global_step": 2414,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 227,
+      "run": "SAC matched",
+      "global_step": 2438,
+      "episode": null,
+      "episode_step": 24,
+      "heading": null
+    },
+    {
+      "frame": 228,
+      "run": "SAC matched",
+      "global_step": 2449,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 229,
+      "run": "SAC matched",
+      "global_step": 2490,
+      "episode": null,
+      "episode_step": 41,
+      "heading": null
+    },
+    {
+      "frame": 230,
+      "run": "SAC matched",
+      "global_step": 2500,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 231,
+      "run": "SAC matched",
+      "global_step": 2516,
+      "episode": null,
+      "episode_step": 26,
+      "heading": null
+    },
+    {
+      "frame": 232,
+      "run": "SAC matched",
+      "global_step": 2525,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 233,
+      "run": "SAC matched",
+      "global_step": 2534,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 234,
+      "run": "SAC matched",
+      "global_step": 2543,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 235,
+      "run": "SAC matched",
+      "global_step": 2549,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 236,
+      "run": "SAC matched",
+      "global_step": 2561,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 237,
+      "run": "SAC matched",
+      "global_step": 2575,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 238,
+      "run": "SAC matched",
+      "global_step": 2584,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 239,
+      "run": "SAC matched",
+      "global_step": 2595,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 240,
+      "run": "SAC matched",
+      "global_step": 2616,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 241,
+      "run": "SAC matched",
+      "global_step": 2626,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 242,
+      "run": "SAC matched",
+      "global_step": 2633,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 243,
+      "run": "SAC matched",
+      "global_step": 2639,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 244,
+      "run": "SAC matched",
+      "global_step": 2644,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 245,
+      "run": "SAC matched",
+      "global_step": 2663,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 246,
+      "run": "SAC matched",
+      "global_step": 2669,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 247,
+      "run": "SAC matched",
+      "global_step": 2676,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 248,
+      "run": "SAC matched",
+      "global_step": 2683,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 249,
+      "run": "SAC matched",
+      "global_step": 2694,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 250,
+      "run": "SAC matched",
+      "global_step": 2700,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 251,
+      "run": "SAC matched",
+      "global_step": 2709,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 252,
+      "run": "SAC matched",
+      "global_step": 2724,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 253,
+      "run": "SAC matched",
+      "global_step": 2747,
+      "episode": null,
+      "episode_step": 23,
+      "heading": null
+    },
+    {
+      "frame": 254,
+      "run": "SAC matched",
+      "global_step": 2750,
+      "episode": null,
+      "episode_step": 3,
+      "heading": null
+    },
+    {
+      "frame": 255,
+      "run": "SAC matched",
+      "global_step": 2754,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 256,
+      "run": "SAC matched",
+      "global_step": 2765,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 257,
+      "run": "SAC matched",
+      "global_step": 2778,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 258,
+      "run": "SAC matched",
+      "global_step": 2784,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 259,
+      "run": "SAC matched",
+      "global_step": 2836,
+      "episode": null,
+      "episode_step": 52,
+      "heading": null
+    },
+    {
+      "frame": 260,
+      "run": "SAC matched",
+      "global_step": 2842,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 261,
+      "run": "SAC matched",
+      "global_step": 2849,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 262,
+      "run": "SAC matched",
+      "global_step": 2858,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 263,
+      "run": "SAC matched",
+      "global_step": 2865,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 264,
+      "run": "SAC matched",
+      "global_step": 2891,
+      "episode": null,
+      "episode_step": 26,
+      "heading": null
+    },
+    {
+      "frame": 265,
+      "run": "SAC matched",
+      "global_step": 2897,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 266,
+      "run": "SAC matched",
+      "global_step": 2904,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 267,
+      "run": "SAC matched",
+      "global_step": 2914,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 268,
+      "run": "SAC matched",
+      "global_step": 2921,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 269,
+      "run": "SAC matched",
+      "global_step": 2928,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 270,
+      "run": "SAC matched",
+      "global_step": 2935,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 271,
+      "run": "SAC matched",
+      "global_step": 2942,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 272,
+      "run": "SAC matched",
+      "global_step": 2950,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 273,
+      "run": "SAC matched",
+      "global_step": 2959,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 274,
+      "run": "SAC matched",
+      "global_step": 2965,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 275,
+      "run": "SAC matched",
+      "global_step": 2977,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 276,
+      "run": "SAC matched",
+      "global_step": 2985,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 277,
+      "run": "SAC matched",
+      "global_step": 2993,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 278,
+      "run": "SAC matched",
+      "global_step": 3000,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 279,
+      "run": "SAC matched",
+      "global_step": 3001,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 280,
+      "run": "SAC matched",
+      "global_step": 3010,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 281,
+      "run": "SAC matched",
+      "global_step": 3020,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 282,
+      "run": "SAC matched",
+      "global_step": 3030,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 283,
+      "run": "SAC matched",
+      "global_step": 3039,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 284,
+      "run": "SAC matched",
+      "global_step": 3071,
+      "episode": null,
+      "episode_step": 32,
+      "heading": null
+    },
+    {
+      "frame": 285,
+      "run": "SAC matched",
+      "global_step": 3076,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 286,
+      "run": "SAC matched",
+      "global_step": 3084,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 287,
+      "run": "SAC matched",
+      "global_step": 3094,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 288,
+      "run": "SAC matched",
+      "global_step": 3115,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 289,
+      "run": "SAC matched",
+      "global_step": 3120,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 290,
+      "run": "SAC matched",
+      "global_step": 3127,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 291,
+      "run": "SAC matched",
+      "global_step": 3134,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 292,
+      "run": "SAC matched",
+      "global_step": 3143,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 293,
+      "run": "SAC matched",
+      "global_step": 3168,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 294,
+      "run": "SAC matched",
+      "global_step": 3175,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 295,
+      "run": "SAC matched",
+      "global_step": 3183,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 296,
+      "run": "SAC matched",
+      "global_step": 3195,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 297,
+      "run": "SAC matched",
+      "global_step": 3205,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 298,
+      "run": "SAC matched",
+      "global_step": 3221,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 299,
+      "run": "SAC matched",
+      "global_step": 3235,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 300,
+      "run": "SAC matched",
+      "global_step": 3242,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 301,
+      "run": "SAC matched",
+      "global_step": 3250,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 302,
+      "run": "SAC matched",
+      "global_step": 3251,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 303,
+      "run": "SAC matched",
+      "global_step": 3257,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 304,
+      "run": "SAC matched",
+      "global_step": 3267,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 305,
+      "run": "SAC matched",
+      "global_step": 3276,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 306,
+      "run": "SAC matched",
+      "global_step": 3281,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 307,
+      "run": "SAC matched",
+      "global_step": 3288,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 308,
+      "run": "SAC matched",
+      "global_step": 3294,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 309,
+      "run": "SAC matched",
+      "global_step": 3302,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 310,
+      "run": "SAC matched",
+      "global_step": 3308,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 311,
+      "run": "SAC matched",
+      "global_step": 3317,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 312,
+      "run": "SAC matched",
+      "global_step": 3324,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 313,
+      "run": "SAC matched",
+      "global_step": 3331,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 314,
+      "run": "SAC matched",
+      "global_step": 3341,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 315,
+      "run": "SAC matched",
+      "global_step": 3377,
+      "episode": null,
+      "episode_step": 36,
+      "heading": null
+    },
+    {
+      "frame": 316,
+      "run": "SAC matched",
+      "global_step": 3384,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 317,
+      "run": "SAC matched",
+      "global_step": 3420,
+      "episode": null,
+      "episode_step": 36,
+      "heading": null
+    },
+    {
+      "frame": 318,
+      "run": "SAC matched",
+      "global_step": 3433,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 319,
+      "run": "SAC matched",
+      "global_step": 3445,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 320,
+      "run": "SAC matched",
+      "global_step": 3455,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 321,
+      "run": "SAC matched",
+      "global_step": 3462,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 322,
+      "run": "SAC matched",
+      "global_step": 3473,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 323,
+      "run": "SAC matched",
+      "global_step": 3489,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 324,
+      "run": "SAC matched",
+      "global_step": 3498,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 325,
+      "run": "SAC matched",
+      "global_step": 3500,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 326,
+      "run": "SAC matched",
+      "global_step": 3531,
+      "episode": null,
+      "episode_step": 33,
+      "heading": null
+    },
+    {
+      "frame": 327,
+      "run": "SAC matched",
+      "global_step": 3555,
+      "episode": null,
+      "episode_step": 24,
+      "heading": null
+    },
+    {
+      "frame": 328,
+      "run": "SAC matched",
+      "global_step": 3565,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 329,
+      "run": "SAC matched",
+      "global_step": 3575,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 330,
+      "run": "SAC matched",
+      "global_step": 3579,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 331,
+      "run": "SAC matched",
+      "global_step": 3585,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 332,
+      "run": "SAC matched",
+      "global_step": 3592,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 333,
+      "run": "SAC matched",
+      "global_step": 3603,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 334,
+      "run": "SAC matched",
+      "global_step": 3619,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 335,
+      "run": "SAC matched",
+      "global_step": 3632,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 336,
+      "run": "SAC matched",
+      "global_step": 3660,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 337,
+      "run": "SAC matched",
+      "global_step": 3667,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 338,
+      "run": "SAC matched",
+      "global_step": 3673,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 339,
+      "run": "SAC matched",
+      "global_step": 3681,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 340,
+      "run": "SAC matched",
+      "global_step": 3691,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 341,
+      "run": "SAC matched",
+      "global_step": 3748,
+      "episode": null,
+      "episode_step": 57,
+      "heading": null
+    },
+    {
+      "frame": 342,
+      "run": "SAC matched",
+      "global_step": 3750,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 343,
+      "run": "SAC matched",
+      "global_step": 3755,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 344,
+      "run": "SAC matched",
+      "global_step": 3760,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 345,
+      "run": "SAC matched",
+      "global_step": 3771,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 346,
+      "run": "SAC matched",
+      "global_step": 3781,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 347,
+      "run": "SAC matched",
+      "global_step": 3799,
+      "episode": null,
+      "episode_step": 18,
+      "heading": null
+    },
+    {
+      "frame": 348,
+      "run": "SAC matched",
+      "global_step": 3805,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 349,
+      "run": "SAC matched",
+      "global_step": 3812,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 350,
+      "run": "SAC matched",
+      "global_step": 3821,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 351,
+      "run": "SAC matched",
+      "global_step": 3828,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 352,
+      "run": "SAC matched",
+      "global_step": 3836,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 353,
+      "run": "SAC matched",
+      "global_step": 3842,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 354,
+      "run": "SAC matched",
+      "global_step": 3855,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 355,
+      "run": "SAC matched",
+      "global_step": 3864,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 356,
+      "run": "SAC matched",
+      "global_step": 3869,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 357,
+      "run": "SAC matched",
+      "global_step": 3876,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 358,
+      "run": "SAC matched",
+      "global_step": 3884,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 359,
+      "run": "SAC matched",
+      "global_step": 3892,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 360,
+      "run": "SAC matched",
+      "global_step": 3899,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 361,
+      "run": "SAC matched",
+      "global_step": 3907,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 362,
+      "run": "SAC matched",
+      "global_step": 3939,
+      "episode": null,
+      "episode_step": 32,
+      "heading": null
+    },
+    {
+      "frame": 363,
+      "run": "SAC matched",
+      "global_step": 3950,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 364,
+      "run": "SAC matched",
+      "global_step": 3956,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 365,
+      "run": "SAC matched",
+      "global_step": 3961,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 366,
+      "run": "SAC matched",
+      "global_step": 3989,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 367,
+      "run": "SAC matched",
+      "global_step": 3995,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 368,
+      "run": "SAC matched",
+      "global_step": 4000,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 369,
+      "run": "SAC matched",
+      "global_step": 4006,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 370,
+      "run": "SAC matched",
+      "global_step": 4034,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 371,
+      "run": "SAC matched",
+      "global_step": 4042,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 372,
+      "run": "SAC matched",
+      "global_step": 4052,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 373,
+      "run": "SAC matched",
+      "global_step": 4093,
+      "episode": null,
+      "episode_step": 41,
+      "heading": null
+    },
+    {
+      "frame": 374,
+      "run": "SAC matched",
+      "global_step": 4100,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 375,
+      "run": "SAC matched",
+      "global_step": 4109,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 376,
+      "run": "SAC matched",
+      "global_step": 4117,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 377,
+      "run": "SAC matched",
+      "global_step": 4123,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 378,
+      "run": "SAC matched",
+      "global_step": 4131,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 379,
+      "run": "SAC matched",
+      "global_step": 4136,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 380,
+      "run": "SAC matched",
+      "global_step": 4152,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 381,
+      "run": "SAC matched",
+      "global_step": 4158,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 382,
+      "run": "SAC matched",
+      "global_step": 4165,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 383,
+      "run": "SAC matched",
+      "global_step": 4177,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 384,
+      "run": "SAC matched",
+      "global_step": 4185,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 385,
+      "run": "SAC matched",
+      "global_step": 4191,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 386,
+      "run": "SAC matched",
+      "global_step": 4200,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 387,
+      "run": "SAC matched",
+      "global_step": 4230,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 388,
+      "run": "SAC matched",
+      "global_step": 4239,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 389,
+      "run": "SAC matched",
+      "global_step": 4246,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 390,
+      "run": "SAC matched",
+      "global_step": 4250,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 391,
+      "run": "SAC matched",
+      "global_step": 4255,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 392,
+      "run": "SAC matched",
+      "global_step": 4262,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 393,
+      "run": "SAC matched",
+      "global_step": 4276,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 394,
+      "run": "SAC matched",
+      "global_step": 4285,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 395,
+      "run": "SAC matched",
+      "global_step": 4290,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 396,
+      "run": "SAC matched",
+      "global_step": 4306,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 397,
+      "run": "SAC matched",
+      "global_step": 4315,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 398,
+      "run": "SAC matched",
+      "global_step": 4324,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 399,
+      "run": "SAC matched",
+      "global_step": 4341,
+      "episode": null,
+      "episode_step": 17,
+      "heading": null
+    },
+    {
+      "frame": 400,
+      "run": "SAC matched",
+      "global_step": 4352,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 401,
+      "run": "SAC matched",
+      "global_step": 4361,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 402,
+      "run": "SAC matched",
+      "global_step": 4367,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 403,
+      "run": "SAC matched",
+      "global_step": 4375,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 404,
+      "run": "SAC matched",
+      "global_step": 4384,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 405,
+      "run": "SAC matched",
+      "global_step": 4390,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 406,
+      "run": "SAC matched",
+      "global_step": 4398,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 407,
+      "run": "SAC matched",
+      "global_step": 4408,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 408,
+      "run": "SAC matched",
+      "global_step": 4413,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 409,
+      "run": "SAC matched",
+      "global_step": 4423,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 410,
+      "run": "SAC matched",
+      "global_step": 4430,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 411,
+      "run": "SAC matched",
+      "global_step": 4454,
+      "episode": null,
+      "episode_step": 24,
+      "heading": null
+    },
+    {
+      "frame": 412,
+      "run": "SAC matched",
+      "global_step": 4460,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 413,
+      "run": "SAC matched",
+      "global_step": 4469,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 414,
+      "run": "SAC matched",
+      "global_step": 4486,
+      "episode": null,
+      "episode_step": 17,
+      "heading": null
+    },
+    {
+      "frame": 415,
+      "run": "SAC matched",
+      "global_step": 4500,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 416,
+      "run": "SAC matched",
+      "global_step": 4529,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 417,
+      "run": "SAC matched",
+      "global_step": 4545,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 418,
+      "run": "SAC matched",
+      "global_step": 4554,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 419,
+      "run": "SAC matched",
+      "global_step": 4559,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 420,
+      "run": "SAC matched",
+      "global_step": 4566,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 421,
+      "run": "SAC matched",
+      "global_step": 4578,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 422,
+      "run": "SAC matched",
+      "global_step": 4587,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 423,
+      "run": "SAC matched",
+      "global_step": 4594,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 424,
+      "run": "SAC matched",
+      "global_step": 4600,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 425,
+      "run": "SAC matched",
+      "global_step": 4610,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 426,
+      "run": "SAC matched",
+      "global_step": 4618,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 427,
+      "run": "SAC matched",
+      "global_step": 4625,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 428,
+      "run": "SAC matched",
+      "global_step": 4631,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 429,
+      "run": "SAC matched",
+      "global_step": 4639,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 430,
+      "run": "SAC matched",
+      "global_step": 4645,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 431,
+      "run": "SAC matched",
+      "global_step": 4655,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 432,
+      "run": "SAC matched",
+      "global_step": 4663,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 433,
+      "run": "SAC matched",
+      "global_step": 4673,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 434,
+      "run": "SAC matched",
+      "global_step": 4679,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 435,
+      "run": "SAC matched",
+      "global_step": 4686,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 436,
+      "run": "SAC matched",
+      "global_step": 4694,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 437,
+      "run": "SAC matched",
+      "global_step": 4702,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 438,
+      "run": "SAC matched",
+      "global_step": 4709,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 439,
+      "run": "SAC matched",
+      "global_step": 4717,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 440,
+      "run": "SAC matched",
+      "global_step": 4724,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 441,
+      "run": "SAC matched",
+      "global_step": 4743,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 442,
+      "run": "SAC matched",
+      "global_step": 4750,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 443,
+      "run": "SAC matched",
+      "global_step": 4756,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 444,
+      "run": "SAC matched",
+      "global_step": 4766,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 445,
+      "run": "SAC matched",
+      "global_step": 4771,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 446,
+      "run": "SAC matched",
+      "global_step": 4776,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 447,
+      "run": "SAC matched",
+      "global_step": 4784,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 448,
+      "run": "SAC matched",
+      "global_step": 4794,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 449,
+      "run": "SAC matched",
+      "global_step": 4801,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 450,
+      "run": "SAC matched",
+      "global_step": 4807,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 451,
+      "run": "SAC matched",
+      "global_step": 4816,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 452,
+      "run": "SAC matched",
+      "global_step": 4823,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 453,
+      "run": "SAC matched",
+      "global_step": 4831,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 454,
+      "run": "SAC matched",
+      "global_step": 4838,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 455,
+      "run": "SAC matched",
+      "global_step": 4843,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 456,
+      "run": "SAC matched",
+      "global_step": 4861,
+      "episode": null,
+      "episode_step": 18,
+      "heading": null
+    },
+    {
+      "frame": 457,
+      "run": "SAC matched",
+      "global_step": 4868,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 458,
+      "run": "SAC matched",
+      "global_step": 4876,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 459,
+      "run": "SAC matched",
+      "global_step": 4883,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 460,
+      "run": "SAC matched",
+      "global_step": 4890,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 461,
+      "run": "SAC matched",
+      "global_step": 4904,
+      "episode": null,
+      "episode_step": 14,
+      "heading": null
+    },
+    {
+      "frame": 462,
+      "run": "SAC matched",
+      "global_step": 4911,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 463,
+      "run": "SAC matched",
+      "global_step": 4918,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 464,
+      "run": "SAC matched",
+      "global_step": 4937,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 465,
+      "run": "SAC matched",
+      "global_step": 4946,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 466,
+      "run": "SAC matched",
+      "global_step": 4952,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 467,
+      "run": "SAC matched",
+      "global_step": 4964,
+      "episode": null,
+      "episode_step": 12,
+      "heading": null
+    },
+    {
+      "frame": 468,
+      "run": "SAC matched",
+      "global_step": 4971,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 469,
+      "run": "SAC matched",
+      "global_step": 4977,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 470,
+      "run": "SAC matched",
+      "global_step": 4988,
+      "episode": null,
+      "episode_step": 11,
+      "heading": null
+    },
+    {
+      "frame": 471,
+      "run": "SAC matched",
+      "global_step": 4996,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 472,
+      "run": "SAC matched",
+      "global_step": 5000,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 473,
+      "run": "SAC matched",
+      "global_step": 5005,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 474,
+      "run": "SAC matched",
+      "global_step": 5013,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 475,
+      "run": "SAC matched",
+      "global_step": 5023,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 476,
+      "run": "SAC matched",
+      "global_step": 5029,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 477,
+      "run": "SAC matched",
+      "global_step": 5057,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 478,
+      "run": "SAC matched",
+      "global_step": 5159,
+      "episode": null,
+      "episode_step": 102,
+      "heading": null
+    },
+    {
+      "frame": 479,
+      "run": "SAC matched",
+      "global_step": 5182,
+      "episode": null,
+      "episode_step": 23,
+      "heading": null
+    },
+    {
+      "frame": 480,
+      "run": "SAC matched",
+      "global_step": 5203,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 481,
+      "run": "SAC matched",
+      "global_step": 5250,
+      "episode": null,
+      "episode_step": 47,
+      "heading": null
+    },
+    {
+      "frame": 482,
+      "run": "SAC matched",
+      "global_step": 5448,
+      "episode": null,
+      "episode_step": 245,
+      "heading": null
+    },
+    {
+      "frame": 483,
+      "run": "SAC matched",
+      "global_step": 5472,
+      "episode": null,
+      "episode_step": 24,
+      "heading": null
+    },
+    {
+      "frame": 484,
+      "run": "SAC matched",
+      "global_step": 5500,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 485,
+      "run": "SAC matched",
+      "global_step": 5687,
+      "episode": null,
+      "episode_step": 215,
+      "heading": null
+    },
+    {
+      "frame": 486,
+      "run": "SAC matched",
+      "global_step": 5750,
+      "episode": null,
+      "episode_step": 63,
+      "heading": null
+    },
+    {
+      "frame": 487,
+      "run": "SAC matched",
+      "global_step": 5767,
+      "episode": null,
+      "episode_step": 80,
+      "heading": null
+    },
+    {
+      "frame": 488,
+      "run": "SAC matched",
+      "global_step": 5872,
+      "episode": null,
+      "episode_step": 105,
+      "heading": null
+    },
+    {
+      "frame": 489,
+      "run": "SAC matched",
+      "global_step": 5981,
+      "episode": null,
+      "episode_step": 109,
+      "heading": null
+    },
+    {
+      "frame": 490,
+      "run": "SAC matched",
+      "global_step": 6000,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 491,
+      "run": "SAC matched",
+      "global_step": 6046,
+      "episode": null,
+      "episode_step": 65,
+      "heading": null
+    },
+    {
+      "frame": 492,
+      "run": "SAC matched",
+      "global_step": 6118,
+      "episode": null,
+      "episode_step": 72,
+      "heading": null
+    },
+    {
+      "frame": 493,
+      "run": "SAC matched",
+      "global_step": 6180,
+      "episode": null,
+      "episode_step": 62,
+      "heading": null
+    },
+    {
+      "frame": 494,
+      "run": "SAC matched",
+      "global_step": 6250,
+      "episode": null,
+      "episode_step": 70,
+      "heading": null
+    },
+    {
+      "frame": 495,
+      "run": "SAC matched",
+      "global_step": 6251,
+      "episode": null,
+      "episode_step": 71,
+      "heading": null
+    },
+    {
+      "frame": 496,
+      "run": "SAC matched",
+      "global_step": 6321,
+      "episode": null,
+      "episode_step": 70,
+      "heading": null
+    },
+    {
+      "frame": 497,
+      "run": "SAC matched",
+      "global_step": 6384,
+      "episode": null,
+      "episode_step": 63,
+      "heading": null
+    },
+    {
+      "frame": 498,
+      "run": "SAC matched",
+      "global_step": 6457,
+      "episode": null,
+      "episode_step": 73,
+      "heading": null
+    },
+    {
+      "frame": 499,
+      "run": "SAC matched",
+      "global_step": 6500,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 500,
+      "run": "SAC matched",
+      "global_step": 6516,
+      "episode": null,
+      "episode_step": 59,
+      "heading": null
+    },
+    {
+      "frame": 501,
+      "run": "SAC matched",
+      "global_step": 6581,
+      "episode": null,
+      "episode_step": 65,
+      "heading": null
+    },
+    {
+      "frame": 502,
+      "run": "SAC matched",
+      "global_step": 6637,
+      "episode": null,
+      "episode_step": 56,
+      "heading": null
+    },
+    {
+      "frame": 503,
+      "run": "SAC matched",
+      "global_step": 6750,
+      "episode": null,
+      "episode_step": 113,
+      "heading": null
+    },
+    {
+      "frame": 504,
+      "run": "SAC matched",
+      "global_step": 6760,
+      "episode": null,
+      "episode_step": 123,
+      "heading": null
+    },
+    {
+      "frame": 505,
+      "run": "SAC matched",
+      "global_step": 6810,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 506,
+      "run": "SAC matched",
+      "global_step": 6853,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 507,
+      "run": "SAC matched",
+      "global_step": 6893,
+      "episode": null,
+      "episode_step": 40,
+      "heading": null
+    },
+    {
+      "frame": 508,
+      "run": "SAC matched",
+      "global_step": 6943,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 509,
+      "run": "SAC matched",
+      "global_step": 7000,
+      "episode": null,
+      "episode_step": 57,
+      "heading": null
+    },
+    {
+      "frame": 510,
+      "run": "SAC matched",
+      "global_step": 7020,
+      "episode": null,
+      "episode_step": 77,
+      "heading": null
+    },
+    {
+      "frame": 511,
+      "run": "SAC matched",
+      "global_step": 7063,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 512,
+      "run": "SAC matched",
+      "global_step": 7099,
+      "episode": null,
+      "episode_step": 36,
+      "heading": null
+    },
+    {
+      "frame": 513,
+      "run": "SAC matched",
+      "global_step": 7222,
+      "episode": null,
+      "episode_step": 123,
+      "heading": null
+    },
+    {
+      "frame": 514,
+      "run": "SAC matched",
+      "global_step": 7250,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 515,
+      "run": "SAC matched",
+      "global_step": 7256,
+      "episode": null,
+      "episode_step": 34,
+      "heading": null
+    },
+    {
+      "frame": 516,
+      "run": "SAC matched",
+      "global_step": 7296,
+      "episode": null,
+      "episode_step": 40,
+      "heading": null
+    },
+    {
+      "frame": 517,
+      "run": "SAC matched",
+      "global_step": 7339,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 518,
+      "run": "SAC matched",
+      "global_step": 7390,
+      "episode": null,
+      "episode_step": 51,
+      "heading": null
+    },
+    {
+      "frame": 519,
+      "run": "SAC matched",
+      "global_step": 7428,
+      "episode": null,
+      "episode_step": 38,
+      "heading": null
+    },
+    {
+      "frame": 520,
+      "run": "SAC matched",
+      "global_step": 7466,
+      "episode": null,
+      "episode_step": 38,
+      "heading": null
+    },
+    {
+      "frame": 521,
+      "run": "SAC matched",
+      "global_step": 7500,
+      "episode": null,
+      "episode_step": 34,
+      "heading": null
+    },
+    {
+      "frame": 522,
+      "run": "SAC matched",
+      "global_step": 7539,
+      "episode": null,
+      "episode_step": 73,
+      "heading": null
+    },
+    {
+      "frame": 523,
+      "run": "SAC matched",
+      "global_step": 7568,
+      "episode": null,
+      "episode_step": 29,
+      "heading": null
+    },
+    {
+      "frame": 524,
+      "run": "SAC matched",
+      "global_step": 7611,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 525,
+      "run": "SAC matched",
+      "global_step": 7663,
+      "episode": null,
+      "episode_step": 52,
+      "heading": null
+    },
+    {
+      "frame": 526,
+      "run": "SAC matched",
+      "global_step": 7699,
+      "episode": null,
+      "episode_step": 36,
+      "heading": null
+    },
+    {
+      "frame": 527,
+      "run": "SAC matched",
+      "global_step": 7729,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 528,
+      "run": "SAC matched",
+      "global_step": 7750,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 529,
+      "run": "SAC matched",
+      "global_step": 7764,
+      "episode": null,
+      "episode_step": 35,
+      "heading": null
+    },
+    {
+      "frame": 530,
+      "run": "SAC matched",
+      "global_step": 7813,
+      "episode": null,
+      "episode_step": 49,
+      "heading": null
+    },
+    {
+      "frame": 531,
+      "run": "SAC matched",
+      "global_step": 7880,
+      "episode": null,
+      "episode_step": 67,
+      "heading": null
+    },
+    {
+      "frame": 532,
+      "run": "SAC matched",
+      "global_step": 7972,
+      "episode": null,
+      "episode_step": 92,
+      "heading": null
+    },
+    {
+      "frame": 533,
+      "run": "SAC matched",
+      "global_step": 8000,
+      "episode": null,
+      "episode_step": 28,
+      "heading": null
+    },
+    {
+      "frame": 534,
+      "run": "SAC matched",
+      "global_step": 8002,
+      "episode": null,
+      "episode_step": 30,
+      "heading": null
+    },
+    {
+      "frame": 535,
+      "run": "SAC matched",
+      "global_step": 8071,
+      "episode": null,
+      "episode_step": 69,
+      "heading": null
+    },
+    {
+      "frame": 536,
+      "run": "SAC matched",
+      "global_step": 8109,
+      "episode": null,
+      "episode_step": 38,
+      "heading": null
+    },
+    {
+      "frame": 537,
+      "run": "SAC matched",
+      "global_step": 8157,
+      "episode": null,
+      "episode_step": 48,
+      "heading": null
+    },
+    {
+      "frame": 538,
+      "run": "SAC matched",
+      "global_step": 8188,
+      "episode": null,
+      "episode_step": 31,
+      "heading": null
+    },
+    {
+      "frame": 539,
+      "run": "SAC matched",
+      "global_step": 8250,
+      "episode": null,
+      "episode_step": 62,
+      "heading": null
+    },
+    {
+      "frame": 540,
+      "run": "SAC matched",
+      "global_step": 8289,
+      "episode": null,
+      "episode_step": 101,
+      "heading": null
+    },
+    {
+      "frame": 541,
+      "run": "SAC matched",
+      "global_step": 8339,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 542,
+      "run": "SAC matched",
+      "global_step": 8387,
+      "episode": null,
+      "episode_step": 48,
+      "heading": null
+    },
+    {
+      "frame": 543,
+      "run": "SAC matched",
+      "global_step": 8428,
+      "episode": null,
+      "episode_step": 41,
+      "heading": null
+    },
+    {
+      "frame": 544,
+      "run": "SAC matched",
+      "global_step": 8457,
+      "episode": null,
+      "episode_step": 29,
+      "heading": null
+    },
+    {
+      "frame": 545,
+      "run": "SAC matched",
+      "global_step": 8483,
+      "episode": null,
+      "episode_step": 26,
+      "heading": null
+    },
+    {
+      "frame": 546,
+      "run": "SAC matched",
+      "global_step": 8500,
+      "episode": null,
+      "episode_step": 17,
+      "heading": null
+    },
+    {
+      "frame": 547,
+      "run": "SAC matched",
+      "global_step": 8527,
+      "episode": null,
+      "episode_step": 44,
+      "heading": null
+    },
+    {
+      "frame": 548,
+      "run": "SAC matched",
+      "global_step": 8563,
+      "episode": null,
+      "episode_step": 36,
+      "heading": null
+    },
+    {
+      "frame": 549,
+      "run": "SAC matched",
+      "global_step": 8672,
+      "episode": null,
+      "episode_step": 109,
+      "heading": null
+    },
+    {
+      "frame": 550,
+      "run": "SAC matched",
+      "global_step": 8724,
+      "episode": null,
+      "episode_step": 52,
+      "heading": null
+    },
+    {
+      "frame": 551,
+      "run": "SAC matched",
+      "global_step": 8750,
+      "episode": null,
+      "episode_step": 26,
+      "heading": null
+    },
+    {
+      "frame": 552,
+      "run": "SAC matched",
+      "global_step": 8793,
+      "episode": null,
+      "episode_step": 69,
+      "heading": null
+    },
+    {
+      "frame": 553,
+      "run": "SAC matched",
+      "global_step": 8857,
+      "episode": null,
+      "episode_step": 64,
+      "heading": null
+    },
+    {
+      "frame": 554,
+      "run": "SAC matched",
+      "global_step": 8902,
+      "episode": null,
+      "episode_step": 45,
+      "heading": null
+    },
+    {
+      "frame": 555,
+      "run": "SAC matched",
+      "global_step": 8958,
+      "episode": null,
+      "episode_step": 56,
+      "heading": null
+    },
+    {
+      "frame": 556,
+      "run": "SAC matched",
+      "global_step": 9000,
+      "episode": null,
+      "episode_step": 42,
+      "heading": null
+    },
+    {
+      "frame": 557,
+      "run": "SAC matched",
+      "global_step": 9002,
+      "episode": null,
+      "episode_step": 44,
+      "heading": null
+    },
+    {
+      "frame": 558,
+      "run": "SAC matched",
+      "global_step": 9053,
+      "episode": null,
+      "episode_step": 51,
+      "heading": null
+    },
+    {
+      "frame": 559,
+      "run": "SAC matched",
+      "global_step": 9093,
+      "episode": null,
+      "episode_step": 40,
+      "heading": null
+    },
+    {
+      "frame": 560,
+      "run": "SAC matched",
+      "global_step": 9146,
+      "episode": null,
+      "episode_step": 53,
+      "heading": null
+    },
+    {
+      "frame": 561,
+      "run": "SAC matched",
+      "global_step": 9208,
+      "episode": null,
+      "episode_step": 62,
+      "heading": null
+    },
+    {
+      "frame": 562,
+      "run": "SAC matched",
+      "global_step": 9250,
+      "episode": null,
+      "episode_step": 42,
+      "heading": null
+    },
+    {
+      "frame": 563,
+      "run": "SAC matched",
+      "global_step": 9277,
+      "episode": null,
+      "episode_step": 69,
+      "heading": null
+    },
+    {
+      "frame": 564,
+      "run": "SAC matched",
+      "global_step": 9327,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 565,
+      "run": "SAC matched",
+      "global_step": 9379,
+      "episode": null,
+      "episode_step": 52,
+      "heading": null
+    },
+    {
+      "frame": 566,
+      "run": "SAC matched",
+      "global_step": 9429,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 567,
+      "run": "SAC matched",
+      "global_step": 9475,
+      "episode": null,
+      "episode_step": 46,
+      "heading": null
+    },
+    {
+      "frame": 568,
+      "run": "SAC matched",
+      "global_step": 9500,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 569,
+      "run": "SAC matched",
+      "global_step": 9520,
+      "episode": null,
+      "episode_step": 45,
+      "heading": null
+    },
+    {
+      "frame": 570,
+      "run": "SAC matched",
+      "global_step": 9603,
+      "episode": null,
+      "episode_step": 83,
+      "heading": null
+    },
+    {
+      "frame": 571,
+      "run": "SAC matched",
+      "global_step": 9694,
+      "episode": null,
+      "episode_step": 91,
+      "heading": null
+    },
+    {
+      "frame": 572,
+      "run": "SAC matched",
+      "global_step": 9737,
+      "episode": null,
+      "episode_step": 43,
+      "heading": null
+    },
+    {
+      "frame": 573,
+      "run": "SAC matched",
+      "global_step": 9750,
+      "episode": null,
+      "episode_step": 13,
+      "heading": null
+    },
+    {
+      "frame": 574,
+      "run": "SAC matched",
+      "global_step": 9839,
+      "episode": null,
+      "episode_step": 102,
+      "heading": null
+    },
+    {
+      "frame": 575,
+      "run": "SAC matched",
+      "global_step": 9912,
+      "episode": null,
+      "episode_step": 73,
+      "heading": null
+    },
+    {
+      "frame": 576,
+      "run": "SAC matched",
+      "global_step": 10000,
+      "episode": null,
+      "episode_step": 88,
+      "heading": null
+    },
+    {
+      "frame": 577,
+      "run": "SAC matched",
+      "global_step": 10037,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 578,
+      "run": "SAC matched",
+      "global_step": 10164,
+      "episode": null,
+      "episode_step": 127,
+      "heading": null
+    },
+    {
+      "frame": 579,
+      "run": "SAC matched",
+      "global_step": 10250,
+      "episode": null,
+      "episode_step": 86,
+      "heading": null
+    },
+    {
+      "frame": 580,
+      "run": "SAC matched",
+      "global_step": 10252,
+      "episode": null,
+      "episode_step": 88,
+      "heading": null
+    },
+    {
+      "frame": 581,
+      "run": "SAC matched",
+      "global_step": 10451,
+      "episode": null,
+      "episode_step": 199,
+      "heading": null
+    },
+    {
+      "frame": 582,
+      "run": "SAC matched",
+      "global_step": 10500,
+      "episode": null,
+      "episode_step": 49,
+      "heading": null
+    },
+    {
+      "frame": 583,
+      "run": "SAC matched",
+      "global_step": 10634,
+      "episode": null,
+      "episode_step": 183,
+      "heading": null
+    },
+    {
+      "frame": 584,
+      "run": "SAC matched",
+      "global_step": 10750,
+      "episode": null,
+      "episode_step": 116,
+      "heading": null
+    },
+    {
+      "frame": 585,
+      "run": "SAC matched",
+      "global_step": 10800,
+      "episode": null,
+      "episode_step": 166,
+      "heading": null
+    },
+    {
+      "frame": 586,
+      "run": "SAC matched",
+      "global_step": 10886,
+      "episode": null,
+      "episode_step": 86,
+      "heading": null
+    },
+    {
+      "frame": 587,
+      "run": "SAC matched",
+      "global_step": 11000,
+      "episode": null,
+      "episode_step": 114,
+      "heading": null
+    },
+    {
+      "frame": 588,
+      "run": "SAC matched",
+      "global_step": 11250,
+      "episode": null,
+      "episode_step": 364,
+      "heading": null
+    },
+    {
+      "frame": 589,
+      "run": "SAC matched",
+      "global_step": 11439,
+      "episode": null,
+      "episode_step": 553,
+      "heading": null
+    },
+    {
+      "frame": 590,
+      "run": "SAC matched",
+      "global_step": 11500,
+      "episode": null,
+      "episode_step": 61,
+      "heading": null
+    },
+    {
+      "frame": 591,
+      "run": "SAC matched",
+      "global_step": 11744,
+      "episode": null,
+      "episode_step": 305,
+      "heading": null
+    },
+    {
+      "frame": 592,
+      "run": "SAC matched",
+      "global_step": 11750,
+      "episode": null,
+      "episode_step": 6,
+      "heading": null
+    },
+    {
+      "frame": 593,
+      "run": "SAC matched",
+      "global_step": 12000,
+      "episode": null,
+      "episode_step": 256,
+      "heading": null
+    },
+    {
+      "frame": 594,
+      "run": "SAC matched",
+      "global_step": 12157,
+      "episode": null,
+      "episode_step": 413,
+      "heading": null
+    },
+    {
+      "frame": 595,
+      "run": "SAC matched",
+      "global_step": 12250,
+      "episode": null,
+      "episode_step": 93,
+      "heading": null
+    },
+    {
+      "frame": 596,
+      "run": "SAC matched",
+      "global_step": 12500,
+      "episode": null,
+      "episode_step": 343,
+      "heading": null
+    },
+    {
+      "frame": 597,
+      "run": "SAC matched",
+      "global_step": 12742,
+      "episode": null,
+      "episode_step": 585,
+      "heading": null
+    },
+    {
+      "frame": 598,
+      "run": "SAC matched",
+      "global_step": 12750,
+      "episode": null,
+      "episode_step": 8,
+      "heading": null
+    },
+    {
+      "frame": 599,
+      "run": "SAC matched",
+      "global_step": 13000,
+      "episode": null,
+      "episode_step": 258,
+      "heading": null
+    },
+    {
+      "frame": 600,
+      "run": "SAC matched",
+      "global_step": 13194,
+      "episode": null,
+      "episode_step": 452,
+      "heading": null
+    },
+    {
+      "frame": 601,
+      "run": "SAC matched",
+      "global_step": 13250,
+      "episode": null,
+      "episode_step": 56,
+      "heading": null
+    },
+    {
+      "frame": 602,
+      "run": "SAC matched",
+      "global_step": 13500,
+      "episode": null,
+      "episode_step": 306,
+      "heading": null
+    },
+    {
+      "frame": 603,
+      "run": "SAC matched",
+      "global_step": 13750,
+      "episode": null,
+      "episode_step": 556,
+      "heading": null
+    },
+    {
+      "frame": 604,
+      "run": "SAC matched",
+      "global_step": 14000,
+      "episode": null,
+      "episode_step": 806,
+      "heading": null
+    },
+    {
+      "frame": 605,
+      "run": "SAC matched",
+      "global_step": 14250,
+      "episode": null,
+      "episode_step": 1056,
+      "heading": null
+    },
+    {
+      "frame": 606,
+      "run": "SAC matched",
+      "global_step": 14424,
+      "episode": null,
+      "episode_step": 1230,
+      "heading": null
+    },
+    {
+      "frame": 607,
+      "run": "SAC matched",
+      "global_step": 14500,
+      "episode": null,
+      "episode_step": 76,
+      "heading": null
+    },
+    {
+      "frame": 608,
+      "run": "SAC matched",
+      "global_step": 14590,
+      "episode": null,
+      "episode_step": 166,
+      "heading": null
+    },
+    {
+      "frame": 609,
+      "run": "SAC matched",
+      "global_step": 14711,
+      "episode": null,
+      "episode_step": 121,
+      "heading": null
+    },
+    {
+      "frame": 610,
+      "run": "SAC matched",
+      "global_step": 14750,
+      "episode": null,
+      "episode_step": 39,
+      "heading": null
+    },
+    {
+      "frame": 611,
+      "run": "SAC matched",
+      "global_step": 14844,
+      "episode": null,
+      "episode_step": 133,
+      "heading": null
+    },
+    {
+      "frame": 612,
+      "run": "SAC matched",
+      "global_step": 14973,
+      "episode": null,
+      "episode_step": 129,
+      "heading": null
+    },
+    {
+      "frame": 613,
+      "run": "SAC matched",
+      "global_step": 15000,
+      "episode": null,
+      "episode_step": 27,
+      "heading": null
+    },
+    {
+      "frame": 614,
+      "run": "SAC matched",
+      "global_step": 15098,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 615,
+      "run": "SAC matched",
+      "global_step": 15243,
+      "episode": null,
+      "episode_step": 145,
+      "heading": null
+    },
+    {
+      "frame": 616,
+      "run": "SAC matched",
+      "global_step": 15250,
+      "episode": null,
+      "episode_step": 7,
+      "heading": null
+    },
+    {
+      "frame": 617,
+      "run": "SAC matched",
+      "global_step": 15367,
+      "episode": null,
+      "episode_step": 124,
+      "heading": null
+    },
+    {
+      "frame": 618,
+      "run": "SAC matched",
+      "global_step": 15500,
+      "episode": null,
+      "episode_step": 133,
+      "heading": null
+    },
+    {
+      "frame": 619,
+      "run": "SAC matched",
+      "global_step": 15510,
+      "episode": null,
+      "episode_step": 143,
+      "heading": null
+    },
+    {
+      "frame": 620,
+      "run": "SAC matched",
+      "global_step": 15677,
+      "episode": null,
+      "episode_step": 167,
+      "heading": null
+    },
+    {
+      "frame": 621,
+      "run": "SAC matched",
+      "global_step": 15750,
+      "episode": null,
+      "episode_step": 73,
+      "heading": null
+    },
+    {
+      "frame": 622,
+      "run": "SAC matched",
+      "global_step": 15852,
+      "episode": null,
+      "episode_step": 175,
+      "heading": null
+    },
+    {
+      "frame": 623,
+      "run": "SAC matched",
+      "global_step": 16000,
+      "episode": null,
+      "episode_step": 148,
+      "heading": null
+    },
+    {
+      "frame": 624,
+      "run": "SAC matched",
+      "global_step": 16027,
+      "episode": null,
+      "episode_step": 175,
+      "heading": null
+    },
+    {
+      "frame": 625,
+      "run": "SAC matched",
+      "global_step": 16211,
+      "episode": null,
+      "episode_step": 184,
+      "heading": null
+    },
+    {
+      "frame": 626,
+      "run": "SAC matched",
+      "global_step": 16250,
+      "episode": null,
+      "episode_step": 39,
+      "heading": null
+    },
+    {
+      "frame": 627,
+      "run": "SAC matched",
+      "global_step": 16277,
+      "episode": null,
+      "episode_step": 66,
+      "heading": null
+    },
+    {
+      "frame": 628,
+      "run": "SAC matched",
+      "global_step": 16450,
+      "episode": null,
+      "episode_step": 173,
+      "heading": null
+    },
+    {
+      "frame": 629,
+      "run": "SAC matched",
+      "global_step": 16500,
+      "episode": null,
+      "episode_step": 50,
+      "heading": null
+    },
+    {
+      "frame": 630,
+      "run": "SAC matched",
+      "global_step": 16618,
+      "episode": null,
+      "episode_step": 168,
+      "heading": null
+    },
+    {
+      "frame": 631,
+      "run": "SAC matched",
+      "global_step": 16750,
+      "episode": null,
+      "episode_step": 132,
+      "heading": null
+    },
+    {
+      "frame": 632,
+      "run": "SAC matched",
+      "global_step": 16805,
+      "episode": null,
+      "episode_step": 187,
+      "heading": null
+    },
+    {
+      "frame": 633,
+      "run": "SAC matched",
+      "global_step": 16984,
+      "episode": null,
+      "episode_step": 179,
+      "heading": null
+    },
+    {
+      "frame": 634,
+      "run": "SAC matched",
+      "global_step": 17000,
+      "episode": null,
+      "episode_step": 16,
+      "heading": null
+    },
+    {
+      "frame": 635,
+      "run": "SAC matched",
+      "global_step": 17158,
+      "episode": null,
+      "episode_step": 174,
+      "heading": null
+    },
+    {
+      "frame": 636,
+      "run": "SAC matched",
+      "global_step": 17250,
+      "episode": null,
+      "episode_step": 92,
+      "heading": null
+    },
+    {
+      "frame": 637,
+      "run": "SAC matched",
+      "global_step": 17325,
+      "episode": null,
+      "episode_step": 167,
+      "heading": null
+    },
+    {
+      "frame": 638,
+      "run": "SAC matched",
+      "global_step": 17500,
+      "episode": null,
+      "episode_step": 175,
+      "heading": null
+    },
+    {
+      "frame": 639,
+      "run": "SAC matched",
+      "global_step": 17523,
+      "episode": null,
+      "episode_step": 198,
+      "heading": null
+    },
+    {
+      "frame": 640,
+      "run": "SAC matched",
+      "global_step": 17741,
+      "episode": null,
+      "episode_step": 218,
+      "heading": null
+    },
+    {
+      "frame": 641,
+      "run": "SAC matched",
+      "global_step": 17750,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 642,
+      "run": "SAC matched",
+      "global_step": 17917,
+      "episode": null,
+      "episode_step": 176,
+      "heading": null
+    },
+    {
+      "frame": 643,
+      "run": "SAC matched",
+      "global_step": 18000,
+      "episode": null,
+      "episode_step": 83,
+      "heading": null
+    },
+    {
+      "frame": 644,
+      "run": "SAC matched",
+      "global_step": 18119,
+      "episode": null,
+      "episode_step": 202,
+      "heading": null
+    },
+    {
+      "frame": 645,
+      "run": "SAC matched",
+      "global_step": 18250,
+      "episode": null,
+      "episode_step": 131,
+      "heading": null
+    },
+    {
+      "frame": 646,
+      "run": "SAC matched",
+      "global_step": 18282,
+      "episode": null,
+      "episode_step": 163,
+      "heading": null
+    },
+    {
+      "frame": 647,
+      "run": "SAC matched",
+      "global_step": 18433,
+      "episode": null,
+      "episode_step": 151,
+      "heading": null
+    },
+    {
+      "frame": 648,
+      "run": "SAC matched",
+      "global_step": 18500,
+      "episode": null,
+      "episode_step": 67,
+      "heading": null
+    },
+    {
+      "frame": 649,
+      "run": "SAC matched",
+      "global_step": 18575,
+      "episode": null,
+      "episode_step": 142,
+      "heading": null
+    },
+    {
+      "frame": 650,
+      "run": "SAC matched",
+      "global_step": 18750,
+      "episode": null,
+      "episode_step": 175,
+      "heading": null
+    },
+    {
+      "frame": 651,
+      "run": "SAC matched",
+      "global_step": 19000,
+      "episode": null,
+      "episode_step": 425,
+      "heading": null
+    },
+    {
+      "frame": 652,
+      "run": "SAC matched",
+      "global_step": 19250,
+      "episode": null,
+      "episode_step": 675,
+      "heading": null
+    },
+    {
+      "frame": 653,
+      "run": "SAC matched",
+      "global_step": 19500,
+      "episode": null,
+      "episode_step": 925,
+      "heading": null
+    },
+    {
+      "frame": 654,
+      "run": "SAC matched",
+      "global_step": 19750,
+      "episode": null,
+      "episode_step": 1175,
+      "heading": null
+    },
+    {
+      "frame": 655,
+      "run": "SAC matched",
+      "global_step": 19869,
+      "episode": null,
+      "episode_step": 1294,
+      "heading": null
+    },
+    {
+      "frame": 656,
+      "run": "SAC matched",
+      "global_step": 20000,
+      "episode": null,
+      "episode_step": 131,
+      "heading": null
+    },
+    {
+      "frame": 657,
+      "run": "SAC matched",
+      "global_step": 20024,
+      "episode": null,
+      "episode_step": 155,
+      "heading": null
+    },
+    {
+      "frame": 658,
+      "run": "SAC matched",
+      "global_step": 20173,
+      "episode": null,
+      "episode_step": 149,
+      "heading": null
+    },
+    {
+      "frame": 659,
+      "run": "SAC matched",
+      "global_step": 20250,
+      "episode": null,
+      "episode_step": 77,
+      "heading": null
+    },
+    {
+      "frame": 660,
+      "run": "SAC matched",
+      "global_step": 20309,
+      "episode": null,
+      "episode_step": 136,
+      "heading": null
+    },
+    {
+      "frame": 661,
+      "run": "SAC matched",
+      "global_step": 20456,
+      "episode": null,
+      "episode_step": 147,
+      "heading": null
+    },
+    {
+      "frame": 662,
+      "run": "SAC matched",
+      "global_step": 20500,
+      "episode": null,
+      "episode_step": 44,
+      "heading": null
+    },
+    {
+      "frame": 663,
+      "run": "SAC matched",
+      "global_step": 20597,
+      "episode": null,
+      "episode_step": 141,
+      "heading": null
+    },
+    {
+      "frame": 664,
+      "run": "SAC matched",
+      "global_step": 20748,
+      "episode": null,
+      "episode_step": 151,
+      "heading": null
+    },
+    {
+      "frame": 665,
+      "run": "SAC matched",
+      "global_step": 20750,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 666,
+      "run": "SAC matched",
+      "global_step": 20898,
+      "episode": null,
+      "episode_step": 150,
+      "heading": null
+    },
+    {
+      "frame": 667,
+      "run": "SAC matched",
+      "global_step": 21000,
+      "episode": null,
+      "episode_step": 102,
+      "heading": null
+    },
+    {
+      "frame": 668,
+      "run": "SAC matched",
+      "global_step": 21043,
+      "episode": null,
+      "episode_step": 145,
+      "heading": null
+    },
+    {
+      "frame": 669,
+      "run": "SAC matched",
+      "global_step": 21183,
+      "episode": null,
+      "episode_step": 140,
+      "heading": null
+    },
+    {
+      "frame": 670,
+      "run": "SAC matched",
+      "global_step": 21250,
+      "episode": null,
+      "episode_step": 67,
+      "heading": null
+    },
+    {
+      "frame": 671,
+      "run": "SAC matched",
+      "global_step": 21337,
+      "episode": null,
+      "episode_step": 154,
+      "heading": null
+    },
+    {
+      "frame": 672,
+      "run": "SAC matched",
+      "global_step": 21496,
+      "episode": null,
+      "episode_step": 159,
+      "heading": null
+    },
+    {
+      "frame": 673,
+      "run": "SAC matched",
+      "global_step": 21500,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 674,
+      "run": "SAC matched",
+      "global_step": 21663,
+      "episode": null,
+      "episode_step": 167,
+      "heading": null
+    },
+    {
+      "frame": 675,
+      "run": "SAC matched",
+      "global_step": 21750,
+      "episode": null,
+      "episode_step": 87,
+      "heading": null
+    },
+    {
+      "frame": 676,
+      "run": "SAC matched",
+      "global_step": 21817,
+      "episode": null,
+      "episode_step": 154,
+      "heading": null
+    },
+    {
+      "frame": 677,
+      "run": "SAC matched",
+      "global_step": 21979,
+      "episode": null,
+      "episode_step": 162,
+      "heading": null
+    },
+    {
+      "frame": 678,
+      "run": "SAC matched",
+      "global_step": 22000,
+      "episode": null,
+      "episode_step": 21,
+      "heading": null
+    },
+    {
+      "frame": 679,
+      "run": "SAC matched",
+      "global_step": 22125,
+      "episode": null,
+      "episode_step": 146,
+      "heading": null
+    },
+    {
+      "frame": 680,
+      "run": "SAC matched",
+      "global_step": 22250,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 681,
+      "run": "SAC matched",
+      "global_step": 22284,
+      "episode": null,
+      "episode_step": 159,
+      "heading": null
+    },
+    {
+      "frame": 682,
+      "run": "SAC matched",
+      "global_step": 22442,
+      "episode": null,
+      "episode_step": 158,
+      "heading": null
+    },
+    {
+      "frame": 683,
+      "run": "SAC matched",
+      "global_step": 22500,
+      "episode": null,
+      "episode_step": 58,
+      "heading": null
+    },
+    {
+      "frame": 684,
+      "run": "SAC matched",
+      "global_step": 22601,
+      "episode": null,
+      "episode_step": 159,
+      "heading": null
+    },
+    {
+      "frame": 685,
+      "run": "SAC matched",
+      "global_step": 22746,
+      "episode": null,
+      "episode_step": 145,
+      "heading": null
+    },
+    {
+      "frame": 686,
+      "run": "SAC matched",
+      "global_step": 22750,
+      "episode": null,
+      "episode_step": 4,
+      "heading": null
+    },
+    {
+      "frame": 687,
+      "run": "SAC matched",
+      "global_step": 22915,
+      "episode": null,
+      "episode_step": 169,
+      "heading": null
+    },
+    {
+      "frame": 688,
+      "run": "SAC matched",
+      "global_step": 23000,
+      "episode": null,
+      "episode_step": 85,
+      "heading": null
+    },
+    {
+      "frame": 689,
+      "run": "SAC matched",
+      "global_step": 23071,
+      "episode": null,
+      "episode_step": 156,
+      "heading": null
+    },
+    {
+      "frame": 690,
+      "run": "SAC matched",
+      "global_step": 23218,
+      "episode": null,
+      "episode_step": 147,
+      "heading": null
+    },
+    {
+      "frame": 691,
+      "run": "SAC matched",
+      "global_step": 23250,
+      "episode": null,
+      "episode_step": 32,
+      "heading": null
+    },
+    {
+      "frame": 692,
+      "run": "SAC matched",
+      "global_step": 23369,
+      "episode": null,
+      "episode_step": 151,
+      "heading": null
+    },
+    {
+      "frame": 693,
+      "run": "SAC matched",
+      "global_step": 23500,
+      "episode": null,
+      "episode_step": 131,
+      "heading": null
+    },
+    {
+      "frame": 694,
+      "run": "SAC matched",
+      "global_step": 23555,
+      "episode": null,
+      "episode_step": 186,
+      "heading": null
+    },
+    {
+      "frame": 695,
+      "run": "SAC matched",
+      "global_step": 23693,
+      "episode": null,
+      "episode_step": 138,
+      "heading": null
+    },
+    {
+      "frame": 696,
+      "run": "SAC matched",
+      "global_step": 23750,
+      "episode": null,
+      "episode_step": 57,
+      "heading": null
+    },
+    {
+      "frame": 697,
+      "run": "SAC matched",
+      "global_step": 23854,
+      "episode": null,
+      "episode_step": 161,
+      "heading": null
+    },
+    {
+      "frame": 698,
+      "run": "SAC matched",
+      "global_step": 24000,
+      "episode": null,
+      "episode_step": 146,
+      "heading": null
+    },
+    {
+      "frame": 699,
+      "run": "SAC matched",
+      "global_step": 24014,
+      "episode": null,
+      "episode_step": 160,
+      "heading": null
+    },
+    {
+      "frame": 700,
+      "run": "SAC matched",
+      "global_step": 24163,
+      "episode": null,
+      "episode_step": 149,
+      "heading": null
+    },
+    {
+      "frame": 701,
+      "run": "SAC matched",
+      "global_step": 24250,
+      "episode": null,
+      "episode_step": 87,
+      "heading": null
+    },
+    {
+      "frame": 702,
+      "run": "SAC matched",
+      "global_step": 24331,
+      "episode": null,
+      "episode_step": 168,
+      "heading": null
+    },
+    {
+      "frame": 703,
+      "run": "SAC matched",
+      "global_step": 24478,
+      "episode": null,
+      "episode_step": 147,
+      "heading": null
+    },
+    {
+      "frame": 704,
+      "run": "SAC matched",
+      "global_step": 24500,
+      "episode": null,
+      "episode_step": 22,
+      "heading": null
+    },
+    {
+      "frame": 705,
+      "run": "SAC matched",
+      "global_step": 24634,
+      "episode": null,
+      "episode_step": 156,
+      "heading": null
+    },
+    {
+      "frame": 706,
+      "run": "SAC matched",
+      "global_step": 24750,
+      "episode": null,
+      "episode_step": 116,
+      "heading": null
+    },
+    {
+      "frame": 707,
+      "run": "SAC matched",
+      "global_step": 24783,
+      "episode": null,
+      "episode_step": 149,
+      "heading": null
+    },
+    {
+      "frame": 708,
+      "run": "SAC matched",
+      "global_step": 24937,
+      "episode": null,
+      "episode_step": 154,
+      "heading": null
+    },
+    {
+      "frame": 709,
+      "run": "SAC matched",
+      "global_step": 25000,
+      "episode": null,
+      "episode_step": 63,
+      "heading": null
+    },
+    {
+      "frame": 710,
+      "run": "SAC matched",
+      "global_step": 25114,
+      "episode": null,
+      "episode_step": 177,
+      "heading": null
+    },
+    {
+      "frame": 711,
+      "run": "SAC matched",
+      "global_step": 25250,
+      "episode": null,
+      "episode_step": 136,
+      "heading": null
+    },
+    {
+      "frame": 712,
+      "run": "SAC matched",
+      "global_step": 25294,
+      "episode": null,
+      "episode_step": 180,
+      "heading": null
+    },
+    {
+      "frame": 713,
+      "run": "SAC matched",
+      "global_step": 25471,
+      "episode": null,
+      "episode_step": 177,
+      "heading": null
+    },
+    {
+      "frame": 714,
+      "run": "SAC matched",
+      "global_step": 25500,
+      "episode": null,
+      "episode_step": 29,
+      "heading": null
+    },
+    {
+      "frame": 715,
+      "run": "SAC matched",
+      "global_step": 25639,
+      "episode": null,
+      "episode_step": 168,
+      "heading": null
+    },
+    {
+      "frame": 716,
+      "run": "SAC matched",
+      "global_step": 25750,
+      "episode": null,
+      "episode_step": 111,
+      "heading": null
+    },
+    {
+      "frame": 717,
+      "run": "SAC matched",
+      "global_step": 25804,
+      "episode": null,
+      "episode_step": 165,
+      "heading": null
+    },
+    {
+      "frame": 718,
+      "run": "SAC matched",
+      "global_step": 26000,
+      "episode": null,
+      "episode_step": 196,
+      "heading": null
+    },
+    {
+      "frame": 719,
+      "run": "SAC matched",
+      "global_step": 26105,
+      "episode": null,
+      "episode_step": 301,
+      "heading": null
+    },
+    {
+      "frame": 720,
+      "run": "SAC matched",
+      "global_step": 26235,
+      "episode": null,
+      "episode_step": 130,
+      "heading": null
+    },
+    {
+      "frame": 721,
+      "run": "SAC matched",
+      "global_step": 26250,
+      "episode": null,
+      "episode_step": 15,
+      "heading": null
+    },
+    {
+      "frame": 722,
+      "run": "SAC matched",
+      "global_step": 26385,
+      "episode": null,
+      "episode_step": 150,
+      "heading": null
+    },
+    {
+      "frame": 723,
+      "run": "SAC matched",
+      "global_step": 26500,
+      "episode": null,
+      "episode_step": 115,
+      "heading": null
+    },
+    {
+      "frame": 724,
+      "run": "SAC matched",
+      "global_step": 26750,
+      "episode": null,
+      "episode_step": 365,
+      "heading": null
+    },
+    {
+      "frame": 725,
+      "run": "SAC matched",
+      "global_step": 27000,
+      "episode": null,
+      "episode_step": 615,
+      "heading": null
+    },
+    {
+      "frame": 726,
+      "run": "SAC matched",
+      "global_step": 27250,
+      "episode": null,
+      "episode_step": 865,
+      "heading": null
+    },
+    {
+      "frame": 727,
+      "run": "SAC matched",
+      "global_step": 27372,
+      "episode": null,
+      "episode_step": 987,
+      "heading": null
+    },
+    {
+      "frame": 728,
+      "run": "SAC matched",
+      "global_step": 27500,
+      "episode": null,
+      "episode_step": 128,
+      "heading": null
+    },
+    {
+      "frame": 729,
+      "run": "SAC matched",
+      "global_step": 27515,
+      "episode": null,
+      "episode_step": 143,
+      "heading": null
+    },
+    {
+      "frame": 730,
+      "run": "SAC matched",
+      "global_step": 27750,
+      "episode": null,
+      "episode_step": 235,
+      "heading": null
+    },
+    {
+      "frame": 731,
+      "run": "SAC matched",
+      "global_step": 28000,
+      "episode": null,
+      "episode_step": 485,
+      "heading": null
+    },
+    {
+      "frame": 732,
+      "run": "SAC matched",
+      "global_step": 28250,
+      "episode": null,
+      "episode_step": 735,
+      "heading": null
+    },
+    {
+      "frame": 733,
+      "run": "SAC matched",
+      "global_step": 28500,
+      "episode": null,
+      "episode_step": 985,
+      "heading": null
+    },
+    {
+      "frame": 734,
+      "run": "SAC matched",
+      "global_step": 28750,
+      "episode": null,
+      "episode_step": 1235,
+      "heading": null
+    },
+    {
+      "frame": 735,
+      "run": "SAC matched",
+      "global_step": 29000,
+      "episode": null,
+      "episode_step": 1485,
+      "heading": null
+    },
+    {
+      "frame": 736,
+      "run": "SAC matched",
+      "global_step": 29250,
+      "episode": null,
+      "episode_step": 1735,
+      "heading": null
+    },
+    {
+      "frame": 737,
+      "run": "SAC matched",
+      "global_step": 29390,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 738,
+      "run": "SAC matched",
+      "global_step": 29500,
+      "episode": null,
+      "episode_step": 110,
+      "heading": null
+    },
+    {
+      "frame": 739,
+      "run": "SAC matched",
+      "global_step": 29750,
+      "episode": null,
+      "episode_step": 360,
+      "heading": null
+    },
+    {
+      "frame": 740,
+      "run": "SAC matched",
+      "global_step": 30000,
+      "episode": null,
+      "episode_step": 610,
+      "heading": null
+    },
+    {
+      "frame": 741,
+      "run": "SAC matched",
+      "global_step": 30250,
+      "episode": null,
+      "episode_step": 860,
+      "heading": null
+    },
+    {
+      "frame": 742,
+      "run": "SAC matched",
+      "global_step": 30500,
+      "episode": null,
+      "episode_step": 1110,
+      "heading": null
+    },
+    {
+      "frame": 743,
+      "run": "SAC matched",
+      "global_step": 30750,
+      "episode": null,
+      "episode_step": 1360,
+      "heading": null
+    },
+    {
+      "frame": 744,
+      "run": "SAC matched",
+      "global_step": 30908,
+      "episode": null,
+      "episode_step": 1518,
+      "heading": null
+    },
+    {
+      "frame": 745,
+      "run": "SAC matched",
+      "global_step": 31000,
+      "episode": null,
+      "episode_step": 92,
+      "heading": null
+    },
+    {
+      "frame": 746,
+      "run": "SAC matched",
+      "global_step": 31101,
+      "episode": null,
+      "episode_step": 193,
+      "heading": null
+    },
+    {
+      "frame": 747,
+      "run": "SAC matched",
+      "global_step": 31250,
+      "episode": null,
+      "episode_step": 149,
+      "heading": null
+    },
+    {
+      "frame": 748,
+      "run": "SAC matched",
+      "global_step": 31500,
+      "episode": null,
+      "episode_step": 399,
+      "heading": null
+    },
+    {
+      "frame": 749,
+      "run": "SAC matched",
+      "global_step": 31750,
+      "episode": null,
+      "episode_step": 649,
+      "heading": null
+    },
+    {
+      "frame": 750,
+      "run": "SAC matched",
+      "global_step": 32000,
+      "episode": null,
+      "episode_step": 899,
+      "heading": null
+    },
+    {
+      "frame": 751,
+      "run": "SAC matched",
+      "global_step": 32250,
+      "episode": null,
+      "episode_step": 1149,
+      "heading": null
+    },
+    {
+      "frame": 752,
+      "run": "SAC matched",
+      "global_step": 32500,
+      "episode": null,
+      "episode_step": 1399,
+      "heading": null
+    },
+    {
+      "frame": 753,
+      "run": "SAC matched",
+      "global_step": 32750,
+      "episode": null,
+      "episode_step": 1649,
+      "heading": null
+    },
+    {
+      "frame": 754,
+      "run": "SAC matched",
+      "global_step": 32976,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 755,
+      "run": "SAC matched",
+      "global_step": 33000,
+      "episode": null,
+      "episode_step": 24,
+      "heading": null
+    },
+    {
+      "frame": 756,
+      "run": "SAC matched",
+      "global_step": 33250,
+      "episode": null,
+      "episode_step": 274,
+      "heading": null
+    },
+    {
+      "frame": 757,
+      "run": "SAC matched",
+      "global_step": 33500,
+      "episode": null,
+      "episode_step": 524,
+      "heading": null
+    },
+    {
+      "frame": 758,
+      "run": "SAC matched",
+      "global_step": 33750,
+      "episode": null,
+      "episode_step": 774,
+      "heading": null
+    },
+    {
+      "frame": 759,
+      "run": "SAC matched",
+      "global_step": 34000,
+      "episode": null,
+      "episode_step": 1024,
+      "heading": null
+    },
+    {
+      "frame": 760,
+      "run": "SAC matched",
+      "global_step": 34250,
+      "episode": null,
+      "episode_step": 1274,
+      "heading": null
+    },
+    {
+      "frame": 761,
+      "run": "SAC matched",
+      "global_step": 34500,
+      "episode": null,
+      "episode_step": 1524,
+      "heading": null
+    },
+    {
+      "frame": 762,
+      "run": "SAC matched",
+      "global_step": 34750,
+      "episode": null,
+      "episode_step": 1774,
+      "heading": null
+    },
+    {
+      "frame": 763,
+      "run": "SAC matched",
+      "global_step": 34851,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 764,
+      "run": "SAC matched",
+      "global_step": 35000,
+      "episode": null,
+      "episode_step": 149,
+      "heading": null
+    },
+    {
+      "frame": 765,
+      "run": "SAC matched",
+      "global_step": 35250,
+      "episode": null,
+      "episode_step": 399,
+      "heading": null
+    },
+    {
+      "frame": 766,
+      "run": "SAC matched",
+      "global_step": 35500,
+      "episode": null,
+      "episode_step": 649,
+      "heading": null
+    },
+    {
+      "frame": 767,
+      "run": "SAC matched",
+      "global_step": 35750,
+      "episode": null,
+      "episode_step": 899,
+      "heading": null
+    },
+    {
+      "frame": 768,
+      "run": "SAC matched",
+      "global_step": 36000,
+      "episode": null,
+      "episode_step": 1149,
+      "heading": null
+    },
+    {
+      "frame": 769,
+      "run": "SAC matched",
+      "global_step": 36029,
+      "episode": null,
+      "episode_step": 1178,
+      "heading": null
+    },
+    {
+      "frame": 770,
+      "run": "SAC matched",
+      "global_step": 36250,
+      "episode": null,
+      "episode_step": 221,
+      "heading": null
+    },
+    {
+      "frame": 771,
+      "run": "SAC matched",
+      "global_step": 36500,
+      "episode": null,
+      "episode_step": 471,
+      "heading": null
+    },
+    {
+      "frame": 772,
+      "run": "SAC matched",
+      "global_step": 36750,
+      "episode": null,
+      "episode_step": 721,
+      "heading": null
+    },
+    {
+      "frame": 773,
+      "run": "SAC matched",
+      "global_step": 37000,
+      "episode": null,
+      "episode_step": 971,
+      "heading": null
+    },
+    {
+      "frame": 774,
+      "run": "SAC matched",
+      "global_step": 37250,
+      "episode": null,
+      "episode_step": 1221,
+      "heading": null
+    },
+    {
+      "frame": 775,
+      "run": "SAC matched",
+      "global_step": 37500,
+      "episode": null,
+      "episode_step": 1471,
+      "heading": null
+    },
+    {
+      "frame": 776,
+      "run": "SAC matched",
+      "global_step": 37750,
+      "episode": null,
+      "episode_step": 1721,
+      "heading": null
+    },
+    {
+      "frame": 777,
+      "run": "SAC matched",
+      "global_step": 37904,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 778,
+      "run": "SAC matched",
+      "global_step": 38000,
+      "episode": null,
+      "episode_step": 96,
+      "heading": null
+    },
+    {
+      "frame": 779,
+      "run": "SAC matched",
+      "global_step": 38250,
+      "episode": null,
+      "episode_step": 346,
+      "heading": null
+    },
+    {
+      "frame": 780,
+      "run": "SAC matched",
+      "global_step": 38500,
+      "episode": null,
+      "episode_step": 596,
+      "heading": null
+    },
+    {
+      "frame": 781,
+      "run": "SAC matched",
+      "global_step": 38750,
+      "episode": null,
+      "episode_step": 846,
+      "heading": null
+    },
+    {
+      "frame": 782,
+      "run": "SAC matched",
+      "global_step": 39000,
+      "episode": null,
+      "episode_step": 1096,
+      "heading": null
+    },
+    {
+      "frame": 783,
+      "run": "SAC matched",
+      "global_step": 39250,
+      "episode": null,
+      "episode_step": 1346,
+      "heading": null
+    },
+    {
+      "frame": 784,
+      "run": "SAC matched",
+      "global_step": 39500,
+      "episode": null,
+      "episode_step": 1596,
+      "heading": null
+    },
+    {
+      "frame": 785,
+      "run": "SAC matched",
+      "global_step": 39750,
+      "episode": null,
+      "episode_step": 1846,
+      "heading": null
+    },
+    {
+      "frame": 786,
+      "run": "SAC matched",
+      "global_step": 39779,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 787,
+      "run": "SAC matched",
+      "global_step": 40000,
+      "episode": null,
+      "episode_step": 221,
+      "heading": null
+    },
+    {
+      "frame": 788,
+      "run": "SAC matched",
+      "global_step": 40250,
+      "episode": null,
+      "episode_step": 471,
+      "heading": null
+    },
+    {
+      "frame": 789,
+      "run": "SAC matched",
+      "global_step": 40500,
+      "episode": null,
+      "episode_step": 721,
+      "heading": null
+    },
+    {
+      "frame": 790,
+      "run": "SAC matched",
+      "global_step": 40750,
+      "episode": null,
+      "episode_step": 971,
+      "heading": null
+    },
+    {
+      "frame": 791,
+      "run": "SAC matched",
+      "global_step": 41000,
+      "episode": null,
+      "episode_step": 1221,
+      "heading": null
+    },
+    {
+      "frame": 792,
+      "run": "SAC matched",
+      "global_step": 41250,
+      "episode": null,
+      "episode_step": 1471,
+      "heading": null
+    },
+    {
+      "frame": 793,
+      "run": "SAC matched",
+      "global_step": 41500,
+      "episode": null,
+      "episode_step": 1721,
+      "heading": null
+    },
+    {
+      "frame": 794,
+      "run": "SAC matched",
+      "global_step": 41654,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 795,
+      "run": "SAC matched",
+      "global_step": 41750,
+      "episode": null,
+      "episode_step": 96,
+      "heading": null
+    },
+    {
+      "frame": 796,
+      "run": "SAC matched",
+      "global_step": 42000,
+      "episode": null,
+      "episode_step": 346,
+      "heading": null
+    },
+    {
+      "frame": 797,
+      "run": "SAC matched",
+      "global_step": 42250,
+      "episode": null,
+      "episode_step": 596,
+      "heading": null
+    },
+    {
+      "frame": 798,
+      "run": "SAC matched",
+      "global_step": 42500,
+      "episode": null,
+      "episode_step": 846,
+      "heading": null
+    },
+    {
+      "frame": 799,
+      "run": "SAC matched",
+      "global_step": 42750,
+      "episode": null,
+      "episode_step": 1096,
+      "heading": null
+    },
+    {
+      "frame": 800,
+      "run": "SAC matched",
+      "global_step": 43000,
+      "episode": null,
+      "episode_step": 1346,
+      "heading": null
+    },
+    {
+      "frame": 801,
+      "run": "SAC matched",
+      "global_step": 43250,
+      "episode": null,
+      "episode_step": 1596,
+      "heading": null
+    },
+    {
+      "frame": 802,
+      "run": "SAC matched",
+      "global_step": 43500,
+      "episode": null,
+      "episode_step": 1846,
+      "heading": null
+    },
+    {
+      "frame": 803,
+      "run": "SAC matched",
+      "global_step": 43529,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 804,
+      "run": "SAC matched",
+      "global_step": 43750,
+      "episode": null,
+      "episode_step": 221,
+      "heading": null
+    },
+    {
+      "frame": 805,
+      "run": "SAC matched",
+      "global_step": 44000,
+      "episode": null,
+      "episode_step": 471,
+      "heading": null
+    },
+    {
+      "frame": 806,
+      "run": "SAC matched",
+      "global_step": 44250,
+      "episode": null,
+      "episode_step": 721,
+      "heading": null
+    },
+    {
+      "frame": 807,
+      "run": "SAC matched",
+      "global_step": 44500,
+      "episode": null,
+      "episode_step": 971,
+      "heading": null
+    },
+    {
+      "frame": 808,
+      "run": "SAC matched",
+      "global_step": 44750,
+      "episode": null,
+      "episode_step": 1221,
+      "heading": null
+    },
+    {
+      "frame": 809,
+      "run": "SAC matched",
+      "global_step": 45000,
+      "episode": null,
+      "episode_step": 1471,
+      "heading": null
+    },
+    {
+      "frame": 810,
+      "run": "SAC matched",
+      "global_step": 45250,
+      "episode": null,
+      "episode_step": 1721,
+      "heading": null
+    },
+    {
+      "frame": 811,
+      "run": "SAC matched",
+      "global_step": 45404,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 812,
+      "run": "SAC matched",
+      "global_step": 45500,
+      "episode": null,
+      "episode_step": 96,
+      "heading": null
+    },
+    {
+      "frame": 813,
+      "run": "SAC matched",
+      "global_step": 45750,
+      "episode": null,
+      "episode_step": 346,
+      "heading": null
+    },
+    {
+      "frame": 814,
+      "run": "SAC matched",
+      "global_step": 46000,
+      "episode": null,
+      "episode_step": 596,
+      "heading": null
+    },
+    {
+      "frame": 815,
+      "run": "SAC matched",
+      "global_step": 46250,
+      "episode": null,
+      "episode_step": 846,
+      "heading": null
+    },
+    {
+      "frame": 816,
+      "run": "SAC matched",
+      "global_step": 46500,
+      "episode": null,
+      "episode_step": 1096,
+      "heading": null
+    },
+    {
+      "frame": 817,
+      "run": "SAC matched",
+      "global_step": 46750,
+      "episode": null,
+      "episode_step": 1346,
+      "heading": null
+    },
+    {
+      "frame": 818,
+      "run": "SAC matched",
+      "global_step": 47000,
+      "episode": null,
+      "episode_step": 1596,
+      "heading": null
+    },
+    {
+      "frame": 819,
+      "run": "SAC matched",
+      "global_step": 47123,
+      "episode": null,
+      "episode_step": 1719,
+      "heading": null
+    },
+    {
+      "frame": 820,
+      "run": "SAC matched",
+      "global_step": 47250,
+      "episode": null,
+      "episode_step": 127,
+      "heading": null
+    },
+    {
+      "frame": 821,
+      "run": "SAC matched",
+      "global_step": 47500,
+      "episode": null,
+      "episode_step": 377,
+      "heading": null
+    },
+    {
+      "frame": 822,
+      "run": "SAC matched",
+      "global_step": 47561,
+      "episode": null,
+      "episode_step": 438,
+      "heading": null
+    },
+    {
+      "frame": 823,
+      "run": "SAC matched",
+      "global_step": 47750,
+      "episode": null,
+      "episode_step": 189,
+      "heading": null
+    },
+    {
+      "frame": 824,
+      "run": "SAC matched",
+      "global_step": 48000,
+      "episode": null,
+      "episode_step": 439,
+      "heading": null
+    },
+    {
+      "frame": 825,
+      "run": "SAC matched",
+      "global_step": 48250,
+      "episode": null,
+      "episode_step": 689,
+      "heading": null
+    },
+    {
+      "frame": 826,
+      "run": "SAC matched",
+      "global_step": 48500,
+      "episode": null,
+      "episode_step": 939,
+      "heading": null
+    },
+    {
+      "frame": 827,
+      "run": "SAC matched",
+      "global_step": 48750,
+      "episode": null,
+      "episode_step": 1189,
+      "heading": null
+    },
+    {
+      "frame": 828,
+      "run": "SAC matched",
+      "global_step": 49000,
+      "episode": null,
+      "episode_step": 1439,
+      "heading": null
+    },
+    {
+      "frame": 829,
+      "run": "SAC matched",
+      "global_step": 49250,
+      "episode": null,
+      "episode_step": 1689,
+      "heading": null
+    },
+    {
+      "frame": 830,
+      "run": "SAC matched",
+      "global_step": 49436,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 831,
+      "run": "SAC matched",
+      "global_step": 49500,
+      "episode": null,
+      "episode_step": 64,
+      "heading": null
+    },
+    {
+      "frame": 832,
+      "run": "SAC matched",
+      "global_step": 49750,
+      "episode": null,
+      "episode_step": 314,
+      "heading": null
+    },
+    {
+      "frame": 833,
+      "run": "SAC matched",
+      "global_step": 50000,
+      "episode": null,
+      "episode_step": 564,
+      "heading": null
+    },
+    {
+      "frame": 834,
+      "run": "SAC extended",
+      "global_step": 50250,
+      "episode": null,
+      "episode_step": 250,
+      "heading": null
+    },
+    {
+      "frame": 835,
+      "run": "SAC extended",
+      "global_step": 50500,
+      "episode": null,
+      "episode_step": 500,
+      "heading": null
+    },
+    {
+      "frame": 836,
+      "run": "SAC extended",
+      "global_step": 50750,
+      "episode": null,
+      "episode_step": 750,
+      "heading": null
+    },
+    {
+      "frame": 837,
+      "run": "SAC extended",
+      "global_step": 51000,
+      "episode": null,
+      "episode_step": 1000,
+      "heading": null
+    },
+    {
+      "frame": 838,
+      "run": "SAC extended",
+      "global_step": 51250,
+      "episode": null,
+      "episode_step": 1250,
+      "heading": null
+    },
+    {
+      "frame": 839,
+      "run": "SAC extended",
+      "global_step": 51500,
+      "episode": null,
+      "episode_step": 1500,
+      "heading": null
+    },
+    {
+      "frame": 840,
+      "run": "SAC extended",
+      "global_step": 51750,
+      "episode": null,
+      "episode_step": 1750,
+      "heading": null
+    },
+    {
+      "frame": 841,
+      "run": "SAC extended",
+      "global_step": 51875,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 842,
+      "run": "SAC extended",
+      "global_step": 52000,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 843,
+      "run": "SAC extended",
+      "global_step": 52250,
+      "episode": null,
+      "episode_step": 375,
+      "heading": null
+    },
+    {
+      "frame": 844,
+      "run": "SAC extended",
+      "global_step": 52500,
+      "episode": null,
+      "episode_step": 625,
+      "heading": null
+    },
+    {
+      "frame": 845,
+      "run": "SAC extended",
+      "global_step": 52750,
+      "episode": null,
+      "episode_step": 875,
+      "heading": null
+    },
+    {
+      "frame": 846,
+      "run": "SAC extended",
+      "global_step": 53000,
+      "episode": null,
+      "episode_step": 1125,
+      "heading": null
+    },
+    {
+      "frame": 847,
+      "run": "SAC extended",
+      "global_step": 53250,
+      "episode": null,
+      "episode_step": 1375,
+      "heading": null
+    },
+    {
+      "frame": 848,
+      "run": "SAC extended",
+      "global_step": 53500,
+      "episode": null,
+      "episode_step": 1625,
+      "heading": null
+    },
+    {
+      "frame": 849,
+      "run": "SAC extended",
+      "global_step": 53750,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 850,
+      "run": "SAC extended",
+      "global_step": 54000,
+      "episode": null,
+      "episode_step": 250,
+      "heading": null
+    },
+    {
+      "frame": 851,
+      "run": "SAC extended",
+      "global_step": 54250,
+      "episode": null,
+      "episode_step": 500,
+      "heading": null
+    },
+    {
+      "frame": 852,
+      "run": "SAC extended",
+      "global_step": 54500,
+      "episode": null,
+      "episode_step": 750,
+      "heading": null
+    },
+    {
+      "frame": 853,
+      "run": "SAC extended",
+      "global_step": 54750,
+      "episode": null,
+      "episode_step": 1000,
+      "heading": null
+    },
+    {
+      "frame": 854,
+      "run": "SAC extended",
+      "global_step": 55000,
+      "episode": null,
+      "episode_step": 1250,
+      "heading": null
+    },
+    {
+      "frame": 855,
+      "run": "SAC extended",
+      "global_step": 55250,
+      "episode": null,
+      "episode_step": 1500,
+      "heading": null
+    },
+    {
+      "frame": 856,
+      "run": "SAC extended",
+      "global_step": 55500,
+      "episode": null,
+      "episode_step": 1750,
+      "heading": null
+    },
+    {
+      "frame": 857,
+      "run": "SAC extended",
+      "global_step": 55625,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 858,
+      "run": "SAC extended",
+      "global_step": 55750,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 859,
+      "run": "SAC extended",
+      "global_step": 56000,
+      "episode": null,
+      "episode_step": 375,
+      "heading": null
+    },
+    {
+      "frame": 860,
+      "run": "SAC extended",
+      "global_step": 56250,
+      "episode": null,
+      "episode_step": 625,
+      "heading": null
+    },
+    {
+      "frame": 861,
+      "run": "SAC extended",
+      "global_step": 56500,
+      "episode": null,
+      "episode_step": 875,
+      "heading": null
+    },
+    {
+      "frame": 862,
+      "run": "SAC extended",
+      "global_step": 56750,
+      "episode": null,
+      "episode_step": 1125,
+      "heading": null
+    },
+    {
+      "frame": 863,
+      "run": "SAC extended",
+      "global_step": 57000,
+      "episode": null,
+      "episode_step": 1375,
+      "heading": null
+    },
+    {
+      "frame": 864,
+      "run": "SAC extended",
+      "global_step": 57250,
+      "episode": null,
+      "episode_step": 1625,
+      "heading": null
+    },
+    {
+      "frame": 865,
+      "run": "SAC extended",
+      "global_step": 57500,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 866,
+      "run": "SAC extended",
+      "global_step": 57750,
+      "episode": null,
+      "episode_step": 250,
+      "heading": null
+    },
+    {
+      "frame": 867,
+      "run": "SAC extended",
+      "global_step": 57821,
+      "episode": null,
+      "episode_step": 321,
+      "heading": null
+    },
+    {
+      "frame": 868,
+      "run": "SAC extended",
+      "global_step": 58000,
+      "episode": null,
+      "episode_step": 179,
+      "heading": null
+    },
+    {
+      "frame": 869,
+      "run": "SAC extended",
+      "global_step": 58196,
+      "episode": null,
+      "episode_step": 375,
+      "heading": null
+    },
+    {
+      "frame": 870,
+      "run": "SAC extended",
+      "global_step": 58250,
+      "episode": null,
+      "episode_step": 54,
+      "heading": null
+    },
+    {
+      "frame": 871,
+      "run": "SAC extended",
+      "global_step": 58453,
+      "episode": null,
+      "episode_step": 257,
+      "heading": null
+    },
+    {
+      "frame": 872,
+      "run": "SAC extended",
+      "global_step": 58500,
+      "episode": null,
+      "episode_step": 47,
+      "heading": null
+    },
+    {
+      "frame": 873,
+      "run": "SAC extended",
+      "global_step": 58750,
+      "episode": null,
+      "episode_step": 297,
+      "heading": null
+    },
+    {
+      "frame": 874,
+      "run": "SAC extended",
+      "global_step": 58864,
+      "episode": null,
+      "episode_step": 411,
+      "heading": null
+    },
+    {
+      "frame": 875,
+      "run": "SAC extended",
+      "global_step": 59000,
+      "episode": null,
+      "episode_step": 136,
+      "heading": null
+    },
+    {
+      "frame": 876,
+      "run": "SAC extended",
+      "global_step": 59250,
+      "episode": null,
+      "episode_step": 386,
+      "heading": null
+    },
+    {
+      "frame": 877,
+      "run": "SAC extended",
+      "global_step": 59500,
+      "episode": null,
+      "episode_step": 636,
+      "heading": null
+    },
+    {
+      "frame": 878,
+      "run": "SAC extended",
+      "global_step": 59580,
+      "episode": null,
+      "episode_step": 716,
+      "heading": null
+    },
+    {
+      "frame": 879,
+      "run": "SAC extended",
+      "global_step": 59750,
+      "episode": null,
+      "episode_step": 170,
+      "heading": null
+    },
+    {
+      "frame": 880,
+      "run": "SAC extended",
+      "global_step": 60000,
+      "episode": null,
+      "episode_step": 420,
+      "heading": null
+    },
+    {
+      "frame": 881,
+      "run": "SAC extended",
+      "global_step": 60076,
+      "episode": null,
+      "episode_step": 496,
+      "heading": null
+    },
+    {
+      "frame": 882,
+      "run": "SAC extended",
+      "global_step": 60250,
+      "episode": null,
+      "episode_step": 174,
+      "heading": null
+    },
+    {
+      "frame": 883,
+      "run": "SAC extended",
+      "global_step": 60500,
+      "episode": null,
+      "episode_step": 424,
+      "heading": null
+    },
+    {
+      "frame": 884,
+      "run": "SAC extended",
+      "global_step": 60750,
+      "episode": null,
+      "episode_step": 674,
+      "heading": null
+    },
+    {
+      "frame": 885,
+      "run": "SAC extended",
+      "global_step": 60981,
+      "episode": null,
+      "episode_step": 905,
+      "heading": null
+    },
+    {
+      "frame": 886,
+      "run": "SAC extended",
+      "global_step": 61000,
+      "episode": null,
+      "episode_step": 19,
+      "heading": null
+    },
+    {
+      "frame": 887,
+      "run": "SAC extended",
+      "global_step": 61250,
+      "episode": null,
+      "episode_step": 269,
+      "heading": null
+    },
+    {
+      "frame": 888,
+      "run": "SAC extended",
+      "global_step": 61500,
+      "episode": null,
+      "episode_step": 519,
+      "heading": null
+    },
+    {
+      "frame": 889,
+      "run": "SAC extended",
+      "global_step": 61582,
+      "episode": null,
+      "episode_step": 601,
+      "heading": null
+    },
+    {
+      "frame": 890,
+      "run": "SAC extended",
+      "global_step": 61750,
+      "episode": null,
+      "episode_step": 168,
+      "heading": null
+    },
+    {
+      "frame": 891,
+      "run": "SAC extended",
+      "global_step": 62000,
+      "episode": null,
+      "episode_step": 418,
+      "heading": null
+    },
+    {
+      "frame": 892,
+      "run": "SAC extended",
+      "global_step": 62146,
+      "episode": null,
+      "episode_step": 564,
+      "heading": null
+    },
+    {
+      "frame": 893,
+      "run": "SAC extended",
+      "global_step": 62250,
+      "episode": null,
+      "episode_step": 104,
+      "heading": null
+    },
+    {
+      "frame": 894,
+      "run": "SAC extended",
+      "global_step": 62500,
+      "episode": null,
+      "episode_step": 354,
+      "heading": null
+    },
+    {
+      "frame": 895,
+      "run": "SAC extended",
+      "global_step": 62750,
+      "episode": null,
+      "episode_step": 604,
+      "heading": null
+    },
+    {
+      "frame": 896,
+      "run": "SAC extended",
+      "global_step": 62767,
+      "episode": null,
+      "episode_step": 621,
+      "heading": null
+    },
+    {
+      "frame": 897,
+      "run": "SAC extended",
+      "global_step": 62977,
+      "episode": null,
+      "episode_step": 210,
+      "heading": null
+    },
+    {
+      "frame": 898,
+      "run": "SAC extended",
+      "global_step": 63000,
+      "episode": null,
+      "episode_step": 23,
+      "heading": null
+    },
+    {
+      "frame": 899,
+      "run": "SAC extended",
+      "global_step": 63250,
+      "episode": null,
+      "episode_step": 273,
+      "heading": null
+    },
+    {
+      "frame": 900,
+      "run": "SAC extended",
+      "global_step": 63263,
+      "episode": null,
+      "episode_step": 286,
+      "heading": null
+    },
+    {
+      "frame": 901,
+      "run": "SAC extended",
+      "global_step": 63500,
+      "episode": null,
+      "episode_step": 237,
+      "heading": null
+    },
+    {
+      "frame": 902,
+      "run": "SAC extended",
+      "global_step": 63673,
+      "episode": null,
+      "episode_step": 410,
+      "heading": null
+    },
+    {
+      "frame": 903,
+      "run": "SAC extended",
+      "global_step": 63750,
+      "episode": null,
+      "episode_step": 77,
+      "heading": null
+    },
+    {
+      "frame": 904,
+      "run": "SAC extended",
+      "global_step": 64000,
+      "episode": null,
+      "episode_step": 327,
+      "heading": null
+    },
+    {
+      "frame": 905,
+      "run": "SAC extended",
+      "global_step": 64109,
+      "episode": null,
+      "episode_step": 436,
+      "heading": null
+    },
+    {
+      "frame": 906,
+      "run": "SAC extended",
+      "global_step": 64250,
+      "episode": null,
+      "episode_step": 141,
+      "heading": null
+    },
+    {
+      "frame": 907,
+      "run": "SAC extended",
+      "global_step": 64367,
+      "episode": null,
+      "episode_step": 258,
+      "heading": null
+    },
+    {
+      "frame": 908,
+      "run": "SAC extended",
+      "global_step": 64500,
+      "episode": null,
+      "episode_step": 133,
+      "heading": null
+    },
+    {
+      "frame": 909,
+      "run": "SAC extended",
+      "global_step": 64750,
+      "episode": null,
+      "episode_step": 383,
+      "heading": null
+    },
+    {
+      "frame": 910,
+      "run": "SAC extended",
+      "global_step": 65000,
+      "episode": null,
+      "episode_step": 633,
+      "heading": null
+    },
+    {
+      "frame": 911,
+      "run": "SAC extended",
+      "global_step": 65011,
+      "episode": null,
+      "episode_step": 644,
+      "heading": null
+    },
+    {
+      "frame": 912,
+      "run": "SAC extended",
+      "global_step": 65250,
+      "episode": null,
+      "episode_step": 239,
+      "heading": null
+    },
+    {
+      "frame": 913,
+      "run": "SAC extended",
+      "global_step": 65375,
+      "episode": null,
+      "episode_step": 364,
+      "heading": null
+    },
+    {
+      "frame": 914,
+      "run": "SAC extended",
+      "global_step": 65500,
+      "episode": null,
+      "episode_step": 125,
+      "heading": null
+    },
+    {
+      "frame": 915,
+      "run": "SAC extended",
+      "global_step": 65750,
+      "episode": null,
+      "episode_step": 375,
+      "heading": null
+    },
+    {
+      "frame": 916,
+      "run": "SAC extended",
+      "global_step": 65832,
+      "episode": null,
+      "episode_step": 457,
+      "heading": null
+    },
+    {
+      "frame": 917,
+      "run": "SAC extended",
+      "global_step": 65990,
+      "episode": null,
+      "episode_step": 158,
+      "heading": null
+    },
+    {
+      "frame": 918,
+      "run": "SAC extended",
+      "global_step": 66000,
+      "episode": null,
+      "episode_step": 10,
+      "heading": null
+    },
+    {
+      "frame": 919,
+      "run": "SAC extended",
+      "global_step": 66248,
+      "episode": null,
+      "episode_step": 258,
+      "heading": null
+    },
+    {
+      "frame": 920,
+      "run": "SAC extended",
+      "global_step": 66250,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 921,
+      "run": "SAC extended",
+      "global_step": 66500,
+      "episode": null,
+      "episode_step": 252,
+      "heading": null
+    },
+    {
+      "frame": 922,
+      "run": "SAC extended",
+      "global_step": 66750,
+      "episode": null,
+      "episode_step": 502,
+      "heading": null
+    },
+    {
+      "frame": 923,
+      "run": "SAC extended",
+      "global_step": 67000,
+      "episode": null,
+      "episode_step": 752,
+      "heading": null
+    },
+    {
+      "frame": 924,
+      "run": "SAC extended",
+      "global_step": 67047,
+      "episode": null,
+      "episode_step": 799,
+      "heading": null
+    },
+    {
+      "frame": 925,
+      "run": "SAC extended",
+      "global_step": 67250,
+      "episode": null,
+      "episode_step": 203,
+      "heading": null
+    },
+    {
+      "frame": 926,
+      "run": "SAC extended",
+      "global_step": 67500,
+      "episode": null,
+      "episode_step": 453,
+      "heading": null
+    },
+    {
+      "frame": 927,
+      "run": "SAC extended",
+      "global_step": 67501,
+      "episode": null,
+      "episode_step": 454,
+      "heading": null
+    },
+    {
+      "frame": 928,
+      "run": "SAC extended",
+      "global_step": 67750,
+      "episode": null,
+      "episode_step": 249,
+      "heading": null
+    },
+    {
+      "frame": 929,
+      "run": "SAC extended",
+      "global_step": 68000,
+      "episode": null,
+      "episode_step": 499,
+      "heading": null
+    },
+    {
+      "frame": 930,
+      "run": "SAC extended",
+      "global_step": 68250,
+      "episode": null,
+      "episode_step": 749,
+      "heading": null
+    },
+    {
+      "frame": 931,
+      "run": "SAC extended",
+      "global_step": 68352,
+      "episode": null,
+      "episode_step": 851,
+      "heading": null
+    },
+    {
+      "frame": 932,
+      "run": "SAC extended",
+      "global_step": 68500,
+      "episode": null,
+      "episode_step": 148,
+      "heading": null
+    },
+    {
+      "frame": 933,
+      "run": "SAC extended",
+      "global_step": 68750,
+      "episode": null,
+      "episode_step": 398,
+      "heading": null
+    },
+    {
+      "frame": 934,
+      "run": "SAC extended",
+      "global_step": 69000,
+      "episode": null,
+      "episode_step": 648,
+      "heading": null
+    },
+    {
+      "frame": 935,
+      "run": "SAC extended",
+      "global_step": 69250,
+      "episode": null,
+      "episode_step": 898,
+      "heading": null
+    },
+    {
+      "frame": 936,
+      "run": "SAC extended",
+      "global_step": 69500,
+      "episode": null,
+      "episode_step": 1148,
+      "heading": null
+    },
+    {
+      "frame": 937,
+      "run": "SAC extended",
+      "global_step": 69750,
+      "episode": null,
+      "episode_step": 1398,
+      "heading": null
+    },
+    {
+      "frame": 938,
+      "run": "SAC extended",
+      "global_step": 69905,
+      "episode": null,
+      "episode_step": 1553,
+      "heading": null
+    },
+    {
+      "frame": 939,
+      "run": "SAC extended",
+      "global_step": 70000,
+      "episode": null,
+      "episode_step": 95,
+      "heading": null
+    },
+    {
+      "frame": 940,
+      "run": "SAC extended",
+      "global_step": 70250,
+      "episode": null,
+      "episode_step": 345,
+      "heading": null
+    },
+    {
+      "frame": 941,
+      "run": "SAC extended",
+      "global_step": 70275,
+      "episode": null,
+      "episode_step": 370,
+      "heading": null
+    },
+    {
+      "frame": 942,
+      "run": "SAC extended",
+      "global_step": 70500,
+      "episode": null,
+      "episode_step": 225,
+      "heading": null
+    },
+    {
+      "frame": 943,
+      "run": "SAC extended",
+      "global_step": 70750,
+      "episode": null,
+      "episode_step": 475,
+      "heading": null
+    },
+    {
+      "frame": 944,
+      "run": "SAC extended",
+      "global_step": 71000,
+      "episode": null,
+      "episode_step": 725,
+      "heading": null
+    },
+    {
+      "frame": 945,
+      "run": "SAC extended",
+      "global_step": 71250,
+      "episode": null,
+      "episode_step": 975,
+      "heading": null
+    },
+    {
+      "frame": 946,
+      "run": "SAC extended",
+      "global_step": 71500,
+      "episode": null,
+      "episode_step": 1225,
+      "heading": null
+    },
+    {
+      "frame": 947,
+      "run": "SAC extended",
+      "global_step": 71509,
+      "episode": null,
+      "episode_step": 1234,
+      "heading": null
+    },
+    {
+      "frame": 948,
+      "run": "SAC extended",
+      "global_step": 71750,
+      "episode": null,
+      "episode_step": 241,
+      "heading": null
+    },
+    {
+      "frame": 949,
+      "run": "SAC extended",
+      "global_step": 72000,
+      "episode": null,
+      "episode_step": 491,
+      "heading": null
+    },
+    {
+      "frame": 950,
+      "run": "SAC extended",
+      "global_step": 72250,
+      "episode": null,
+      "episode_step": 741,
+      "heading": null
+    },
+    {
+      "frame": 951,
+      "run": "SAC extended",
+      "global_step": 72500,
+      "episode": null,
+      "episode_step": 991,
+      "heading": null
+    },
+    {
+      "frame": 952,
+      "run": "SAC extended",
+      "global_step": 72748,
+      "episode": null,
+      "episode_step": 1239,
+      "heading": null
+    },
+    {
+      "frame": 953,
+      "run": "SAC extended",
+      "global_step": 72750,
+      "episode": null,
+      "episode_step": 2,
+      "heading": null
+    },
+    {
+      "frame": 954,
+      "run": "SAC extended",
+      "global_step": 73000,
+      "episode": null,
+      "episode_step": 252,
+      "heading": null
+    },
+    {
+      "frame": 955,
+      "run": "SAC extended",
+      "global_step": 73054,
+      "episode": null,
+      "episode_step": 306,
+      "heading": null
+    },
+    {
+      "frame": 956,
+      "run": "SAC extended",
+      "global_step": 73250,
+      "episode": null,
+      "episode_step": 196,
+      "heading": null
+    },
+    {
+      "frame": 957,
+      "run": "SAC extended",
+      "global_step": 73500,
+      "episode": null,
+      "episode_step": 446,
+      "heading": null
+    },
+    {
+      "frame": 958,
+      "run": "SAC extended",
+      "global_step": 73750,
+      "episode": null,
+      "episode_step": 696,
+      "heading": null
+    },
+    {
+      "frame": 959,
+      "run": "SAC extended",
+      "global_step": 74000,
+      "episode": null,
+      "episode_step": 946,
+      "heading": null
+    },
+    {
+      "frame": 960,
+      "run": "SAC extended",
+      "global_step": 74250,
+      "episode": null,
+      "episode_step": 1196,
+      "heading": null
+    },
+    {
+      "frame": 961,
+      "run": "SAC extended",
+      "global_step": 74256,
+      "episode": null,
+      "episode_step": 1202,
+      "heading": null
+    },
+    {
+      "frame": 962,
+      "run": "SAC extended",
+      "global_step": 74500,
+      "episode": null,
+      "episode_step": 244,
+      "heading": null
+    },
+    {
+      "frame": 963,
+      "run": "SAC extended",
+      "global_step": 74616,
+      "episode": null,
+      "episode_step": 360,
+      "heading": null
+    },
+    {
+      "frame": 964,
+      "run": "SAC extended",
+      "global_step": 74750,
+      "episode": null,
+      "episode_step": 134,
+      "heading": null
+    },
+    {
+      "frame": 965,
+      "run": "SAC extended",
+      "global_step": 75000,
+      "episode": null,
+      "episode_step": 384,
+      "heading": null
+    },
+    {
+      "frame": 966,
+      "run": "SAC extended",
+      "global_step": 75250,
+      "episode": null,
+      "episode_step": 634,
+      "heading": null
+    },
+    {
+      "frame": 967,
+      "run": "SAC extended",
+      "global_step": 75500,
+      "episode": null,
+      "episode_step": 884,
+      "heading": null
+    },
+    {
+      "frame": 968,
+      "run": "SAC extended",
+      "global_step": 75750,
+      "episode": null,
+      "episode_step": 1134,
+      "heading": null
+    },
+    {
+      "frame": 969,
+      "run": "SAC extended",
+      "global_step": 76000,
+      "episode": null,
+      "episode_step": 1384,
+      "heading": null
+    },
+    {
+      "frame": 970,
+      "run": "SAC extended",
+      "global_step": 76250,
+      "episode": null,
+      "episode_step": 1634,
+      "heading": null
+    },
+    {
+      "frame": 971,
+      "run": "SAC extended",
+      "global_step": 76491,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 972,
+      "run": "SAC extended",
+      "global_step": 76500,
+      "episode": null,
+      "episode_step": 9,
+      "heading": null
+    },
+    {
+      "frame": 973,
+      "run": "SAC extended",
+      "global_step": 76750,
+      "episode": null,
+      "episode_step": 259,
+      "heading": null
+    },
+    {
+      "frame": 974,
+      "run": "SAC extended",
+      "global_step": 76936,
+      "episode": null,
+      "episode_step": 445,
+      "heading": null
+    },
+    {
+      "frame": 975,
+      "run": "SAC extended",
+      "global_step": 77000,
+      "episode": null,
+      "episode_step": 64,
+      "heading": null
+    },
+    {
+      "frame": 976,
+      "run": "SAC extended",
+      "global_step": 77250,
+      "episode": null,
+      "episode_step": 314,
+      "heading": null
+    },
+    {
+      "frame": 977,
+      "run": "SAC extended",
+      "global_step": 77500,
+      "episode": null,
+      "episode_step": 564,
+      "heading": null
+    },
+    {
+      "frame": 978,
+      "run": "SAC extended",
+      "global_step": 77750,
+      "episode": null,
+      "episode_step": 814,
+      "heading": null
+    },
+    {
+      "frame": 979,
+      "run": "SAC extended",
+      "global_step": 77803,
+      "episode": null,
+      "episode_step": 867,
+      "heading": null
+    },
+    {
+      "frame": 980,
+      "run": "SAC extended",
+      "global_step": 78000,
+      "episode": null,
+      "episode_step": 197,
+      "heading": null
+    },
+    {
+      "frame": 981,
+      "run": "SAC extended",
+      "global_step": 78250,
+      "episode": null,
+      "episode_step": 447,
+      "heading": null
+    },
+    {
+      "frame": 982,
+      "run": "SAC extended",
+      "global_step": 78500,
+      "episode": null,
+      "episode_step": 697,
+      "heading": null
+    },
+    {
+      "frame": 983,
+      "run": "SAC extended",
+      "global_step": 78750,
+      "episode": null,
+      "episode_step": 947,
+      "heading": null
+    },
+    {
+      "frame": 984,
+      "run": "SAC extended",
+      "global_step": 79000,
+      "episode": null,
+      "episode_step": 1197,
+      "heading": null
+    },
+    {
+      "frame": 985,
+      "run": "SAC extended",
+      "global_step": 79083,
+      "episode": null,
+      "episode_step": 1280,
+      "heading": null
+    },
+    {
+      "frame": 986,
+      "run": "SAC extended",
+      "global_step": 79250,
+      "episode": null,
+      "episode_step": 167,
+      "heading": null
+    },
+    {
+      "frame": 987,
+      "run": "SAC extended",
+      "global_step": 79500,
+      "episode": null,
+      "episode_step": 417,
+      "heading": null
+    },
+    {
+      "frame": 988,
+      "run": "SAC extended",
+      "global_step": 79750,
+      "episode": null,
+      "episode_step": 667,
+      "heading": null
+    },
+    {
+      "frame": 989,
+      "run": "SAC extended",
+      "global_step": 80000,
+      "episode": null,
+      "episode_step": 917,
+      "heading": null
+    },
+    {
+      "frame": 990,
+      "run": "SAC extended",
+      "global_step": 80250,
+      "episode": null,
+      "episode_step": 1167,
+      "heading": null
+    },
+    {
+      "frame": 991,
+      "run": "SAC extended",
+      "global_step": 80500,
+      "episode": null,
+      "episode_step": 1417,
+      "heading": null
+    },
+    {
+      "frame": 992,
+      "run": "SAC extended",
+      "global_step": 80578,
+      "episode": null,
+      "episode_step": 1495,
+      "heading": null
+    },
+    {
+      "frame": 993,
+      "run": "SAC extended",
+      "global_step": 80750,
+      "episode": null,
+      "episode_step": 172,
+      "heading": null
+    },
+    {
+      "frame": 994,
+      "run": "SAC extended",
+      "global_step": 81000,
+      "episode": null,
+      "episode_step": 422,
+      "heading": null
+    },
+    {
+      "frame": 995,
+      "run": "SAC extended",
+      "global_step": 81250,
+      "episode": null,
+      "episode_step": 672,
+      "heading": null
+    },
+    {
+      "frame": 996,
+      "run": "SAC extended",
+      "global_step": 81500,
+      "episode": null,
+      "episode_step": 922,
+      "heading": null
+    },
+    {
+      "frame": 997,
+      "run": "SAC extended",
+      "global_step": 81750,
+      "episode": null,
+      "episode_step": 1172,
+      "heading": null
+    },
+    {
+      "frame": 998,
+      "run": "SAC extended",
+      "global_step": 81771,
+      "episode": null,
+      "episode_step": 1193,
+      "heading": null
+    },
+    {
+      "frame": 999,
+      "run": "SAC extended",
+      "global_step": 82000,
+      "episode": null,
+      "episode_step": 229,
+      "heading": null
+    },
+    {
+      "frame": 1000,
+      "run": "SAC extended",
+      "global_step": 82250,
+      "episode": null,
+      "episode_step": 479,
+      "heading": null
+    },
+    {
+      "frame": 1001,
+      "run": "SAC extended",
+      "global_step": 82500,
+      "episode": null,
+      "episode_step": 729,
+      "heading": null
+    },
+    {
+      "frame": 1002,
+      "run": "SAC extended",
+      "global_step": 82750,
+      "episode": null,
+      "episode_step": 979,
+      "heading": null
+    },
+    {
+      "frame": 1003,
+      "run": "SAC extended",
+      "global_step": 83000,
+      "episode": null,
+      "episode_step": 1229,
+      "heading": null
+    },
+    {
+      "frame": 1004,
+      "run": "SAC extended",
+      "global_step": 83250,
+      "episode": null,
+      "episode_step": 1479,
+      "heading": null
+    },
+    {
+      "frame": 1005,
+      "run": "SAC extended",
+      "global_step": 83500,
+      "episode": null,
+      "episode_step": 1729,
+      "heading": null
+    },
+    {
+      "frame": 1006,
+      "run": "SAC extended",
+      "global_step": 83646,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1007,
+      "run": "SAC extended",
+      "global_step": 83750,
+      "episode": null,
+      "episode_step": 104,
+      "heading": null
+    },
+    {
+      "frame": 1008,
+      "run": "SAC extended",
+      "global_step": 84000,
+      "episode": null,
+      "episode_step": 354,
+      "heading": null
+    },
+    {
+      "frame": 1009,
+      "run": "SAC extended",
+      "global_step": 84250,
+      "episode": null,
+      "episode_step": 604,
+      "heading": null
+    },
+    {
+      "frame": 1010,
+      "run": "SAC extended",
+      "global_step": 84500,
+      "episode": null,
+      "episode_step": 854,
+      "heading": null
+    },
+    {
+      "frame": 1011,
+      "run": "SAC extended",
+      "global_step": 84750,
+      "episode": null,
+      "episode_step": 1104,
+      "heading": null
+    },
+    {
+      "frame": 1012,
+      "run": "SAC extended",
+      "global_step": 85000,
+      "episode": null,
+      "episode_step": 1354,
+      "heading": null
+    },
+    {
+      "frame": 1013,
+      "run": "SAC extended",
+      "global_step": 85250,
+      "episode": null,
+      "episode_step": 1604,
+      "heading": null
+    },
+    {
+      "frame": 1014,
+      "run": "SAC extended",
+      "global_step": 85437,
+      "episode": null,
+      "episode_step": 1791,
+      "heading": null
+    },
+    {
+      "frame": 1015,
+      "run": "SAC extended",
+      "global_step": 85500,
+      "episode": null,
+      "episode_step": 63,
+      "heading": null
+    },
+    {
+      "frame": 1016,
+      "run": "SAC extended",
+      "global_step": 85750,
+      "episode": null,
+      "episode_step": 313,
+      "heading": null
+    },
+    {
+      "frame": 1017,
+      "run": "SAC extended",
+      "global_step": 86000,
+      "episode": null,
+      "episode_step": 563,
+      "heading": null
+    },
+    {
+      "frame": 1018,
+      "run": "SAC extended",
+      "global_step": 86250,
+      "episode": null,
+      "episode_step": 813,
+      "heading": null
+    },
+    {
+      "frame": 1019,
+      "run": "SAC extended",
+      "global_step": 86500,
+      "episode": null,
+      "episode_step": 1063,
+      "heading": null
+    },
+    {
+      "frame": 1020,
+      "run": "SAC extended",
+      "global_step": 86750,
+      "episode": null,
+      "episode_step": 1313,
+      "heading": null
+    },
+    {
+      "frame": 1021,
+      "run": "SAC extended",
+      "global_step": 87000,
+      "episode": null,
+      "episode_step": 1563,
+      "heading": null
+    },
+    {
+      "frame": 1022,
+      "run": "SAC extended",
+      "global_step": 87250,
+      "episode": null,
+      "episode_step": 1813,
+      "heading": null
+    },
+    {
+      "frame": 1023,
+      "run": "SAC extended",
+      "global_step": 87312,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1024,
+      "run": "SAC extended",
+      "global_step": 87500,
+      "episode": null,
+      "episode_step": 188,
+      "heading": null
+    },
+    {
+      "frame": 1025,
+      "run": "SAC extended",
+      "global_step": 87750,
+      "episode": null,
+      "episode_step": 438,
+      "heading": null
+    },
+    {
+      "frame": 1026,
+      "run": "SAC extended",
+      "global_step": 88000,
+      "episode": null,
+      "episode_step": 688,
+      "heading": null
+    },
+    {
+      "frame": 1027,
+      "run": "SAC extended",
+      "global_step": 88250,
+      "episode": null,
+      "episode_step": 938,
+      "heading": null
+    },
+    {
+      "frame": 1028,
+      "run": "SAC extended",
+      "global_step": 88500,
+      "episode": null,
+      "episode_step": 1188,
+      "heading": null
+    },
+    {
+      "frame": 1029,
+      "run": "SAC extended",
+      "global_step": 88750,
+      "episode": null,
+      "episode_step": 1438,
+      "heading": null
+    },
+    {
+      "frame": 1030,
+      "run": "SAC extended",
+      "global_step": 88788,
+      "episode": null,
+      "episode_step": 1476,
+      "heading": null
+    },
+    {
+      "frame": 1031,
+      "run": "SAC extended",
+      "global_step": 89000,
+      "episode": null,
+      "episode_step": 212,
+      "heading": null
+    },
+    {
+      "frame": 1032,
+      "run": "SAC extended",
+      "global_step": 89250,
+      "episode": null,
+      "episode_step": 462,
+      "heading": null
+    },
+    {
+      "frame": 1033,
+      "run": "SAC extended",
+      "global_step": 89500,
+      "episode": null,
+      "episode_step": 712,
+      "heading": null
+    },
+    {
+      "frame": 1034,
+      "run": "SAC extended",
+      "global_step": 89750,
+      "episode": null,
+      "episode_step": 962,
+      "heading": null
+    },
+    {
+      "frame": 1035,
+      "run": "SAC extended",
+      "global_step": 90000,
+      "episode": null,
+      "episode_step": 1212,
+      "heading": null
+    },
+    {
+      "frame": 1036,
+      "run": "SAC extended",
+      "global_step": 90250,
+      "episode": null,
+      "episode_step": 1462,
+      "heading": null
+    },
+    {
+      "frame": 1037,
+      "run": "SAC extended",
+      "global_step": 90475,
+      "episode": null,
+      "episode_step": 1687,
+      "heading": null
+    },
+    {
+      "frame": 1038,
+      "run": "SAC extended",
+      "global_step": 90500,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 1039,
+      "run": "SAC extended",
+      "global_step": 90750,
+      "episode": null,
+      "episode_step": 275,
+      "heading": null
+    },
+    {
+      "frame": 1040,
+      "run": "SAC extended",
+      "global_step": 91000,
+      "episode": null,
+      "episode_step": 525,
+      "heading": null
+    },
+    {
+      "frame": 1041,
+      "run": "SAC extended",
+      "global_step": 91250,
+      "episode": null,
+      "episode_step": 775,
+      "heading": null
+    },
+    {
+      "frame": 1042,
+      "run": "SAC extended",
+      "global_step": 91500,
+      "episode": null,
+      "episode_step": 1025,
+      "heading": null
+    },
+    {
+      "frame": 1043,
+      "run": "SAC extended",
+      "global_step": 91750,
+      "episode": null,
+      "episode_step": 1275,
+      "heading": null
+    },
+    {
+      "frame": 1044,
+      "run": "SAC extended",
+      "global_step": 92000,
+      "episode": null,
+      "episode_step": 1525,
+      "heading": null
+    },
+    {
+      "frame": 1045,
+      "run": "SAC extended",
+      "global_step": 92250,
+      "episode": null,
+      "episode_step": 1775,
+      "heading": null
+    },
+    {
+      "frame": 1046,
+      "run": "SAC extended",
+      "global_step": 92350,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1047,
+      "run": "SAC extended",
+      "global_step": 92500,
+      "episode": null,
+      "episode_step": 150,
+      "heading": null
+    },
+    {
+      "frame": 1048,
+      "run": "SAC extended",
+      "global_step": 92750,
+      "episode": null,
+      "episode_step": 400,
+      "heading": null
+    },
+    {
+      "frame": 1049,
+      "run": "SAC extended",
+      "global_step": 93000,
+      "episode": null,
+      "episode_step": 650,
+      "heading": null
+    },
+    {
+      "frame": 1050,
+      "run": "SAC extended",
+      "global_step": 93250,
+      "episode": null,
+      "episode_step": 900,
+      "heading": null
+    },
+    {
+      "frame": 1051,
+      "run": "SAC extended",
+      "global_step": 93500,
+      "episode": null,
+      "episode_step": 1150,
+      "heading": null
+    },
+    {
+      "frame": 1052,
+      "run": "SAC extended",
+      "global_step": 93750,
+      "episode": null,
+      "episode_step": 1400,
+      "heading": null
+    },
+    {
+      "frame": 1053,
+      "run": "SAC extended",
+      "global_step": 94000,
+      "episode": null,
+      "episode_step": 1650,
+      "heading": null
+    },
+    {
+      "frame": 1054,
+      "run": "SAC extended",
+      "global_step": 94225,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1055,
+      "run": "SAC extended",
+      "global_step": 94250,
+      "episode": null,
+      "episode_step": 25,
+      "heading": null
+    },
+    {
+      "frame": 1056,
+      "run": "SAC extended",
+      "global_step": 94500,
+      "episode": null,
+      "episode_step": 275,
+      "heading": null
+    },
+    {
+      "frame": 1057,
+      "run": "SAC extended",
+      "global_step": 94750,
+      "episode": null,
+      "episode_step": 525,
+      "heading": null
+    },
+    {
+      "frame": 1058,
+      "run": "SAC extended",
+      "global_step": 95000,
+      "episode": null,
+      "episode_step": 775,
+      "heading": null
+    },
+    {
+      "frame": 1059,
+      "run": "SAC extended",
+      "global_step": 95250,
+      "episode": null,
+      "episode_step": 1025,
+      "heading": null
+    },
+    {
+      "frame": 1060,
+      "run": "SAC extended",
+      "global_step": 95500,
+      "episode": null,
+      "episode_step": 1275,
+      "heading": null
+    },
+    {
+      "frame": 1061,
+      "run": "SAC extended",
+      "global_step": 95750,
+      "episode": null,
+      "episode_step": 1525,
+      "heading": null
+    },
+    {
+      "frame": 1062,
+      "run": "SAC extended",
+      "global_step": 95995,
+      "episode": null,
+      "episode_step": 1770,
+      "heading": null
+    },
+    {
+      "frame": 1063,
+      "run": "SAC extended",
+      "global_step": 96000,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 1064,
+      "run": "SAC extended",
+      "global_step": 96250,
+      "episode": null,
+      "episode_step": 255,
+      "heading": null
+    },
+    {
+      "frame": 1065,
+      "run": "SAC extended",
+      "global_step": 96500,
+      "episode": null,
+      "episode_step": 505,
+      "heading": null
+    },
+    {
+      "frame": 1066,
+      "run": "SAC extended",
+      "global_step": 96750,
+      "episode": null,
+      "episode_step": 755,
+      "heading": null
+    },
+    {
+      "frame": 1067,
+      "run": "SAC extended",
+      "global_step": 97000,
+      "episode": null,
+      "episode_step": 1005,
+      "heading": null
+    },
+    {
+      "frame": 1068,
+      "run": "SAC extended",
+      "global_step": 97250,
+      "episode": null,
+      "episode_step": 1255,
+      "heading": null
+    },
+    {
+      "frame": 1069,
+      "run": "SAC extended",
+      "global_step": 97500,
+      "episode": null,
+      "episode_step": 1505,
+      "heading": null
+    },
+    {
+      "frame": 1070,
+      "run": "SAC extended",
+      "global_step": 97750,
+      "episode": null,
+      "episode_step": 1755,
+      "heading": null
+    },
+    {
+      "frame": 1071,
+      "run": "SAC extended",
+      "global_step": 97870,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1072,
+      "run": "SAC extended",
+      "global_step": 98000,
+      "episode": null,
+      "episode_step": 130,
+      "heading": null
+    },
+    {
+      "frame": 1073,
+      "run": "SAC extended",
+      "global_step": 98250,
+      "episode": null,
+      "episode_step": 380,
+      "heading": null
+    },
+    {
+      "frame": 1074,
+      "run": "SAC extended",
+      "global_step": 98500,
+      "episode": null,
+      "episode_step": 630,
+      "heading": null
+    },
+    {
+      "frame": 1075,
+      "run": "SAC extended",
+      "global_step": 98750,
+      "episode": null,
+      "episode_step": 880,
+      "heading": null
+    },
+    {
+      "frame": 1076,
+      "run": "SAC extended",
+      "global_step": 99000,
+      "episode": null,
+      "episode_step": 1130,
+      "heading": null
+    },
+    {
+      "frame": 1077,
+      "run": "SAC extended",
+      "global_step": 99250,
+      "episode": null,
+      "episode_step": 1380,
+      "heading": null
+    },
+    {
+      "frame": 1078,
+      "run": "SAC extended",
+      "global_step": 99500,
+      "episode": null,
+      "episode_step": 1630,
+      "heading": null
+    },
+    {
+      "frame": 1079,
+      "run": "SAC extended",
+      "global_step": 99745,
+      "episode": null,
+      "episode_step": 1875,
+      "heading": null
+    },
+    {
+      "frame": 1080,
+      "run": "SAC extended",
+      "global_step": 99750,
+      "episode": null,
+      "episode_step": 5,
+      "heading": null
+    },
+    {
+      "frame": 1081,
+      "run": "SAC extended",
+      "global_step": 100000,
+      "episode": null,
+      "episode_step": 255,
+      "heading": null
+    }
+  ],
+  "sources": {
+    "output/astar_guided/sac/astar_sac_seed42_v1_matched50k/telemetry/steps.jsonl.gz": "966d2340a638d59e7a5c35f838dbb99cd61d6b926d170d8c5009eef0c3dec430",
+    "output/astar_guided/sac/astar_sac_seed42_v1_extended100k/telemetry/steps.jsonl.gz": "0aacb96a53316c3d227074fdd887648e73122daa9605c4111feaa8d4428dba74"
+  },
+  "sha256": "7f66b88dcb891b6d3be0b241238d4fea71cc2aabbbcf73fe1552138b461ce269"
+}

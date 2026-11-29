@@ -1,0 +1,7 @@
+{
+  "reason": "step_budget",
+  "actual_steps": 1000,
+  "elapsed_wall_seconds": 3.0936704830000963,
+  "cumulative_wall_seconds": 3.0936704830000963,
+  "episodes_completed": 86
+}

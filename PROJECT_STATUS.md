@@ -13,23 +13,30 @@ Date: 29 November 2026. Repository rafli5131/RL-pathfinding, branch research/map
 | Stage B — continuous mathematical environment | VERIFIED | 11 passed, 0 skipped; original world SHA matched; see docs/STAGE_B_VALIDATION.md |
 | Stage B — Gymnasium integration | COMPLETE | `.venv`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 7 passed, 0 skipped, exit 0; actual-world Gymnasium `check_env` passed |
 | Stage C — agents, telemetry, resume, smoke | IMPLEMENTED / SMOKE VERIFIED | Sparse Q and SB3 SAC; 10 tests pass; Q/SAC resume counters retained; smoke under `output/mapless/smoke/` |
-| Stage C — final evaluation, charts, videos | PARTIAL | Matched frozen evaluation complete; graphs/videos pending |
-| A*-guided scope (latest user correction) | IMPLEMENTED / TRAINING PENDING | `AStarRoute` supplies same safe route/subgoal and progress target to Q and SAC; learned policies still command continuous motion |
+| Stage C — final evaluation, charts, videos | COMPLETE LOCALLY | Two frozen evaluations, five figures, seven playable MP4s, frame mappings and hashes under `output/astar_guided/` |
+| A*-guided scope (latest user correction) | COMPLETE LOCALLY | `AStarRoute` supplies same safe route/subgoal and progress target to Q and SAC; learned policies still command continuous motion |
 | Mapless condition (prior scope) | EXPLORATORY COMPLETE THROUGH 250k; 260k SAFE CHECKPOINT | Results retained separately. 0/12 successes through 250k; 260k segment stopped at safe checkpoint after scope change. Not pooled with active study. |
 | A*-guided integration and smoke | VERIFIED | 11 tests pass; actual-world Gymnasium `check_env` passes; smoke Q/SAC each 1k steps, SAC 500 updates; two paired smoke evals; config SHA `2c49a6…192938b` |
-| A*-guided Stage D–E | PENDING | Frozen Q 50k / SAC matched 50k and extended cap 100k have not run; final analysis, videos and reports pending |
+| A*-guided Stage D–E | COMPLETE LOCALLY / PUBLISH PENDING | Q 50k, SAC matched 50k, SAC extended to 100k; 12 paired frozen headings at both checkpoints; reports, figures and videos generated and inspected |
 
 ## Stage A evidence
 Remote audit compared research head f71b72c and archive/master at baseline. Source imports inspected (controllers, main trainer/adapters, tests, recording paths); original source trees preserved under legacy/ with identical Git SHAs; world/protos and dependencies unchanged. Historical outputs/models/reports removed from active branch only, still in archive/master. Root run.sh and Webots controller guard against accidental old execution; pytest.ini limits active discovery. Root README, AGENTS, GOALS, PLAN, protocol, deliverable specification, audit and launch prompt installed. Kit retained as immutable bootstrap reference. No runtime navigation tests, training, or local working-tree inspection performed; Stage B/C must run actual tests. Stage A evidence is static remote tree/diff verification, not proof of physical model accuracy. Final remote commit SHA/identity verified by publishing session; use git log to inspect this milestone commit.
 
-## Next action
-Start the separate A*-guided Q run at 50k, then SAC fresh matched at 50k and resume only to the 100k cap or success criterion. Preserve all prior mapless runs as exploratory data.
+## Active A*-guided evidence
+- Protocol: `configs/mapless/experiment_astar_v1.json`, SHA256 `2c49a6c28e34b46f32b58c9cdd7d38b5f9d5e21c2478501bec372b3fe192938b`; seed 42; common A* route; 0.1 m grid; 0.087 m clearance; 0.4 m subgoal spacing.
+- Q run `astar_q_seed42_v1_50k`: 50,000 steps; 4,194 completed episodes; 146.65 s wall; 49,818 states; 49,997 visited state-action pairs; sampled peak RSS 162,795,520 bytes; stop `step_budget`.
+- SAC matched `astar_sac_seed42_v1_matched50k`: 50,000 steps; 45,000 updates; 643.55 s; sampled peak RSS 418,811,904 bytes; stop `step_budget`.
+- SAC extended `astar_sac_seed42_v1_extended100k`: 100,000 total steps; 95,000 updates; cumulative wall 1,471.68 s; sampled peak RSS 424,054,784 bytes; stop `step_budget` at configured total cap.
+- Matched frozen evaluation: same 12 headings (SHA256 `e88c0df39fc2b61875468edd35db6961233eca07ab718e6955536ec2b629b1fd`). Q 0/12 success, 12/12 collision, mean 10.5 decisions. SAC 50k 0/12 success, 1/12 collision, mean 1,724.3 decisions and 3.208 m path.
+- Extended frozen evaluation uses those same headings. Q unchanged: 0/12 success, 12/12 collision. SAC 100k: 0/12 success, 0/12 collision, mean 1,875 decisions and 6.269 m path. Success stop threshold 10/12 with zero collision was not met; no further training beyond 100k cap.
+- Artifact scripts: `tools/analyze_astar_guided.py`, `tools/create_astar_reports.py`; analysis summary: `output/astar_guided/analysis/study_v1/analysis_summary.json`; reports: `reports/astar_guided/`; five figures and seven MP4s with manifests under `output/astar_guided/`.
+- Reports rendered and page-inspected. Tests: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, 1 Gymnasium asymmetric-Box advisory. `tools/validate_astar_artifacts.py` passed: exact training row counts, step/episode reconciliation, report parsing, video manifests/source hashes and every MP4 frame decode. Commit/push and remote verification are the only remaining tasks.
 
 ## Milestone log
 Append date, actual HEAD, changed paths, test command/exit code, run ID, config/checkpoint hash, observed steps, resource use, blocker and next action after each stage. Do not replace verified progress with bootstrap kit.
 
 ## Checkpoint register
-No new mapless run yet. Record algorithm, seed, steps, path, SHA256, config hash, resume validation and terminal status; preserve partial data.
+Final Q checkpoint: `output/astar_guided/q_learning/astar_q_seed42_v1_50k/checkpoints/final.pkl`. SAC matched: `output/astar_guided/sac/astar_sac_seed42_v1_matched50k/checkpoints/final.zip`. SAC extended: `output/astar_guided/sac/astar_sac_seed42_v1_extended100k/checkpoints/final.zip`. Run configs record source commit, world/protocol hashes, environment and dependency versions. All three final telemetry step logs pass gzip integrity checks.
 
 ## Stage B milestone — 29 November 2026
 Core environment source implemented at `controllers/micromouse/mapless/`; tests `tests/test_mapless_core.py`. Parent e4859321f1c219553710fcee7295ce9f2aa2a42f. Local Python 3.13.5 / NumPy 2.3.5: `python -m pytest -q tests` => 6 passed, 1 skipped (Gymnasium not installed); compileall exit 0. World reconstructed byte-identically from remote source; Git blob `32ce37f62b8f275c6f6777c7f74fd48e598b7885`, 217 walls. Static imports audited, 120-step random-command integrity check passed. No algorithm training, no Webots runtime, no SB3 integration. Test source blob hashes in docs/STAGE_B_VALIDATION.md.

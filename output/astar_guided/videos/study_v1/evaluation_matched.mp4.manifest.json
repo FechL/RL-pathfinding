@@ -1,0 +1,8542 @@
+{
+  "video": "evaluation_matched.mp4",
+  "description": "Frozen evaluation trajectories sampled every twentieth decision and at episode endings",
+  "frame_count": 1066,
+  "fps": 24,
+  "duration_seconds": 44.416666666666664,
+  "frame_mapping": [
+    {
+      "frame": 0,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 1,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 8,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 2,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 8,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 3,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 5,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 4,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 6,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 5,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 8,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 6,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 6,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 7,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 5,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 8,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 10,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 9,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 15,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 10,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 24,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 11,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 7,
+      "episode_step": 10,
+      "heading": 0.11923986992336344
+    },
+    {
+      "frame": 12,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 13,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 5,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 14,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 13,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 15,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 3,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 16,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 18,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 17,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 5,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 18,
+      "run": "matched q_learning",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 10,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 19,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 20,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 21,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 21,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 41,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 22,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 61,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 23,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 81,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 24,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 101,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 25,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 121,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 26,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 141,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 27,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 161,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 28,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 181,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 29,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 201,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 30,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 221,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 31,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 241,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 32,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 261,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 33,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 281,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 34,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 301,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 35,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 321,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 36,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 341,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 37,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 361,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 38,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 381,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 39,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 401,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 40,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 421,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 41,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 441,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 42,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 461,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 43,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 481,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 44,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 501,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 45,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 521,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 46,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 541,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 47,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 561,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 48,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 581,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 49,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 601,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 50,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 621,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 51,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 641,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 52,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 661,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 53,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 681,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 54,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 701,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 55,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 721,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 56,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 741,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 57,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 761,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 58,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 781,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 59,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 801,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 60,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 821,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 61,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 841,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 62,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 861,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 63,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 881,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 64,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 901,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 65,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 921,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 66,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 941,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 67,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 961,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 68,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 981,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 69,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1001,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 70,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1021,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 71,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1041,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 72,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1061,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 73,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1081,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 74,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1101,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 75,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1121,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 76,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1141,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 77,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1161,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 78,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1181,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 79,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1201,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 80,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1221,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 81,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1241,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 82,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1261,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 83,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1281,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 84,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1301,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 85,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1321,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 86,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1341,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 87,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1361,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 88,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1381,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 89,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1401,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 90,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1421,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 91,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1441,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 92,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1461,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 93,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1481,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 94,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1501,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 95,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1521,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 96,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1541,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 97,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1561,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 98,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1581,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 99,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1601,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 100,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1621,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 101,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1641,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 102,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1661,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 103,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1681,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 104,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1701,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 105,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1721,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 106,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1741,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 107,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1761,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 108,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1781,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 109,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1801,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 110,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1821,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 111,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1841,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 112,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1861,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 113,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 0,
+      "episode_step": 1875,
+      "heading": -1.7543916358619738
+    },
+    {
+      "frame": 114,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 6,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 115,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 26,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 116,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 46,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 117,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 66,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 118,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 86,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 119,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 106,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 120,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 126,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 121,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 146,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 122,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 166,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 123,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 186,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 124,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 206,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 125,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 226,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 126,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 246,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 127,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 266,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 128,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 286,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 129,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 306,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 130,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 326,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 131,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 346,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 132,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 366,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 133,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 386,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 134,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 406,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 135,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 426,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 136,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 446,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 137,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 466,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 138,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 486,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 139,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 506,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 140,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 526,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 141,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 546,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 142,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 566,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 143,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 586,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 144,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 606,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 145,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 626,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 146,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 646,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 147,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 666,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 148,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 686,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 149,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 706,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 150,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 726,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 151,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 746,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 152,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 766,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 153,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 786,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 154,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 806,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 155,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 826,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 156,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 846,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 157,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 866,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 158,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 886,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 159,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 906,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 160,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 926,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 161,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 946,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 162,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 966,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 163,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 986,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 164,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1006,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 165,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1026,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 166,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1046,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 167,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1066,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 168,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1086,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 169,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1106,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 170,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1126,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 171,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1146,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 172,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1166,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 173,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1186,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 174,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1206,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 175,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1226,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 176,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1246,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 177,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1266,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 178,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1286,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 179,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1306,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 180,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1326,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 181,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1346,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 182,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1366,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 183,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1386,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 184,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1406,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 185,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1426,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 186,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1446,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 187,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1466,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 188,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1486,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 189,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1506,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 190,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1526,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 191,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1546,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 192,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1566,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 193,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1586,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 194,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1606,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 195,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1626,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 196,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1646,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 197,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1666,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 198,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1686,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 199,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1706,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 200,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1726,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 201,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1746,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 202,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1766,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 203,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1786,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 204,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1806,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 205,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1826,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 206,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1846,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 207,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1866,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 208,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 1,
+      "episode_step": 1875,
+      "heading": -2.1367210950009117
+    },
+    {
+      "frame": 209,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 11,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 210,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 31,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 211,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 51,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 212,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 71,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 213,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 91,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 214,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 111,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 215,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 131,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 216,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 151,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 217,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 171,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 218,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 191,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 219,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 211,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 220,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 231,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 221,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 251,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 222,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 271,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 223,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 291,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 224,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 311,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 225,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 331,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 226,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 351,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 227,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 371,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 228,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 391,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 229,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 411,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 230,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 431,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 231,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 451,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 232,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 471,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 233,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 491,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 234,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 511,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 235,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 531,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 236,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 551,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 237,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 571,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 238,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 591,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 239,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 611,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 240,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 631,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 241,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 651,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 242,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 671,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 243,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 691,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 244,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 711,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 245,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 731,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 246,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 751,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 247,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 771,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 248,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 791,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 249,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 811,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 250,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 831,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 251,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 851,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 252,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 871,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 253,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 891,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 254,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 911,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 255,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 931,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 256,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 951,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 257,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 971,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 258,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 991,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 259,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1011,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 260,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1031,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 261,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1051,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 262,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1071,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 263,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1091,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 264,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1111,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 265,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1131,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 266,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1151,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 267,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1171,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 268,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1191,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 269,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1211,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 270,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1231,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 271,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1251,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 272,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1271,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 273,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1291,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 274,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1311,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 275,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1331,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 276,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1351,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 277,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1371,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 278,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1391,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 279,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1411,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 280,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1431,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 281,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1451,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 282,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1471,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 283,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1491,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 284,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1511,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 285,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1531,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 286,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1551,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 287,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1571,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 288,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1591,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 289,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1611,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 290,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1631,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 291,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1651,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 292,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1671,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 293,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1691,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 294,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1711,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 295,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1731,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 296,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1751,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 297,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1771,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 298,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1791,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 299,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1811,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 300,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1831,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 301,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1851,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 302,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1871,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 303,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 2,
+      "episode_step": 1875,
+      "heading": -1.4269970922253448
+    },
+    {
+      "frame": 304,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 16,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 305,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 36,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 306,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 56,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 307,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 76,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 308,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 96,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 309,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 116,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 310,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 136,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 311,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 156,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 312,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 176,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 313,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 196,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 314,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 216,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 315,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 236,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 316,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 256,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 317,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 276,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 318,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 296,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 319,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 316,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 320,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 336,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 321,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 356,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 322,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 376,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 323,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 396,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 324,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 416,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 325,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 436,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 326,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 456,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 327,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 476,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 328,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 496,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 329,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 516,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 330,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 536,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 331,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 556,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 332,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 576,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 333,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 596,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 334,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 616,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 335,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 636,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 336,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 656,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 337,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 676,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 338,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 696,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 339,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 716,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 340,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 736,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 341,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 756,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 342,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 776,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 343,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 796,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 344,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 816,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 345,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 836,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 346,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 856,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 347,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 876,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 348,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 896,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 349,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 916,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 350,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 936,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 351,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 956,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 352,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 976,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 353,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 996,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 354,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1016,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 355,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1036,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 356,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1056,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 357,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1076,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 358,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1096,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 359,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1116,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 360,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1136,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 361,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1156,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 362,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1176,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 363,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1196,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 364,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1216,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 365,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1236,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 366,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1256,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 367,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1276,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 368,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1296,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 369,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1316,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 370,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1336,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 371,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1356,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 372,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1376,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 373,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1396,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 374,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1416,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 375,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1436,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 376,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1456,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 377,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1476,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 378,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1496,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 379,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1516,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 380,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1536,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 381,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1556,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 382,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1576,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 383,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1596,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 384,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1616,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 385,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1636,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 386,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1656,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 387,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1676,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 388,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1696,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 389,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1716,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 390,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1736,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 391,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1756,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 392,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1776,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 393,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1796,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 394,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1816,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 395,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1836,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 396,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1856,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 397,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 3,
+      "episode_step": 1875,
+      "heading": 2.2105018338641234
+    },
+    {
+      "frame": 398,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 399,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 21,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 400,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 41,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 401,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 61,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 402,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 81,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 403,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 101,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 404,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 121,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 405,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 141,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 406,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 161,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 407,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 181,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 408,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 201,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 409,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 221,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 410,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 241,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 411,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 261,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 412,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 281,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 413,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 301,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 414,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 321,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 415,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 341,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 416,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 361,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 417,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 381,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 418,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 401,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 419,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 421,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 420,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 441,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 421,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 461,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 422,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 481,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 423,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 501,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 424,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 521,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 425,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 541,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 426,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 561,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 427,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 581,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 428,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 601,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 429,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 621,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 430,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 641,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 431,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 661,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 432,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 681,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 433,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 701,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 434,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 721,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 435,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 741,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 436,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 761,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 437,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 781,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 438,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 801,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 439,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 821,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 440,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 841,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 441,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 861,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 442,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 881,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 443,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 901,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 444,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 921,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 445,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 941,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 446,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 961,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 447,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 981,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 448,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1001,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 449,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1021,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 450,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1041,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 451,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1061,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 452,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1081,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 453,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1101,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 454,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1121,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 455,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1141,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 456,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1161,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 457,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1181,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 458,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1201,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 459,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1221,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 460,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1241,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 461,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1261,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 462,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1281,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 463,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1301,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 464,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1321,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 465,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1341,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 466,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1361,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 467,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1381,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 468,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1401,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 469,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1421,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 470,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1441,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 471,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1461,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 472,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1481,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 473,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1501,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 474,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1521,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 475,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1541,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 476,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1561,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 477,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1581,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 478,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1601,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 479,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1621,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 480,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1641,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 481,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1661,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 482,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1681,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 483,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1701,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 484,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1721,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 485,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1741,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 486,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1761,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 487,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1781,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 488,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1801,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 489,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1821,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 490,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1841,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 491,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1861,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 492,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 4,
+      "episode_step": 1875,
+      "heading": 1.240819789508273
+    },
+    {
+      "frame": 493,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 6,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 494,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 26,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 495,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 46,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 496,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 66,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 497,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 86,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 498,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 106,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 499,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 126,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 500,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 146,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 501,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 166,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 502,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 186,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 503,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 206,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 504,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 226,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 505,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 246,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 506,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 266,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 507,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 286,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 508,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 306,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 509,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 326,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 510,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 346,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 511,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 366,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 512,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 386,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 513,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 406,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 514,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 426,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 515,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 446,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 516,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 466,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 517,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 486,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 518,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 506,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 519,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 526,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 520,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 546,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 521,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 566,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 522,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 586,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 523,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 606,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 524,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 626,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 525,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 646,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 526,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 666,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 527,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 686,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 528,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 706,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 529,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 726,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 530,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 746,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 531,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 766,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 532,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 786,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 533,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 806,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 534,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 826,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 535,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 846,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 536,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 866,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 537,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 886,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 538,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 906,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 539,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 926,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 540,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 946,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 541,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 966,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 542,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 986,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 543,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1006,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 544,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1026,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 545,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1046,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 546,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1066,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 547,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1086,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 548,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1106,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 549,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1126,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 550,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1146,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 551,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1166,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 552,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1186,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 553,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1206,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 554,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1226,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 555,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1246,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 556,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1266,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 557,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1286,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 558,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1306,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 559,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1326,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 560,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1346,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 561,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1366,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 562,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1386,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 563,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1406,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 564,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1426,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 565,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1446,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 566,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1466,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 567,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1486,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 568,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1506,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 569,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1526,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 570,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1546,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 571,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1566,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 572,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1586,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 573,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1606,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 574,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1626,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 575,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1646,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 576,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1666,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 577,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1686,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 578,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1706,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 579,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1726,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 580,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1746,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 581,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1766,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 582,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1786,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 583,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1806,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 584,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1826,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 585,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1846,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 586,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1866,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 587,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 5,
+      "episode_step": 1875,
+      "heading": 0.7143974075590158
+    },
+    {
+      "frame": 588,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 11,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 589,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 31,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 590,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 51,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 591,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 71,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 592,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 91,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 593,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 111,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 594,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 131,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 595,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 151,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 596,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 171,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 597,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 191,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 598,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 211,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 599,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 231,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 600,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 251,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 601,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 271,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 602,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 291,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 603,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 311,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 604,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 331,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 605,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 351,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 606,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 371,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 607,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 391,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 608,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 411,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 609,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 431,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 610,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 451,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 611,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 471,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 612,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 491,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 613,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 511,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 614,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 531,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 615,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 551,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 616,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 571,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 617,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 591,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 618,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 611,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 619,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 631,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 620,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 651,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 621,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 671,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 622,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 691,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 623,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 711,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 624,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 731,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 625,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 751,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 626,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 771,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 627,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 791,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 628,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 811,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 629,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 831,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 630,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 851,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 631,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 871,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 632,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 891,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 633,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 911,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 634,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 931,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 635,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 951,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 636,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 971,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 637,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 991,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 638,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1011,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 639,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1031,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 640,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1051,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 641,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1071,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 642,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1091,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 643,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1111,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 644,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1131,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 645,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1151,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 646,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1171,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 647,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1191,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 648,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1211,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 649,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1231,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 650,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1251,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 651,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1271,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 652,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1291,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 653,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1311,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 654,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1331,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 655,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1351,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 656,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1371,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 657,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1391,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 658,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1411,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 659,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1431,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 660,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1451,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 661,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1471,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 662,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1491,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 663,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1511,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 664,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1531,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 665,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1551,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 666,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1571,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 667,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1591,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 668,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1611,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 669,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1631,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 670,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1651,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 671,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1671,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 672,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1691,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 673,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1711,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 674,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1731,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 675,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1751,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 676,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1771,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 677,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1791,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 678,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1811,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 679,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1831,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 680,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1851,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 681,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1871,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 682,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 6,
+      "episode_step": 1875,
+      "heading": -0.2596643064822066
+    },
+    {
+      "frame": 683,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 7,
+      "episode_step": 16,
+      "heading": 0.11923986992336344
+    },
+    {
+      "frame": 684,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 7,
+      "episode_step": 36,
+      "heading": 0.11923986992336344
+    },
+    {
+      "frame": 685,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 7,
+      "episode_step": 56,
+      "heading": 0.11923986992336344
+    },
+    {
+      "frame": 686,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 7,
+      "episode_step": 67,
+      "heading": 0.11923986992336344
+    },
+    {
+      "frame": 687,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 9,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 688,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 29,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 689,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 49,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 690,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 69,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 691,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 89,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 692,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 109,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 693,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 129,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 694,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 149,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 695,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 169,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 696,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 189,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 697,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 209,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 698,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 229,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 699,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 249,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 700,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 269,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 701,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 289,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 702,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 309,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 703,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 329,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 704,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 349,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 705,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 369,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 706,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 389,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 707,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 409,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 708,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 429,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 709,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 449,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 710,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 469,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 711,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 489,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 712,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 509,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 713,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 529,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 714,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 549,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 715,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 569,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 716,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 589,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 717,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 609,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 718,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 629,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 719,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 649,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 720,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 669,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 721,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 689,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 722,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 709,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 723,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 729,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 724,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 749,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 725,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 769,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 726,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 789,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 727,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 809,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 728,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 829,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 729,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 849,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 730,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 869,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 731,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 889,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 732,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 909,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 733,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 929,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 734,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 949,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 735,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 969,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 736,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 989,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 737,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1009,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 738,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1029,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 739,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1049,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 740,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1069,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 741,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1089,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 742,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1109,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 743,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1129,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 744,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1149,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 745,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1169,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 746,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1189,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 747,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1209,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 748,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1229,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 749,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1249,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 750,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1269,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 751,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1289,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 752,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1309,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 753,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1329,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 754,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1349,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 755,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1369,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 756,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1389,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 757,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1409,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 758,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1429,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 759,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1449,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 760,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1469,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 761,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1489,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 762,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1509,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 763,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1529,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 764,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1549,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 765,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1569,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 766,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1589,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 767,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1609,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 768,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1629,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 769,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1649,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 770,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1669,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 771,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1689,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 772,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1709,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 773,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1729,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 774,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1749,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 775,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1769,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 776,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1789,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 777,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1809,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 778,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1829,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 779,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1849,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 780,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1869,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 781,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 8,
+      "episode_step": 1875,
+      "heading": 1.5749457343053175
+    },
+    {
+      "frame": 782,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 14,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 783,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 34,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 784,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 54,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 785,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 74,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 786,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 94,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 787,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 114,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 788,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 134,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 789,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 154,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 790,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 174,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 791,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 194,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 792,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 214,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 793,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 234,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 794,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 254,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 795,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 274,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 796,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 294,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 797,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 314,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 798,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 334,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 799,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 354,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 800,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 374,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 801,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 394,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 802,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 414,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 803,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 434,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 804,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 454,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 805,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 474,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 806,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 494,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 807,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 514,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 808,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 534,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 809,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 554,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 810,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 574,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 811,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 594,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 812,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 614,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 813,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 634,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 814,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 654,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 815,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 674,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 816,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 694,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 817,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 714,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 818,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 734,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 819,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 754,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 820,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 774,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 821,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 794,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 822,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 814,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 823,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 834,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 824,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 854,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 825,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 874,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 826,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 894,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 827,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 914,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 828,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 934,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 829,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 954,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 830,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 974,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 831,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 994,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 832,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1014,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 833,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1034,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 834,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1054,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 835,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1074,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 836,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1094,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 837,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1114,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 838,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1134,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 839,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1154,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 840,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1174,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 841,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1194,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 842,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1214,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 843,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1234,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 844,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1254,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 845,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1274,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 846,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1294,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 847,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1314,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 848,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1334,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 849,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1354,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 850,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1374,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 851,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1394,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 852,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1414,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 853,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1434,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 854,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1454,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 855,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1474,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 856,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1494,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 857,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1514,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 858,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1534,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 859,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1554,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 860,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1574,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 861,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1594,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 862,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1614,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 863,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1634,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 864,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1654,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 865,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1674,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 866,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1694,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 867,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1714,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 868,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1734,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 869,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1754,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 870,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1774,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 871,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1794,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 872,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1814,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 873,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1834,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 874,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1854,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 875,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1874,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 876,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 9,
+      "episode_step": 1875,
+      "heading": -2.898770712263248
+    },
+    {
+      "frame": 877,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 19,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 878,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 39,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 879,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 59,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 880,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 79,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 881,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 99,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 882,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 119,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 883,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 139,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 884,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 159,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 885,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 179,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 886,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 199,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 887,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 219,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 888,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 239,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 889,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 259,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 890,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 279,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 891,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 299,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 892,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 319,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 893,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 339,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 894,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 359,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 895,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 379,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 896,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 399,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 897,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 419,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 898,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 439,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 899,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 459,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 900,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 479,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 901,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 499,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 902,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 519,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 903,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 539,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 904,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 559,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 905,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 579,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 906,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 599,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 907,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 619,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 908,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 639,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 909,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 659,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 910,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 679,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 911,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 699,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 912,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 719,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 913,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 739,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 914,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 759,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 915,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 779,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 916,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 799,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 917,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 819,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 918,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 839,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 919,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 859,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 920,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 879,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 921,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 899,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 922,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 919,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 923,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 939,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 924,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 959,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 925,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 979,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 926,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 999,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 927,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1019,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 928,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1039,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 929,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1059,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 930,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1079,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 931,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1099,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 932,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1119,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 933,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1139,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 934,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1159,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 935,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1179,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 936,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1199,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 937,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1219,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 938,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1239,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 939,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1259,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 940,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1279,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 941,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1299,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 942,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1319,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 943,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1339,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 944,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1359,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 945,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1379,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 946,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1399,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 947,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1419,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 948,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1439,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 949,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1459,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 950,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1479,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 951,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1499,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 952,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1519,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 953,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1539,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 954,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1559,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 955,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1579,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 956,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1599,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 957,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1619,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 958,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1639,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 959,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1659,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 960,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1679,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 961,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1699,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 962,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1719,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 963,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1739,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 964,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1759,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 965,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1779,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 966,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1799,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 967,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1819,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 968,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1839,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 969,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1859,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 970,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 10,
+      "episode_step": 1875,
+      "heading": 0.2730168596917246
+    },
+    {
+      "frame": 971,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 4,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 972,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 24,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 973,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 44,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 974,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 64,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 975,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 84,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 976,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 104,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 977,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 124,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 978,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 144,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 979,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 164,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 980,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 184,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 981,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 204,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 982,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 224,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 983,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 244,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 984,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 264,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 985,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 284,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 986,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 304,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 987,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 324,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 988,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 344,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 989,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 364,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 990,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 384,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 991,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 404,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 992,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 424,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 993,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 444,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 994,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 464,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 995,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 484,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 996,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 504,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 997,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 524,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 998,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 544,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 999,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 564,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1000,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 584,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1001,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 604,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1002,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 624,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1003,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 644,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1004,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 664,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1005,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 684,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1006,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 704,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1007,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 724,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1008,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 744,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1009,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 764,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1010,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 784,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1011,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 804,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1012,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 824,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1013,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 844,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1014,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 864,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1015,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 884,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1016,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 904,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1017,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 924,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1018,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 944,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1019,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 964,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1020,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 984,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1021,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1004,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1022,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1024,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1023,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1044,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1024,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1064,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1025,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1084,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1026,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1104,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1027,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1124,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1028,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1144,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1029,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1164,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1030,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1184,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1031,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1204,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1032,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1224,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1033,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1244,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1034,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1264,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1035,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1284,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1036,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1304,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1037,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1324,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1038,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1344,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1039,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1364,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1040,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1384,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1041,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1404,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1042,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1424,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1043,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1444,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1044,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1464,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1045,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1484,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1046,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1504,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1047,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1524,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1048,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1544,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1049,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1564,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1050,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1584,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1051,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1604,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1052,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1624,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1053,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1644,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1054,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1664,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1055,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1684,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1056,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1704,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1057,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1724,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1058,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1744,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1059,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1764,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1060,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1784,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1061,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1804,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1062,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1824,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1063,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1844,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1064,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1864,
+      "heading": 1.3721443477626183
+    },
+    {
+      "frame": 1065,
+      "run": "matched sac",
+      "global_step": null,
+      "episode": 11,
+      "episode_step": 1875,
+      "heading": 1.3721443477626183
+    }
+  ],
+  "sources": {
+    "output/astar_guided/comparison/study_v1/matched_50k/q_learning_matched_50k_steps.jsonl.gz": "cdf6d80c82a26043f8eb6b922c5121f0d228bfa275e9e93f0415c5841e07856b",
+    "output/astar_guided/comparison/study_v1/matched_50k/sac_matched_50k_steps.jsonl.gz": "11a44f6b88259a148509d73dc34e1f6b3d186ea694fc59ce272b30bf818e9c18"
+  },
+  "sha256": "f9b3c6c4be1bd6f044ffc8eb254caff9217f5f8e957fef7abb2eb8f4329d5a25"
+}

@@ -1,0 +1,12 @@
+{
+  "global_step": 90000,
+  "environment_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 127858944073715522852076707562307346083,
+      "inc": 332724090758049132448979897138935081983
+    },
+    "has_uint32": 0,
+    "uinteger": 0
+  }
+}

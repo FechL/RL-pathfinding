@@ -1,0 +1,12 @@
+{
+  "study_id": "astar_smoke_v2",
+  "navigation": "astar",
+  "headings_seed": 20261129,
+  "headings_radians": [
+    -1.7543916358619738,
+    -2.1367210950009117
+  ],
+  "headings_sha256": "226b9612e11d57b0793f6bdf3d99818c2f9c84166997d27c3d9dc0746ca967a9",
+  "episode_count": 2,
+  "frozen": true
+}

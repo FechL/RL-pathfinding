@@ -12,13 +12,13 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 - [x] Audit world, geometry, LiDAR, motor constants and active dependency graph; document SYSTEM_ARCHITECTURE.md and MATHEMATICAL_MODEL.md. Original world hash verified; surrogate parameters distinguished from physical robot specs.
 - [x] Implement core transition kernel and Gymnasium Box adapter: continuous observation/action, differential-drive, collision, reset, reward and termination; Gymnasium integration verified below. A* was added later as a separate shared high-level route condition.
 - [x] Run core unit tests (6 passed), original-world reset test, 120-step random-action integrity check, static import audit and compileall. See docs/STAGE_B_VALIDATION.md. These are not training results.
-- [x] Install declared test/training dependencies in `.venv`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 7 passed, 0 skipped, exit 0; actual-world Gymnasium `check_env` passed. Plain pytest first exposed an unrelated globally installed ROS plugin requiring PyYAML; disabling third-party plugin autoload isolated project tests. Gymnasium warns the physical Box bounds are asymmetric; bounds retained by protocol. Webots physics remains a separate validation scope.
+- [x] Install declared test/training dependencies in `.venv`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, 0 skipped, exit 0; actual-world Gymnasium `check_env` passed. Plain pytest first exposed an unrelated globally installed ROS plugin requiring PyYAML; disabling third-party plugin autoload isolated project tests. Gymnasium warns the physical Box bounds are asymmetric; bounds retained by protocol. Webots physics remains a separate validation scope.
 
 ## C. Q dan SAC
 - [x] Latest user correction implemented: shared `AStarRoute` supplies a common route subgoal and subgoal-progress reward; learned policies still choose continuous motor commands. Actual-world route is deterministic and every segment passes swept clearance. A*-guided Gymnasium checker and route checkpoint resume pass. Tests: 11 passed, 0 skipped; `check_env` passed. Active evidence goes under `output/astar_guided/`.
 - [x] Sparse numerical Q agent with finite candidates, epsilon/TD, sparse table metrics and safe resume; tested.
 - [x] Fresh SAC implementation with continuous actor/twin critics/replay/entropy, frozen action mode, checkpoint/replay/RNG/counters; tested through gradient-updating smoke and resume.
-- [ ] Per-step telemetry and process resource monitoring implemented; plot/video renderer, manifest and validators remain to be completed.
+- [x] Per-step telemetry, process resource monitoring, checkpoints and resume implemented; final runs reconciled. Analysis generator creates five figures, seven MP4s with frame mapping/hash manifests, and summary metrics under `output/astar_guided/`.
 - [x] Mapless smoke Q/SAC/resume preserved separately under `output/mapless/smoke/`; A*-guided smoke under `output/astar_guided/smoke/`. The latter has Q 1,000 steps, SAC 1,000 steps/500 updates, 2-episode paired smoke evaluation. Smoke is not final evidence.
 
 ## D. Freeze protocol dan training
@@ -27,12 +27,13 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 - [x] EXPLORATORY MAPLESS CONDITION: SAC matched fresh training reached exactly 100,000 steps, 95,000 gradient updates, 1,551.5 s training wall, 423 MB observed peak RSS.
 - [x] EXPLORATORY MAPLESS CONDITION: frozen matched evaluation at 100k used 12 shared seeded headings; Q 0/12 success, 12/12 collision; SAC 0/12 success, 0 collision, 12/12 timeout. Extended SAC continued to 250k with no success, then was stopped at safe checkpoint 260k after scope correction; preserve separate.
 - [x] Freeze A*-guided config after route smoke: `configs/mapless/experiment_astar_v1.json`, SHA256 `2c49a6c28e34b46f32b58c9cdd7d38b5f9d5e21c2478501bec372b3fe192938b`; seed 42; Q planned 50k; SAC matched 50k, total cap 100k; 12 paired headings; same resource limits/stopping rule. A*-guided smoke Q 1k and SAC 1k/500 updates, both exact step accounting; two-episode frozen evaluator and gzip validation passed. Smoke outcomes are not final evidence.
+- [x] A*-guided Q reached 50,000 steps in 146.65 s. SAC matched reached 50,000 steps/45,000 updates in 643.55 s; extension reached 100,000 total/95,000 updates in 1,471.68 s cumulative. Frozen 12-heading evaluation: Q 0/12 success, 12/12 collisions; SAC matched 0/12, 1/12 collision; SAC extended 0/12, 0/12 collisions. Stop at frozen 100k cap; success criterion 10/12 with zero collision was unmet.
 
 ## E. Analysis dan deliverables
-- [ ] Reconcile raw telemetry, summaries dan metrics. Plot reward/success/steps/time/RAM/CPU, Q growth/revisit, SAC losses/replay, continuous actions/trajectory. Bedakan matched vs extended.
-- [ ] Render semua episode dan video komparatif dengan manifest frame-to-step, hashes dan audit playback.
-- [ ] Buat 3 DOCX + 3 PDF sesuai template yang tersedia, jika tidak ada gunakan layout akademik bersih; cek PDF/Word dan render tiap halaman. Tulis kesimpulan dari bukti, bukan target.
-- [ ] Jalankan tests dan artifact validation final; perbarui docs, README, GOALS, PLAN, PROJECT_STATUS.
+- [x] Reconcile raw telemetry, summaries dan metrics. Generate reward, Q growth, SAC actor loss, evaluation steps, continuous actions, resource metrics; bedakan matched vs extended.
+- [x] Render training/evaluation video komparatif dengan frame-to-step, source hashes dan playback audit. Training videos include terminal frames of every logged episode plus 250-step samples; frozen-eval videos include every twentieth decision and every terminal. Sampling is recorded in each manifest.
+- [x] Buat 3 DOCX + 3 PDF dengan layout akademik bersih karena tidak ada template penelitian khusus; render dan inspeksi semua halaman. Kesimpulan memakai hasil aktual dan keterbatasan.
+- [x] Jalankan tes dan artifact validation final; perbarui README, GOALS, PLAN, PROJECT_STATUS. Tests: 11 passed, 1 Gymnasium Box advisory. Validator: 3 training segments, 4 frozen evaluations, 7 full-decode MP4s, 5 figures, 6 reports.
 - [ ] Commit/push hanya research branch dengan akun sah, verifikasi remote, jangan merge master; final handoff link artifacts dan keterbatasan.
 
 ## Recovery

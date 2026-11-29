@@ -1,0 +1,142 @@
+{
+  "protocol_sha256": "2c49a6c28e34b46f32b58c9cdd7d38b5f9d5e21c2478501bec372b3fe192938b",
+  "world_sha256": "34ba4c8edd2df105811c4dd197457e8e845bf60db1b70da8ed45adf18cf7e816",
+  "training": {
+    "q_50k_rows": 50000,
+    "sac_matched_rows": 50000,
+    "sac_extension_rows": 50000,
+    "sac_total_steps": 100000,
+    "sac_extension_termination": {
+      "reason": "step_budget",
+      "actual_steps": 100000,
+      "elapsed_wall_seconds": 828.1341738390001,
+      "cumulative_wall_seconds": 1471.6827037950006,
+      "gradient_updates": 95000
+    },
+    "resources": {
+      "Q50": {
+        "samples": 145,
+        "peak_rss_bytes": 162795520,
+        "mean_cpu_percent": 99.96138336769066
+      },
+      "SAC50": {
+        "samples": 638,
+        "peak_rss_bytes": 418811904,
+        "mean_cpu_percent": 783.2935142689032
+      },
+      "SAC100": {
+        "samples": 821,
+        "peak_rss_bytes": 424054784,
+        "mean_cpu_percent": 799.6174377791223
+      }
+    }
+  },
+  "evaluations": {
+    "matched": {
+      "q_learning": {
+        "algorithm": "q_learning",
+        "checkpoint_label": "matched_50k",
+        "episodes": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "collision_episodes": 12,
+        "mean_return": -101.04396811466188,
+        "mean_steps": 10.5,
+        "mean_path_length": 0.16004085097651838
+      },
+      "sac": {
+        "algorithm": "sac",
+        "checkpoint_label": "matched_50k",
+        "episodes": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "collision_episodes": 1,
+        "mean_return": -175.8718127389068,
+        "mean_steps": 1724.3333333333333,
+        "mean_path_length": 3.208349031383968
+      }
+    },
+    "extended": {
+      "q_learning": {
+        "algorithm": "q_learning",
+        "checkpoint_label": "extended_100k",
+        "episodes": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "collision_episodes": 12,
+        "mean_return": -101.04396811466188,
+        "mean_steps": 10.5,
+        "mean_path_length": 0.16004085097651838
+      },
+      "sac": {
+        "algorithm": "sac",
+        "checkpoint_label": "extended_100k",
+        "episodes": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "collision_episodes": 0,
+        "mean_return": -173.9575805125925,
+        "mean_steps": 1875.0,
+        "mean_path_length": 6.268813655153715
+      }
+    }
+  },
+  "training_telemetry_sha256": {
+    "output/astar_guided/q_learning/astar_q_seed42_v1_50k/telemetry/steps.jsonl.gz": "19c192f421805d4e80cb0893234f178cf843cb82f02a699ca19feaa8e25b03c0",
+    "output/astar_guided/sac/astar_sac_seed42_v1_matched50k/telemetry/steps.jsonl.gz": "966d2340a638d59e7a5c35f838dbb99cd61d6b926d170d8c5009eef0c3dec430",
+    "output/astar_guided/sac/astar_sac_seed42_v1_extended100k/telemetry/steps.jsonl.gz": "0aacb96a53316c3d227074fdd887648e73122daa9605c4111feaa8d4428dba74"
+  },
+  "evaluation_heading_hash": "e88c0df39fc2b61875468edd35db6961233eca07ab718e6955536ec2b629b1fd",
+  "figures": {
+    "training_reward.png": {
+      "sha256": "6702b9131230c56cb9ad4c15a2c45342942cfd6309661272848d89f57d2b1c40",
+      "bytes": 85509
+    },
+    "q_table_growth.png": {
+      "sha256": "73d04d3bf4d9c5d5a062ac964eb98efa6927c3010f2b16a33849e9684d820ea2",
+      "bytes": 49962
+    },
+    "sac_actor_loss.png": {
+      "sha256": "9d831b930b2c3429c6cd7efdbaf383f1c5a13411b212e9fb00cf57107e8055e2",
+      "bytes": 86064
+    },
+    "continuous_actions.png": {
+      "sha256": "4e7046dbfe4de8fdc587e8b09a447145d83e9835d98045249daf1998a00b3d0d",
+      "bytes": 244495
+    },
+    "evaluation_steps.png": {
+      "sha256": "c03c1cfd4d73353b030e1246465318bc70c66b5845a909f6f9bd3c035e0fc308",
+      "bytes": 62314
+    }
+  },
+  "videos": {
+    "evaluation_side_by_side.mp4": {
+      "sha256": "3967f4a4106c885ff40d4b63bc9acacd1d416c0857714a1c4d15861727d642f1",
+      "bytes": 16169232
+    },
+    "q_table_growth.mp4": {
+      "sha256": "de593b5bd3daf60986b112de79d6b710ae08204edc9be2c30350413092f18915",
+      "bytes": 39705487
+    },
+    "training_comparison.mp4": {
+      "sha256": "c93f199781d97c44f9b0b11055420145b5fabed7445888645b759a48b36cb23a",
+      "bytes": 50292936
+    },
+    "evaluation_matched.mp4": {
+      "sha256": "f9b3c6c4be1bd6f044ffc8eb254caff9217f5f8e957fef7abb2eb8f4329d5a25",
+      "bytes": 7612267
+    },
+    "trajectory_comparison.mp4": {
+      "sha256": "3967f4a4106c885ff40d4b63bc9acacd1d416c0857714a1c4d15861727d642f1",
+      "bytes": 16169232
+    },
+    "evaluation_extended.mp4": {
+      "sha256": "835d87d90aed5c7a6b9b4696d899f6c9c8b7efaa3a7958860b57519ae1a40793",
+      "bytes": 8535687
+    },
+    "continuous_action_comparison.mp4": {
+      "sha256": "7f66b88dcb891b6d3be0b241238d4fea71cc2aabbbcf73fe1552138b461ce269",
+      "bytes": 10999626
+    }
+  }
+}
