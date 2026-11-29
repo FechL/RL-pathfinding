@@ -23,3 +23,6 @@ Status: PENDING. Jangan menandai selesai tanpa bukti.
 
 ## Handoff after Stage A
 Follow root PLAN.md, PROJECT_STATUS.md and docs/REPOSITORY_AUDIT.md. Do not repeat archive creation or cleanup. Shared candidate code is under legacy/controllers/micromouse and legacy/tools. Extract tested pure helpers into new active modules; do not import legacy planners. Stage B onward pending.
+
+## Stage B checkpoint
+Core transition kernel and adapter implemented; six tests pass against matching original world, Gymnasium test skipped because dependency absent. Complete the integration gate in root PLAN.md, then Stage C. Reference docs/MATHEMATICAL_MODEL.md and docs/SYSTEM_ARCHITECTURE.md. No new algorithm, training, Webots or report verification yet.

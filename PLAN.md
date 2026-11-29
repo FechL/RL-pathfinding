@@ -10,8 +10,9 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 
 ## B. Shared mathematical environment
 - [ ] Audit world, geometry, LiDAR, motor constants dan dependency graph; buat SYSTEM_ARCHITECTURE.md dan MATHEMATICAL_MODEL.md dari kode aktual.
-- [ ] Implementasikan Gymnasium Box observation/action, goal-relative observation, differential-drive dynamics, collision, reset, reward dan termination. Tidak ada DFS/waypoint/recovery otomatis.
-- [ ] Unit tests geometry, kinematics, continuous action scaling, sensor, reproducibility, reward, terminal/truncation, no privileged map. Audit active runtime call graph.
+- [x] Implement core transition kernel and Gymnasium Box adapter: goal-relative observation, differential-drive, collision, reset, reward, termination; no planner imports. Adapter integration pending below.
+- [x] Run core unit tests (6 passed), original-world reset test, 120-step random-action integrity check, static import audit and compileall. See docs/STAGE_B_VALIDATION.md. These are not training results.
+- [ ] Install dependencies locally, run `python -m pytest -q tests` with Gymnasium installed (expect no skipped tests), run Gymnasium `check_env` on actual maze in addition to fixture, inspect runtime dependency behavior; record actual outcomes. Resolve failures before Stage C. Webots physics remains a separate validation scope.
 
 ## C. Q dan SAC
 - [ ] Sparse Q agent numerical keys, finite numeric candidates, epsilon/TD update, metrics dan safe resume. Catat precision dan action bank.

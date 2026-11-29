@@ -1,3 +1,3 @@
-# Mapless configs
+# Mapless configuration
 
-Pending Stage B/D. Freeze environment, reward, budget and evaluation before final runs; see docs/EXPERIMENT_PROTOCOL.md. No legacy checkpoint defaults.
+The current implementation's single source of environment defaults is the Config dataclass in controllers/micromouse/mapless/core.py. Stage C/D must serialize its exact fields and world hash into run metadata; no separate conflicting default config. Experiment budgets and Q/SAC defaults are in docs/EXPERIMENT_PROTOCOL.md. Freeze environment and reward before final runs.

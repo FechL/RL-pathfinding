@@ -23,3 +23,6 @@ Referensi: https://developers.openai.com/cookbook/examples/codex/using_goals_in_
 ## Apa yang harus dihasilkan
 
 Kode dan tes, eksperimen Q-Learning terbatas, SAC matched + extended, telemetry asli, grafik, semua video episode, 3 DOCX + 3 PDF, serta branch penelitian dan status yang terverifikasi. Jika eksperimen tidak berhasil, laporan tetap harus menyatakan hasil sebenarnya. Jangan menganggap dokumen kit sebagai bukti implementasi.
+
+## Latest checkpoint
+Stage A done and Stage B core implemented. Codex first completes the pending Gymnasium integration gate, then Stage C. Read root PLAN.md and PROJECT_STATUS.md. No need to repeat prior stages. Local dependency install/test is still required; no training results exist.

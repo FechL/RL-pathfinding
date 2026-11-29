@@ -17,3 +17,6 @@ Read [research specification](docs/MAPLESS_RESEARCH_SPEC.md), [implementation pl
 
 ## Goal-driven execution
 Read GOALS.md, PLAN.md, PROJECT_STATUS.md, MASTER_PROMPT.md, docs/DECISIONS.md, docs/EXPERIMENT_PROTOCOL.md and docs/DELIVERABLES.md. Follow actual incomplete milestones, update status and checkpoint after each milestone. The selected Goal authorizes ordinary work within the explicitly bounded local defaults; do not ask repeatedly, but respect actual tool permissions and stop for genuine blockers. Do not overwrite newer verified status with the initial kit. Start at the first unchecked task in root PLAN.md. Verify branch HEAD and local credentials before any write. GOAL.txt and START_HERE.md are launch instructions; they do not activate a Goal by themselves.
+
+## Stage B handoff
+The core transition kernel and Gymnasium adapter exist in `controllers/micromouse/mapless/`. Read docs/MATHEMATICAL_MODEL.md, docs/SYSTEM_ARCHITECTURE.md and docs/STAGE_B_VALIDATION.md before changing them. Six core tests pass; Gymnasium integration is not yet verified. Complete the remaining Stage B gate before implementing/training agents. The policies receive only observation, not telemetry info or simulator geometry. Do not mark Stage B fully verified until tests pass on installed dependencies.
