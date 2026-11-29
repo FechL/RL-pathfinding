@@ -4,7 +4,7 @@ Studi membandingkan **Tabular Q-Learning** dan **Soft Actor-Critic (SAC)** untuk
 
 ## Status
 
-Environment Gymnasium dan integrasi A* telah divalidasi pada maze asli. Run final Q-Learning 50 ribu langkah, SAC matched 50 ribu langkah, SAC extended 100 ribu langkah, dan evaluasi frozen 12 episode telah selesai. Keduanya meraih 0/12 sukses; SAC extended mencatat 0/12 tabrakan sementara Q mencatat 12/12. Tes dan validasi seluruh artefak lokal lulus; publikasi branch riset sedang dilakukan. Artefak, grafik, video, serta laporan ada di `output/astar_guided/` dan `reports/astar_guided/`; ringkasan bukti ada di [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Environment Gymnasium dan integrasi A* telah divalidasi pada maze asli. Run final Q-Learning 50 ribu langkah, SAC matched 50 ribu langkah, SAC extended 100 ribu langkah, dan evaluasi frozen 12 episode telah selesai. Keduanya meraih 0/12 sukses; SAC extended mencatat 0/12 tabrakan sementara Q mencatat 12/12. Tes dan validasi seluruh artefak lulus. Semua kode, data, grafik, video, serta laporan sudah dipublikasikan pada branch `research/mapless-q-sac`; bukti dan commit ada di [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Mulai
 

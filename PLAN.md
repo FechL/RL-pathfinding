@@ -34,7 +34,7 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 - [x] Render training/evaluation video komparatif dengan frame-to-step, source hashes dan playback audit. Training videos include terminal frames of every logged episode plus 250-step samples; frozen-eval videos include every twentieth decision and every terminal. Sampling is recorded in each manifest.
 - [x] Buat 3 DOCX + 3 PDF dengan layout akademik bersih karena tidak ada template penelitian khusus; render dan inspeksi semua halaman. Kesimpulan memakai hasil aktual dan keterbatasan.
 - [x] Jalankan tes dan artifact validation final; perbarui README, GOALS, PLAN, PROJECT_STATUS. Tests: 11 passed, 1 Gymnasium Box advisory. Validator: 3 training segments, 4 frozen evaluations, 7 full-decode MP4s, 5 figures, 6 reports.
-- [ ] Commit/push hanya research branch dengan akun sah, verifikasi remote, jangan merge master; final handoff link artifacts dan keterbatasan.
+- [x] Commit/push hanya research branch dengan akun sah, verifikasi remote, jangan merge master. Artifact commit `13908dd13ccb43f1de313bd8b03caa0481452bd5` appeared on remote with verified author/committer `rafli5131`; final status sync is recorded in this commit.
 
 ## Recovery
 Setiap milestone catat current HEAD, last completed step, output run ID, config hash, checkpoints, test command+exit status, next action. Resume dari checkpoint lengkap dan cek counters. Jangan menghapus run parsial; pisahkan dan jangan double-count. Jika resource cap, izin, atau dependensi tak teratasi, simpan hasil parsial, jelaskan stopping condition. Jangan diam-diam mengubah scope atau menjalankan pekerjaan di luar batas.
