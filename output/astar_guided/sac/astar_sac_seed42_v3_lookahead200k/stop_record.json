@@ -1,0 +1,37 @@
+{
+  "run_id": "astar_sac_seed42_v3_lookahead200k",
+  "status": "partial_stopped_at_checkpoint",
+  "stop_reason": "Protocol superseded after repeated collisions at the former waypoint-7 turn; the lookahead observation advanced through that point but did not provide a safe policy.",
+  "telemetry_complete_rows": 81537,
+  "telemetry_first_step": 1,
+  "telemetry_last_step": 81537,
+  "last_complete_checkpoint": "checkpoints/sac_00080000.zip",
+  "checkpoint_global_step": 80000,
+  "termination_events_observed": 659,
+  "success_events_observed": 0,
+  "collision_events_observed": 652,
+  "telemetry_shards": [
+    {
+      "file": "steps_partial_shard_01.jsonl.gz",
+      "rows": 40000,
+      "first_global_step": 1,
+      "last_global_step": 40000,
+      "bytes": 60216962
+    },
+    {
+      "file": "steps_partial_shard_02.jsonl.gz",
+      "rows": 40000,
+      "first_global_step": 40001,
+      "last_global_step": 80000,
+      "bytes": 60400654
+    },
+    {
+      "file": "steps_partial_shard_03.jsonl.gz",
+      "rows": 1537,
+      "first_global_step": 80001,
+      "last_global_step": 81537,
+      "bytes": 2322619
+    }
+  ],
+  "original_incomplete_gzip_preserved_locally": true
+}

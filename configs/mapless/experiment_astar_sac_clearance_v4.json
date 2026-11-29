@@ -1,0 +1,96 @@
+{
+  "protocol_id": "astar_sac_clearance_lookahead_v4",
+  "scope": "Fresh SAC-only recovery condition with a buffered A* route and next-waypoint observation. A* supplies navigation targets only; SAC alone chooses continuous motor commands. Do not pool with v1/v2/v3 or Q results.",
+  "seed": 42,
+  "navigation": {
+    "planner": "A*",
+    "grid_resolution_m": 0.1,
+    "clearance_m": 0.15,
+    "connectivity": 8,
+    "waypoint_spacing_m": 0.4,
+    "waypoint_tolerance_m": 0.2,
+    "motor_action_source": "learned Q or SAC policy only",
+    "include_next_waypoint_lookahead": true,
+    "observation_features": "current and next shared A* waypoint relative bearing and normalized distance, five lidar sectors, normalized linear and angular velocity",
+    "minimum_clearance_margin_over_footprint_m": 0.063
+  },
+  "environment": {
+    "world": "worlds/world.wbt",
+    "action_bounds": [
+      [
+        0.0,
+        -2.7
+      ],
+      [
+        0.23,
+        2.7
+      ]
+    ],
+    "observation_size": 13,
+    "observation_navigation_features": "relative bearing and Euclidean distance to current shared A* subgoal",
+    "reward_progress_target": "current shared A* subgoal",
+    "goal_tolerance_m": 0.09,
+    "decision_dt_s": 0.16,
+    "timeout_s": 300.0,
+    "progress_weight": 4.0,
+    "clearance_weight": 0.45,
+    "safe_distance_m": 0.24,
+    "time_cost_per_step": 0.025,
+    "goal_bonus": 120.0,
+    "collision_penalty": -100.0
+  },
+  "q_learning": {
+    "planned_steps": 50000,
+    "maximum_steps": 100000,
+    "maximum_wall_seconds_cumulative": 1800,
+    "maximum_process_tree_rss_bytes": 2147483648,
+    "action_candidates": 64,
+    "state_key_decimal_precision": 4,
+    "initial_q": 0.0,
+    "alpha": 0.15,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 80000,
+    "checkpoint_interval_steps": 10000
+  },
+  "sac": {
+    "matched_steps": null,
+    "planned_total_steps_including_extended": 200000,
+    "maximum_steps_including_matched": 200000,
+    "maximum_wall_seconds_cumulative": 14400,
+    "maximum_process_tree_rss_bytes": 4294967296,
+    "policy": "MlpPolicy",
+    "hidden_layers": [
+      256,
+      256
+    ],
+    "learning_starts": 5000,
+    "replay_capacity": 100000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "train_frequency_steps": 1,
+    "gradient_steps_per_environment_step": 1,
+    "entropy_coefficient": "auto",
+    "checkpoint_interval_steps": 10000
+  },
+  "evaluation": {
+    "episodes": 12,
+    "heading_seed": 20261129,
+    "success_stop_rule": "at least 10 of 12 goal successes with zero collision events",
+    "extended_checkpoint_interval_steps": 50000,
+    "evaluation_headings_seed": 20261129,
+    "heldout_headings_seed": 20261201
+  },
+  "smoke_max_steps_per_algorithm": 2000,
+  "prior_mapless_condition": "separate exploratory outputs; do not pool",
+  "recovery": {
+    "parent_protocol": "configs/mapless/experiment_astar_sac_lookahead_v3.json",
+    "parent_checkpoint": "output/astar_guided/sac/astar_sac_seed42_v1_extended100k/checkpoints/final.zip",
+    "initialization": "fresh SAC; do not resume incompatible 10-feature policy or replay buffer",
+    "reason": "The v3 run advanced through the former waypoint-7 stall but repeated collisions at the tight turn with 0.087 m clearance, equal to the modeled footprint. Increase route clearance to 0.15 m to add 0.063 m of control margin; retain lookahead and train a fresh policy.",
+    "acceptance": "Report only measured success; target >=10/12 success and zero collision on each frozen 12-heading set"
+  }
+}

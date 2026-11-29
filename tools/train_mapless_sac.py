@@ -49,7 +49,8 @@ class EvidenceCallback(BaseCallback):
             'sim_time':i.get('simulation_time'),'pose':i.get('pose'),'goal':i.get('goal'),
             'distance_to_goal':i.get('distance_to_goal'),'bearing_to_goal':i.get('relative_goal_bearing'),
             'navigation':i.get('navigation','mapless'),'route_waypoint_index':i.get('route_waypoint_index'),
-            'navigation_subgoal':i.get('navigation_subgoal'),'route_subgoal_distance':i.get('route_subgoal_distance'),
+            'navigation_subgoal':i.get('navigation_subgoal'),'lookahead_navigation_subgoal':i.get('lookahead_navigation_subgoal'),
+            'route_subgoal_distance':i.get('route_subgoal_distance'),
             'route_subgoal_bearing':i.get('route_subgoal_bearing'),
             'lidar_raw':i.get('lidar_raw'),'observation':None if self.model._last_obs is None else np.asarray(self.model._last_obs)[0],
             'action_commanded':i.get('commanded_velocity'),'action_executed':i.get('executed_velocity'),
@@ -116,12 +117,13 @@ def main():
     if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
     protocol_data=json.loads(protocol.read_text())
     lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
-    env=Monitor(MaplessEnv(navigation=a.navigation,astar_lookahead=lookahead))
+    clearance=float(protocol_data.get('navigation',{}).get('clearance_m',.087))
+    env=Monitor(MaplessEnv(navigation=a.navigation,astar_lookahead=lookahead,astar_clearance=clearance))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
         'policy':'MlpPolicy','policy_kwargs':{'net_arch':[256,256]},'learning_starts':a.learning_starts,
         'buffer_size':100_000,'batch_size':256,'learning_rate':3e-4,'gamma':.99,'tau':.005,
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
-        'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,
+        'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,'astar_clearance_m':clearance,
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
     world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()

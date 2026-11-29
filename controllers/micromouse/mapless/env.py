@@ -11,7 +11,7 @@ class MaplessEnv(gym.Env):
     metadata = {'render_modes': []}
 
     def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1,
-                 astar_lookahead=False):
+                 astar_lookahead=False, astar_clearance=.087):
         super().__init__()
         config = config or Config()
         world = Path(world) if world is not None else Path(__file__).resolve().parents[3]/'worlds/world.wbt'
@@ -20,9 +20,13 @@ class MaplessEnv(gym.Env):
         if navigation not in ('mapless','astar'): raise ValueError('navigation must be mapless or astar')
         self.navigation=navigation
         self.astar_lookahead=bool(astar_lookahead)
+        self.astar_clearance=float(astar_clearance)
         if self.astar_lookahead and navigation!='astar':
             raise ValueError('A* route lookahead requires navigation="astar"')
-        self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution) if navigation=='astar' else None
+        if not math.isfinite(self.astar_clearance) or self.astar_clearance<=0:
+            raise ValueError('A* clearance must be positive')
+        self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution,
+                              clearance=self.astar_clearance) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
@@ -73,7 +77,8 @@ class MaplessEnv(gym.Env):
 
     def state_dict(self):
         result={'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state,
-                'navigation':self.navigation,'astar_lookahead':self.astar_lookahead}
+                'navigation':self.navigation,'astar_lookahead':self.astar_lookahead,
+                'astar_clearance':self.astar_clearance}
         if self.route: result['route']=self.route.state_dict()
         return result
 
@@ -82,4 +87,6 @@ class MaplessEnv(gym.Env):
         self.np_random.bit_generator.state=state['rng']
         if state.get('navigation')!=self.navigation: raise ValueError('Navigation mode does not match checkpoint')
         if state.get('astar_lookahead',False)!=self.astar_lookahead: raise ValueError('A* observation mode does not match checkpoint')
+        if not math.isclose(float(state.get('astar_clearance',.087)),self.astar_clearance,abs_tol=1e-9):
+            raise ValueError('A* route clearance does not match checkpoint')
         if self.route: self.route.load_state_dict(state['route'])

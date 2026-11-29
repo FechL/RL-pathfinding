@@ -45,3 +45,10 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] Frozen benchmark seed 20261129: SAC 0/12 success, 12/12 collision. Frozen held-out seed 20261201: 0/12 success, 12/12 collision. Checkpoint diagnostics at 120k and 160k: each 0/4 success, 0/4 collision, four timeouts; diagnostic only. Recovery v2 does not meet acceptance rule and does not alter v1 evidence.
 - [x] Tests after trainer protocol-selection change: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, exit 0 (one existing asymmetric Box advisory). All training/evaluation gzip data and shard record ranges validated.
 - [ ] SAC recovery is not successful. Do not extend the same unchanged policy further; any follow-up requires a new, explicit reward/waypoint/training protocol and fresh evaluation.
+
+
+## Recovery v3/v4 waypoint diagnosis — 30 November 2026
+- [x] v3 added current + next A* waypoint features (13-D observation), SAC-only and fresh-training protocol; 12 tests passed and actual-world Gymnasium check passed.
+- [x] v3 stopped at the safe 80k checkpoint after 81,537 telemetry rows: 659 terminal events, 652 collisions, 0 successes; collisions recurred at waypoint 7/8. This is a partial diagnostic, not a completed experiment. Complete telemetry rows and checkpoint are preserved under `output/astar_guided/sac/astar_sac_seed42_v3_lookahead200k/`.
+- [x] Freeze v4 with route clearance 0.15 m (0.063 m beyond the 0.087 m footprint), next-waypoint lookahead retained, fresh policy and replay buffer. Actual-world A* route exists at this clearance; tests => 12 passed.
+- [ ] Train/evaluate v4 before considering SAC successful.

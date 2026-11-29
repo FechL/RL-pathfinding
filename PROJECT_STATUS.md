@@ -64,3 +64,10 @@ User specified: retain Q vs SAC for motion control but use A* for navigation. A*
 - SAC recovery FAILED. The unchanged additional training destabilized behavior relative to the v1 100k checkpoint (v1 had 0/12 success and 0/12 collision); it does not support claiming a successful SAC controller. Training/evaluation evidence and the final checkpoint are stored under `output/astar_guided/`. 100k-step training telemetry is split into four gzip shards under 100 MB each; the unsharded 141 MB local source log is excluded from GitHub push.
 - Verification: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, exit 0; gzip integrity passed for training shards/resources/episodes and both evaluation sets.
 - Next actionable step: diagnose SAC reward/waypoint interaction and train under a newly frozen protocol; do not continue the unchanged policy.
+
+
+## Recovery v3/v4 status — 30 November 2026
+- v3 protocol `configs/mapless/experiment_astar_sac_lookahead_v3.json` added a 13-D observation with current and next route waypoint; source was published as `e805fdd`.
+- v3 was deliberately stopped at its checkpoint 80k after telemetry through step 81,537 showed 659 episode endings, including 652 collisions and no success; collisions repeated around route waypoints 7/8. This run is partial and excluded from claims. Its telemetry was recovered as three valid gzip shards; the original incomplete gzip remains local.
+- v4 protocol `configs/mapless/experiment_astar_sac_clearance_v4.json` retains learned SAC motor control and lookahead, with A* clearance raised to 0.15 m to give the low-level policy additional margin. Fresh training is required because route geometry changed.
+- Verification after code change: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 12 passed, 0 skipped; A*-lookahead Gymnasium checker passed. v4 training/evaluation pending.

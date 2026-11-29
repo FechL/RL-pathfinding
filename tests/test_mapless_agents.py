@@ -81,4 +81,9 @@ def test_astar_lookahead_features_and_checkpoint_schema():
     incompatible.reset(seed=9)
     with pytest.raises(ValueError,match='observation mode'):
         incompatible.load_state_dict(state)
-    env.close(); compatible.close(); incompatible.close()
+    wider_clearance=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15)
+    wider_clearance.reset(seed=10)
+    assert wider_clearance.route.clearance==pytest.approx(.15)
+    with pytest.raises(ValueError,match='clearance'):
+        wider_clearance.load_state_dict(state)
+    env.close(); compatible.close(); incompatible.close(); wider_clearance.close()
