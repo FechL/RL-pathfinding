@@ -83,3 +83,9 @@ User specified: retain Q vs SAC for motion control but use A* for navigation. A*
 - v5 added heading-alignment potential-difference reward weight 2.0; partial run stopped at checkpoint 20k after 27,529 telemetry rows and 586 episode endings (585 collisions, 1 timeout, 0 successes). Checkpoint and valid telemetry shards retained under `output/astar_guided/sac/astar_sac_seed42_v5_headingreward200k/`.
 - v6 protocol `configs/mapless/experiment_astar_sac_lidar16_v6.json` retains 0.15 m route clearance, current/next A* waypoint features and heading reward, increasing forward LiDAR summaries from 5 to 16 sectors (24-D SAC observation). This addresses repeated early collisions while leaving motor-action selection to SAC.
 - Verification: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 14 passed; v6 training/evaluation pending.
+
+
+## Recovery v6/v7 status — 30 November 2026
+- v6 16-sector training stopped at complete checkpoint 20k after 24,149 rows recorded 554 collisions, 2 timeouts and 0 successes; episode failures concentrated near start. Partial evidence is retained under `output/astar_guided/sac/astar_sac_seed42_v6_lidar16_200k/`.
+- v7 protocol `configs/mapless/experiment_astar_sac_curriculum_v7.json` keeps 16-sector LiDAR, heading reward shaping, waypoint lookahead and 0.15 m clearance; 75% of training resets face the first route subgoal with ±30° jitter, 25% remain uniformly random. Frozen evaluation passes explicit random headings and bypasses the training curriculum.
+- Verification: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 15 passed. v7 training/evaluation pending.

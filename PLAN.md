@@ -66,3 +66,10 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] Diagnosed that five broad lidar minima sectors were not resolving local corridor openings; freeze v6 with 16 forward sectors, retaining v5 heading shaping, v4 clearance and waypoint lookahead.
 - [x] Tests: 14 passed, 0 skipped; high-resolution observation checkpoint-schema tests pass. Fresh v6 SAC training/evaluation pending.
 - [ ] Run v6 to budget and evaluate benchmark + held-out headings.
+
+
+## Recovery v6/v7 reset curriculum — 30 November 2026
+- [x] v6 16-sector run stopped at checkpoint 20k after telemetry through step 24,149 showed 556 episode endings: 554 collisions, 2 timeouts, 0 successes.
+- [x] Freeze v7 training reset mixture: 75% route-aligned start headings with ±30° jitter, 25% uniformly random. Frozen benchmark and held-out evaluation continue to use explicit uniformly random headings.
+- [x] Tests: 15 passed; curriculum reset and explicit-heading bypass tests pass. Fresh v7 SAC training/evaluation pending.
+- [ ] Run v7 to 200k and evaluate frozen benchmark plus held-out headings.

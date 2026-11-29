@@ -104,3 +104,15 @@ def test_astar_high_resolution_lidar_observation():
     with pytest.raises(ValueError,match='LiDAR observation mode'):
         incompatible.load_state_dict(state)
     env.close(); compatible.close(); incompatible.close()
+
+
+def test_training_heading_curriculum_and_explicit_evaluation_heading():
+    env=MaplessEnv(navigation='astar',training_heading_bias_probability=1.,heading_bias_half_width=0.)
+    obs,info=env.reset(seed=91)
+    target=info['navigation_subgoal']; pose=info['pose']
+    expected=np.arctan2(target[1]-pose[1],target[0]-pose[0])
+    assert pose[2]==pytest.approx(expected)
+    explicit=.37
+    _,info=env.reset(seed=92,options={'heading':explicit})
+    assert info['pose'][2]==pytest.approx(explicit)
+    env.close()

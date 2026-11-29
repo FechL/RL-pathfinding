@@ -1,0 +1,31 @@
+{
+  "run_id": "astar_sac_seed42_v6_lidar16_200k",
+  "status": "partial_stopped_at_checkpoint",
+  "stop_reason": "Stopped after checkpoint 20k because 16-sector LiDAR did not resolve repeated early-start collisions; train reset heading curriculum in v7 is the targeted next step.",
+  "telemetry_complete_rows": 24149,
+  "telemetry_first_step": 1,
+  "telemetry_last_step": 24149,
+  "last_complete_checkpoint": "checkpoints/sac_00020000.zip",
+  "checkpoint_global_step": 20000,
+  "termination_events_observed": 556,
+  "success_events_observed": 0,
+  "collision_events_observed": 554,
+  "timeout_events_observed": 2,
+  "telemetry_shards": [
+    {
+      "file": "steps_partial_shard_01.jsonl.gz",
+      "rows": 15000,
+      "first_global_step": 1,
+      "last_global_step": 15000,
+      "bytes": 24205080
+    },
+    {
+      "file": "steps_partial_shard_02.jsonl.gz",
+      "rows": 9149,
+      "first_global_step": 15001,
+      "last_global_step": 24149,
+      "bytes": 14914089
+    }
+  ],
+  "original_incomplete_gzip_preserved_locally": true
+}

@@ -120,16 +120,21 @@ def main():
     lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
     clearance=float(protocol_data.get('navigation',{}).get('clearance_m',.087))
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
+    heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
+    heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
     heading_weight=float(protocol_data.get('environment',{}).get('heading_alignment_weight',0.))
     env_config=Config(heading_alignment_weight=heading_weight)
     env=Monitor(MaplessEnv(config=env_config,navigation=a.navigation,astar_lookahead=lookahead,
-                           astar_clearance=clearance,astar_lidar_sectors=lidar_sectors))
+                           astar_clearance=clearance,astar_lidar_sectors=lidar_sectors,
+                           training_heading_bias_probability=heading_bias_p,
+                           heading_bias_half_width=heading_bias_width))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
         'policy':'MlpPolicy','policy_kwargs':{'net_arch':[256,256]},'learning_starts':a.learning_starts,
         'buffer_size':100_000,'batch_size':256,'learning_rate':3e-4,'gamma':.99,'tau':.005,
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
         'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,'astar_clearance_m':clearance,
         'astar_lidar_sector_count':lidar_sectors,'heading_alignment_weight':heading_weight,
+        'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
     world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
