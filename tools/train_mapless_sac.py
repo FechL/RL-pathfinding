@@ -106,6 +106,7 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument('--steps',type=int,required=True); p.add_argument('--seed',type=int,default=42); p.add_argument('--learning-starts',type=int,default=5_000); p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
     p.add_argument('--run-id',default=None); p.add_argument('--output',default=None); p.add_argument('--resume',default=None)
     p.add_argument('--checkpoint-every',type=int,default=10_000); p.add_argument('--wall-cap-seconds',type=int,default=14_400); p.add_argument('--rss-cap-gib',type=float,default=4.)
+    p.add_argument('--protocol-file',default=None)
     a=p.parse_args(); run_id=a.run_id or ('sac_'+time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
     base=ROOT/('output/astar_guided/sac' if a.navigation=='astar' else 'output/mapless/sac')
     out=Path(a.output or base/run_id); out.mkdir(parents=True,exist_ok=True)
@@ -116,7 +117,10 @@ def main():
         'buffer_size':100_000,'batch_size':256,'learning_rate':3e-4,'gamma':.99,'tau':.005,
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
-    protocol=ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json'); world=ROOT/'worlds/world.wbt'
+    protocol=ROOT/a.protocol_file if a.protocol_file else ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json')
+    protocol=protocol.resolve()
+    if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
+    world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
     commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
