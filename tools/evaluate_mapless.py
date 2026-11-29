@@ -52,17 +52,17 @@ def evaluate(algo, checkpoint, headings, out, label):
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--q-checkpoint',required=True); p.add_argument('--sac-checkpoint',required=True)
+    p=argparse.ArgumentParser(); p.add_argument('--q-checkpoint',default=None); p.add_argument('--sac-checkpoint',required=True)
     p.add_argument('--output',required=True); p.add_argument('--study-id',default=time.strftime('study_%Y%m%d_%H%M%S'))
-    p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12)
+    p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12); p.add_argument('--label',default='matched')
     a=p.parse_args(); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
     headings=np.random.default_rng(a.headings_seed).uniform(-np.pi,np.pi,size=a.episodes).tolist()
     manifest={'study_id':a.study_id,'headings_seed':a.headings_seed,'headings_radians':headings,
         'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True}
     (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    qs=evaluate('q_learning',a.q_checkpoint,headings,out,'matched')
-    ss=evaluate('sac',a.sac_checkpoint,headings,out,'matched')
-    (out/'paired_comparison.json').write_text(json.dumps({'reset_manifest':manifest,'q_learning':qs,'sac':ss},indent=2)+'\n')
+    result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label)}
+    if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label)
+    (out/'paired_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0
 
 if __name__=='__main__': raise SystemExit(main())

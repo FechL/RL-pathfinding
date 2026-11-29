@@ -33,7 +33,9 @@ class EvidenceCallback(BaseCallback):
         self.steps=Jsonl(self.out/'telemetry/steps.jsonl.gz'); self.resources=Jsonl(self.out/'telemetry/resources.jsonl.gz')
         self.episodes=Jsonl(self.out/'telemetry/episodes.jsonl.gz'); self.start=None; self.last_sample=0.; self.last_cpu_ticks=None; self.stop_reason='step_budget'; self.last_checkpoint=0; self.prior_elapsed=float(prior_elapsed)
 
-    def _on_training_start(self): self.start=time.monotonic(); self.last_sample=self.start
+    def _on_training_start(self):
+        self.start=time.monotonic(); self.last_sample=self.start
+        self.last_checkpoint=(int(self.num_timesteps)//self.checkpoint_every)*self.checkpoint_every
 
     def _on_step(self):
         now=time.monotonic(); rss=process_tree_metrics()[0]
