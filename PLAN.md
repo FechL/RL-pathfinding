@@ -9,7 +9,7 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 - [x] Commit milestone Stage A setelah pemeriksaan tree/diff; bukti SHA adalah commit Stage A yang dipublikasikan (lihat PROJECT_STATUS.md).
 
 ## B. Shared mathematical environment
-- [ ] Audit world, geometry, LiDAR, motor constants dan dependency graph; buat SYSTEM_ARCHITECTURE.md dan MATHEMATICAL_MODEL.md dari kode aktual.
+- [x] Audit world, geometry, LiDAR, motor constants and active dependency graph; document SYSTEM_ARCHITECTURE.md and MATHEMATICAL_MODEL.md. Original world hash verified; surrogate parameters distinguished from physical robot specs.
 - [x] Implement core transition kernel and Gymnasium Box adapter: goal-relative observation, differential-drive, collision, reset, reward, termination; no planner imports. Adapter integration pending below.
 - [x] Run core unit tests (6 passed), original-world reset test, 120-step random-action integrity check, static import audit and compileall. See docs/STAGE_B_VALIDATION.md. These are not training results.
 - [ ] Install dependencies locally, run `python -m pytest -q tests` with Gymnasium installed (expect no skipped tests), run Gymnasium `check_env` on actual maze in addition to fixture, inspect runtime dependency behavior; record actual outcomes. Resolve failures before Stage C. Webots physics remains a separate validation scope.
