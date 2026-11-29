@@ -30,8 +30,8 @@ class EvidenceCallback(BaseCallback):
     def __init__(self, out, run_id, checkpoint_every, wall_cap, rss_cap, prior_elapsed=0., verbose=0):
         super().__init__(verbose); self.out=Path(out); self.run_id=run_id
         self.checkpoint_every=checkpoint_every; self.wall_cap=wall_cap; self.rss_cap=rss_cap
-        self.steps=Jsonl(self.out/'telemetry/steps.jsonl'); self.resources=Jsonl(self.out/'telemetry/resources.jsonl')
-        self.episodes=Jsonl(self.out/'telemetry/episodes.jsonl'); self.start=None; self.last_sample=0.; self.last_cpu_ticks=None; self.stop_reason='step_budget'; self.last_checkpoint=0; self.prior_elapsed=float(prior_elapsed)
+        self.steps=Jsonl(self.out/'telemetry/steps.jsonl.gz'); self.resources=Jsonl(self.out/'telemetry/resources.jsonl.gz')
+        self.episodes=Jsonl(self.out/'telemetry/episodes.jsonl.gz'); self.start=None; self.last_sample=0.; self.last_cpu_ticks=None; self.stop_reason='step_budget'; self.last_checkpoint=0; self.prior_elapsed=float(prior_elapsed)
 
     def _on_training_start(self): self.start=time.monotonic(); self.last_sample=self.start
 

@@ -54,7 +54,7 @@ def main():
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
     meta = run_metadata(config, run_id, 'q_learning', __import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
     (out/'config.json').write_text(json.dumps(meta,indent=2,sort_keys=True)+'\n')
-    steps = Jsonl(out/'telemetry/steps.jsonl'); samples = Jsonl(out/'telemetry/resources.jsonl'); episode_log=Jsonl(out/'telemetry/episodes.jsonl')
+    steps = Jsonl(out/'telemetry/steps.jsonl.gz'); samples = Jsonl(out/'telemetry/resources.jsonl.gz'); episode_log=Jsonl(out/'telemetry/episodes.jsonl.gz')
     started=time.monotonic(); last_sample=started; last_cpu_ticks=None; stop='step_budget'
     def checkpoint(path):
         agent.save(path)

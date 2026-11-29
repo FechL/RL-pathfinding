@@ -18,7 +18,7 @@ from mapless.runtime import Jsonl, canonical_hash
 
 
 def evaluate(algo, checkpoint, headings, out, label):
-    env=MaplessEnv(); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl')
+    env=MaplessEnv(); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
     policy=SparseQAgent.load(checkpoint) if algo=='q_learning' else SAC.load(checkpoint,device='cpu')
     totals=[]
     for episode,heading in enumerate(headings):

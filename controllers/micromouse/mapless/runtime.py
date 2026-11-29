@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import gzip
 from importlib.metadata import PackageNotFoundError, version
 import json
 import os
@@ -22,7 +23,8 @@ def canonical_hash(value):
 class Jsonl:
     def __init__(self, path):
         self.path = Path(path); self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.file = self.path.open('a', encoding='utf-8', buffering=1)
+        self.file = (gzip.open(self.path, 'at', encoding='utf-8', compresslevel=6)
+                     if self.path.suffix=='.gz' else self.path.open('a',encoding='utf-8',buffering=1))
     def write(self, row):
         def conv(v):
             if isinstance(v, (np.ndarray,)): return v.tolist()
