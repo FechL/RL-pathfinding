@@ -36,7 +36,7 @@ Remote audit compared research head f71b72c and archive/master at baseline. Sour
 - Artifact commit `13908dd13ccb43f1de313bd8b03caa0481452bd5` was pushed fast-forward to `research/mapless-q-sac`; no force push or master merge.
 - Remote `git ls-remote` and GitHub API confirmed that SHA at the branch head. GitHub author and committer both resolve to `rafli5131`; local author/committer identity is `rafliansyah <81957852+rafli5131@users.noreply.github.com>`.
 - GitHub accepted all files. It emitted recommendation warnings for the three compressed training telemetry logs (about 70-72 MB each, below the 100 MB per-file limit). No Git LFS migration or history rewrite was performed.
-- This final status sync will be pushed as a small fast-forward commit and its branch head rechecked.
+- Final status sync commit `8969084714c2fd237fb3ed5d6dc66278d72e2a61` was pushed; remote branch head and author/committer were verified through GitHub.
 
 ## Milestone log
 Append date, actual HEAD, changed paths, test command/exit code, run ID, config/checkpoint hash, observed steps, resource use, blocker and next action after each stage. Do not replace verified progress with bootstrap kit.
