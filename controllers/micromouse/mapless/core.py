@@ -237,7 +237,7 @@ class Simulator:
                     simulation_time=self.steps*self.config.dt, path_length=self.path_length,
                     episode_return=self.episode_return)
 
-    def step(self, action):
+    def step(self, action, progress_target=None):
         if self.finished:
             raise RuntimeError('Reset required')
         c = self.config
@@ -249,7 +249,9 @@ class Simulator:
         if np.any(action < lo-1e-6) or np.any(action > hi+1e-6):
             raise ValueError('Action outside continuous Box')
         command = np.clip(action,lo,hi)
-        old_d,_ = goal_relative(self.pose,self.goal)
+        progress_goal=self.goal if progress_target is None else np.asarray(progress_target,dtype=float)
+        if progress_goal.shape!=(2,) or not np.isfinite(progress_goal).all(): raise ValueError('Invalid progress target')
+        old_d,_ = goal_relative(self.pose,progress_goal)
         collision = success = False
         executed = np.zeros(2)
         active_substeps = 0
@@ -274,8 +276,9 @@ class Simulator:
         self.steps += 1
         self.raw_scan = self.geometry.scan(self.pose,c)
         d,_ = goal_relative(self.pose,self.goal)
+        new_progress_d,_=goal_relative(self.pose,progress_goal)
         clearance_deficit = max(0., c.safe_distance-float(self.raw_scan.min()))/c.safe_distance
-        terms = dict(progress=c.progress_weight*(old_d-d),
+        terms = dict(progress=c.progress_weight*(old_d-new_progress_d),
                      clearance=-c.clearance_weight*clearance_deficit**2,
                      time=-c.time_cost, goal=c.goal_bonus if success else 0.,
                      collision=c.collision_penalty if collision else 0.)
@@ -287,6 +290,7 @@ class Simulator:
         info = self.info()
         info.update(commanded_velocity=command, executed_velocity=executed,
                     active_substeps=active_substeps, reward_components=terms,
+                    progress_distance_before=old_d,progress_distance_after=new_progress_d,
                     collision=collision, collision_count=int(collision), success=success,
                     terminated=terminated,truncated=truncated,
                     termination_reason='collision' if collision else 'goal' if success else 'timeout' if truncated else None)

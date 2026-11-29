@@ -10,21 +10,23 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 
 ## B. Shared mathematical environment
 - [x] Audit world, geometry, LiDAR, motor constants and active dependency graph; document SYSTEM_ARCHITECTURE.md and MATHEMATICAL_MODEL.md. Original world hash verified; surrogate parameters distinguished from physical robot specs.
-- [x] Implement core transition kernel and Gymnasium Box adapter: goal-relative observation, differential-drive, collision, reset, reward, termination; no planner imports. Adapter integration pending below.
+- [x] Implement core transition kernel and Gymnasium Box adapter: continuous observation/action, differential-drive, collision, reset, reward and termination; Gymnasium integration verified below. A* was added later as a separate shared high-level route condition.
 - [x] Run core unit tests (6 passed), original-world reset test, 120-step random-action integrity check, static import audit and compileall. See docs/STAGE_B_VALIDATION.md. These are not training results.
 - [x] Install declared test/training dependencies in `.venv`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 7 passed, 0 skipped, exit 0; actual-world Gymnasium `check_env` passed. Plain pytest first exposed an unrelated globally installed ROS plugin requiring PyYAML; disabling third-party plugin autoload isolated project tests. Gymnasium warns the physical Box bounds are asymmetric; bounds retained by protocol. Webots physics remains a separate validation scope.
 
 ## C. Q dan SAC
-- [ ] Sparse Q agent numerical keys, finite numeric candidates, epsilon/TD update, metrics dan safe resume. Catat precision dan action bank.
-- [ ] SAC dari awal, actor/twin critics, replay/entropy, frozen evaluation, checkpoint dengan replay/RNG/counters.
-- [ ] Telemetry per step, resource sampling, plot/video renderer dan validators. Uji frame mapping dan checkpoint.
-- [x] Smoke Q dan SAC terpisah, termasuk SAC dengan gradient updates dan resume kedua metode; actual counters preserved (Q 110, SAC 30), shared MaplessEnv, no planner imports, and outputs separated under `output/mapless/smoke/`. Smoke is not final evidence.
+- [x] Latest user correction implemented: shared `AStarRoute` supplies a common route subgoal and subgoal-progress reward; learned policies still choose continuous motor commands. Actual-world route is deterministic and every segment passes swept clearance. A*-guided Gymnasium checker and route checkpoint resume pass. Tests: 11 passed, 0 skipped; `check_env` passed. Active evidence goes under `output/astar_guided/`.
+- [x] Sparse numerical Q agent with finite candidates, epsilon/TD, sparse table metrics and safe resume; tested.
+- [x] Fresh SAC implementation with continuous actor/twin critics/replay/entropy, frozen action mode, checkpoint/replay/RNG/counters; tested through gradient-updating smoke and resume.
+- [ ] Per-step telemetry and process resource monitoring implemented; plot/video renderer, manifest and validators remain to be completed.
+- [x] Mapless smoke Q/SAC/resume preserved separately under `output/mapless/smoke/`; A*-guided smoke under `output/astar_guided/smoke/`. The latter has Q 1,000 steps, SAC 1,000 steps/500 updates, 2-episode paired smoke evaluation. Smoke is not final evidence.
 
 ## D. Freeze protocol dan training
-- [ ] Audit konfigurasi final; tulis config/hash, bounds, seed, success criterion, budget, hardware dan dependency. Gunakan batas pada EXPERIMENT_PROTOCOL; tidak perlu approval tambahan dalam batas yang dipilih saat user menjalankan Goal.
-- [ ] Q limited run; checkpoint, log cap/stop reason. Jangan memaksa gagal.
-- [ ] SAC matched run dengan checkpoint pada steps aktual Q; kemudian extended sampai kriteria sukses atau cap. Checkpoint saat interupsi. Tidak melampaui cap.
-- [ ] Frozen paired eval di setiap checkpoint yang ditetapkan; semua episode disimpan. Jika tidak berhasil, laporkan apa adanya.
+- [x] Freeze config v1 before final runs: `configs/mapless/experiment_v1.json`, SHA256 `77d16f36cd22ec4ec4488da973d20d237f47dc98f64b9e2861712e64fda4ddc0`; run configs record commit, world/config hashes, CPU/memory, and dependency versions.
+- [x] EXPLORATORY MAPLESS CONDITION (superseded as active scope): Q limited training reached 100,000 actual steps (resume from checkpoint at 20,000; cumulative training wall 531.3 s, stop `step_budget`). First attempt's uncheckpointed 8,887 rows are preserved separately and excluded.
+- [x] EXPLORATORY MAPLESS CONDITION: SAC matched fresh training reached exactly 100,000 steps, 95,000 gradient updates, 1,551.5 s training wall, 423 MB observed peak RSS.
+- [x] EXPLORATORY MAPLESS CONDITION: frozen matched evaluation at 100k used 12 shared seeded headings; Q 0/12 success, 12/12 collision; SAC 0/12 success, 0 collision, 12/12 timeout. Extended SAC continued to 250k with no success, then was stopped at safe checkpoint 260k after scope correction; preserve separate.
+- [x] Freeze A*-guided config after route smoke: `configs/mapless/experiment_astar_v1.json`, SHA256 `2c49a6c28e34b46f32b58c9cdd7d38b5f9d5e21c2478501bec372b3fe192938b`; seed 42; Q planned 50k; SAC matched 50k, total cap 100k; 12 paired headings; same resource limits/stopping rule. A*-guided smoke Q 1k and SAC 1k/500 updates, both exact step accounting; two-episode frozen evaluator and gzip validation passed. Smoke outcomes are not final evidence.
 
 ## E. Analysis dan deliverables
 - [ ] Reconcile raw telemetry, summaries dan metrics. Plot reward/success/steps/time/RAM/CPU, Q growth/revisit, SAC losses/replay, continuous actions/trajectory. Bedakan matched vs extended.

@@ -20,3 +20,6 @@ Python 3.13.5; NumPy 2.3.5; pytest installed. Local test workspace contained exa
 
 ## Required remaining gate (Codex local)
 Install requirements-test.txt in a project virtual environment. Run `python -m pytest -q tests` with real world present (no skip). Run Gymnasium checker on actual maze: `PYTHONPATH=controllers/micromouse python -c "from gymnasium.utils.env_checker import check_env; from mapless.env import MaplessEnv; check_env(MaplessEnv(), skip_render_check=True)"`. Log commands/exit codes and resolve failures before Stage C. Add actual-world Gymnasium checker as automated test when validating. No claim of full Stage B completion until this gate is verified. Webots remains separately scoped; no actual policy trained.
+
+## Gate completion record (2026-11-29)
+The prior remaining-gate note is historical. In project `.venv`, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` passes 11 tests with 0 skips, and `check_env(MaplessEnv(navigation='astar'), skip_render_check=True)` passes on the original maze. See the Stage B integration entry in `PROJECT_STATUS.md`; Webots remains separately unverified.

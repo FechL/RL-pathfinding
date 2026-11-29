@@ -1,6 +1,9 @@
 # Stage B — mathematical model
 
-Implemented in controllers/micromouse/mapless/core.py. All units SI. No cell-based states or motor primitives. Defaults below are configurable and must be frozen before final experiments.
+Implemented in controllers/micromouse/mapless/core.py. All units SI. Motor actions remain continuous numeric commands. Defaults below are configurable and frozen in the active protocol file.
+
+## Active A*-guided navigation correction (2026-11-29)
+The active Q-vs-SAC condition uses the same A* route for both learned controllers. A* searches an 8-connected grid with 0.1 m spacing; nodes and segments must pass the simulator's swept-footprint clearance check with 0.087 m radius. Route nodes are compressed to subgoals about 0.4 m apart; a subgoal advances within 0.2 m. The policy receives relative bearing and Euclidean distance to the current subgoal in the observation's first components, plus common LiDAR and velocity features. Progress reward uses Euclidean distance to that current subgoal. A* never chooses motor actions. This guided condition is distinct from the earlier mapless study.
 
 ## Source audit and constants
 World file: arena floorSize 6.4 × 6.4 m; 217 axis-aligned MazeWall blocks (including four boundaries), no rotated walls; start (-3,-3), goal (2.8,2.8), basicTimeStep 16 ms. Micromouse.proto: wheels radius .027 m, anchors ±.052 m => axle .104 m, motor maxVelocity 18 rad/s; lidar horizontalResolution 128, fieldOfView 3.141593, maxRange 4 m, minRange .02 m, noise .002. Surrogate retains legacy conservative limit 17 rad/s, 45 rad/s² slew and .08 s response, .075 m footprint radius + .012 m safety margin from historical planner. These are model assumptions, not measured motor dynamics. Synthetic ray scan is noise-free and does not model sensor minimum-range clipping; 180-degree rays at inclusive endpoints, center origin. Original Webots uses physical noise and dynamics; separate verification required.

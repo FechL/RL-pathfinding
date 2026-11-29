@@ -7,6 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'controllers/micromouse'))
 from mapless.q_agent import SparseQAgent
 from mapless.env import MaplessEnv
+from mapless.astar import AStarRoute
+from mapless.core import read_world
 
 
 def test_sparse_q_updates_and_terminal_bootstrap(tmp_path):
@@ -43,3 +45,20 @@ def test_environment_checkpoint_resume_exact_transition():
     assert ax[1:4]==bx[1:4]
     assert ax[4]['distance_to_goal']==bx[4]['distance_to_goal']
     a.close(); b.close()
+
+
+def test_astar_route_is_deterministic_safe_and_shared():
+    geom,start,goal=read_world(ROOT/'worlds/world.wbt')
+    route_a=AStarRoute(geom,start,goal); route_b=AStarRoute(geom,start,goal)
+    np.testing.assert_array_equal(route_a.path,route_b.path)
+    assert np.allclose(route_a.path[0],start) and np.allclose(route_a.path[-1],goal)
+    assert all(geom.free(a,b,route_a.clearance) for a,b in zip(route_a.path,route_a.path[1:]))
+    env_a=MaplessEnv(navigation='astar'); env_b=MaplessEnv(navigation='astar')
+    obs_a,info_a=env_a.reset(seed=7,options={'heading':.2}); obs_b,info_b=env_b.reset(seed=99,options={'heading':.2})
+    np.testing.assert_array_equal(obs_a,obs_b)
+    np.testing.assert_array_equal(info_a['navigation_subgoal'],info_b['navigation_subgoal'])
+    assert info_a['navigation']=='astar'
+    state=env_a.state_dict(); env_b.load_state_dict(state)
+    aa=env_a.step(np.array([.08,.1],np.float32)); bb=env_b.step(np.array([.08,.1],np.float32))
+    np.testing.assert_array_equal(aa[0],bb[0]); assert aa[1:4]==bb[1:4]
+    env_a.close(); env_b.close()

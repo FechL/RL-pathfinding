@@ -1,16 +1,16 @@
 # GOALS — outcome contract
 
-Status: Stage A verified; Stage B core verified, Gymnasium integration pending; experiments PENDING. Hanya beri tanda selesai dengan bukti aktual yang dapat diperiksa.
+Status: Stage A verified; Stage B core and Gymnasium integration verified; A* route integration and smoke verified; final A*-guided Q vs SAC training and artifacts are pending. Prior mapless results remain exploratory. Hanya beri tanda selesai dengan bukti aktual yang dapat diperiksa.
 
-## Research scope (CONFIRMED)
-Tabular Q-Learning versus SAC saja, goal-conditioned mapless Micromouse, observasi numerik kontinu, aksi environment Box dua dimensi (v, omega), differential-drive kinematics, tanpa DFS/BFS/A*/waypoint/rute eksternal. Q adalah aproksimasi tabular terbatas, bukan continuous-action native. Q tidak harus konvergen; SAC dilatih pada matched steps dan boleh extended. Tujuan adalah menguji hipotesis, bukan memastikan hasil tertentu.
+## Research scope (LATEST USER CORRECTION — 29 November 2026)
+Tabular Q-Learning versus SAC tetap menjadi dua learned motion controllers. A* supplies one shared route and current route subgoal for navigation; it does not command or smooth motor actions. The resulting condition is A*-guided, not mapless. Both methods use the same A* route, resets, observations, environment, rewards, dynamics, bounds and evaluation. Prior mapless Q/SAC results are a separate exploratory condition and must never be pooled with A*-guided results. Q is a limited sparse numerical approximation, not native continuous-action Q-learning. Q need not converge; SAC is matched first and may be extended. The study tests a hypothesis without guaranteeing an outcome.
 
 ## Acceptance criteria
 - [x] Akun dan repository terverifikasi; arsip remote yang cocok dengan snapshot awal tersedia; branch riset terpisah, master aman.
 - [x] README/AGENTS dan dokumentasi kanonik menjelaskan hanya penelitian aktif; keluaran historis dipisah tanpa kehilangan data.
-- [ ] Shared mapless environment, continuous dynamics, sensing, reward dan reset teruji; active call graph bebas planner dan kontrol tersembunyi. Core tests verified (6 passed); remaining Gymnasium integration gate pending.
+- [x] Shared continuous environment and A* route integration tested; same safe route/subgoals feed both controllers while motor actions remain learned. 11 tests passed and actual-world Gymnasium check passed.
 - [ ] Q sparse numerical baseline dan SAC fresh training dapat berjalan, save/load, resume, dan evaluasi frozen.
-- [ ] Config eksperimen dibekukan sebelum final runs; resource caps dan stop rules diterapkan; smoke terpisah.
+- [x] A*-guided config v1 frozen before final runs, with resource caps, stop rules and separate smoke paths.
 - [ ] Q limited training menghasilkan log langkah aktual, Q-table entries, unique states/revisits, resource monitoring dan termination reason.
 - [ ] SAC matched-budget checkpoint tepat pada steps aktual Q; extended run dan hasil evaluasi dilaporkan terpisah, tanpa menjamin sukses.
 - [ ] Paired frozen evaluation mencakup seluruh percobaan, termasuk collision, timeout, dan gagal.
@@ -21,4 +21,4 @@ Tabular Q-Learning versus SAC saja, goal-conditioned mapless Micromouse, observa
 - [ ] PROJECT_STATUS.md mencerminkan kondisi faktual akhir; goal complete hanya bila semua acceptance criteria terpenuhi atau laporkan status incomplete bila batas/izin menghalangi.
 
 ## Non-goals
-DDQN, NAF, algoritma ketiga, navigasi dibantu planner, desain ulang maze agar hasil bagus, menggunakan hasil historis sebagai bukti baru, manipulasi hasil, deployment hardware nyata, merge master, mengubah Canva tanpa instruksi.
+DDQN, NAF, additional learned algorithms, planner-controlled motor actions, maze redesign to improve outcomes, pooling mapless evidence with A*-guided results, fabricated results, hardware deployment, merge master, Canva edits without instruction.

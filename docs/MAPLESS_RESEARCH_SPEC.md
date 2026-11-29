@@ -1,6 +1,9 @@
-# Spesifikasi kanonik: Q-Learning vs SAC untuk Micromouse tanpa planner
+# Spesifikasi kanonik: Q-Learning vs SAC dengan navigasi A*
 
-Tanggal: 29 November 2026. Status: scope disetujui pengguna; implementasi dan hasil baru belum ada. Baseline historis: 04c729a5a2f35eba971625c723cf8fe28fd59f7c.
+Tanggal: 29 November 2026. Status: diperbarui berdasarkan koreksi terbaru pengguna. Baseline historis: 04c729a5a2f35eba971625c723cf8fe28fd59f7c.
+
+## Active scope correction
+Keep Q-Learning and SAC as the learned continuous motion controllers. A* now computes one shared safe route over the actual maze and supplies the current numeric route subgoal to both agents. The policy observes only sensor values and the relative bearing/distance to that subgoal; it still chooses each continuous `(v, omega)` command. A* may not set or modify motor commands. This is a planner-guided/hierarchical study, not a mapless study. Prior mapless outputs remain a separate condition and are not evidence for this A*-guided condition. Earlier prohibitions on A*/waypoints in this file are superseded by this correction.
 
 ## Tujuan dan batas klaim
 Menguji keterbatasan representasi tabular pada observasi dan ruang aksi kontinu, serta kemampuan SAC mempelajari navigasi dari sensor dan goal. Q-learning tidak wajib dilatih sampai konvergen. SAC dilatih pada anggaran yang sama terlebih dahulu, kemudian boleh dilanjutkan. Kegagalan pada anggaran terbatas bukan bukti ketidakmungkinan universal. SAC tidak dijamin sukses; laporkan hasil apa adanya. Tidak ada algoritma ketiga.

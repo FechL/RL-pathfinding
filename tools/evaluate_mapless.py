@@ -17,8 +17,8 @@ from mapless.q_agent import SparseQAgent
 from mapless.runtime import Jsonl, canonical_hash
 
 
-def evaluate(algo, checkpoint, headings, out, label):
-    env=MaplessEnv(); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
+def evaluate(algo, checkpoint, headings, out, label, navigation):
+    env=MaplessEnv(navigation=navigation); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
     policy=SparseQAgent.load(checkpoint) if algo=='q_learning' else SAC.load(checkpoint,device='cpu')
     totals=[]
     for episode,heading in enumerate(headings):
@@ -29,8 +29,11 @@ def evaluate(algo, checkpoint, headings, out, label):
             nxt,reward,terminated,truncated,info=env.step(action); done=terminated or truncated
             row={'algorithm':algo,'phase':'frozen_evaluation','checkpoint':str(checkpoint),'checkpoint_label':label,
                 'episode':episode,'episode_step':length+1,'global_step':None,'sim_time':info['simulation_time'],
-                'heading':float(heading),'pose':info['pose'],'goal':info['goal'],'distance':info['distance_to_goal'],
-                'bearing':info['relative_goal_bearing'],'lidar_raw':info['lidar_raw'],'observation':obs,
+                'heading':float(heading),'pose':info['pose'],'goal':info['goal'],'distance_to_goal':info['distance_to_goal'],
+                'bearing_to_goal':info['relative_goal_bearing'],'route_subgoal_distance':info.get('route_subgoal_distance'),
+                'route_subgoal_bearing':info.get('route_subgoal_bearing'),'lidar_raw':info['lidar_raw'],'observation':obs,
+                'navigation':info.get('navigation','mapless'),'route_waypoint_index':info.get('route_waypoint_index'),
+                'navigation_subgoal':info.get('navigation_subgoal'),
                 'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
                 'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],
                 'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
@@ -54,14 +57,14 @@ def evaluate(algo, checkpoint, headings, out, label):
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--q-checkpoint',default=None); p.add_argument('--sac-checkpoint',required=True)
     p.add_argument('--output',required=True); p.add_argument('--study-id',default=time.strftime('study_%Y%m%d_%H%M%S'))
-    p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12); p.add_argument('--label',default='matched')
+    p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12); p.add_argument('--label',default='matched'); p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
     a=p.parse_args(); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
     headings=np.random.default_rng(a.headings_seed).uniform(-np.pi,np.pi,size=a.episodes).tolist()
-    manifest={'study_id':a.study_id,'headings_seed':a.headings_seed,'headings_radians':headings,
+    manifest={'study_id':a.study_id,'navigation':a.navigation,'headings_seed':a.headings_seed,'headings_radians':headings,
         'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True}
     (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label)}
-    if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label)
+    result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label,a.navigation)}
+    if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label,a.navigation)
     (out/'paired_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0
 

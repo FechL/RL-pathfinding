@@ -1,6 +1,6 @@
 # Experiment protocol — bounded autonomous execution
 
-**PROPOSED LOCAL DEFAULTS** (not lecturer-mandated or previously confirmed). User may edit before sending GOAL.txt. Starting the Goal chooses these caps; use no paid compute or cloud purchases. After smoke, freeze exact environment/agent settings, config SHA, hardware and criterion in run metadata. Reduce resource requirements if hardware cannot support them, log reason; do not exceed caps without user approval. Never modify criteria to manufacture the desired outcome.
+Latest user correction (2026-11-29): the active condition uses one shared A* route for navigation while Q/SAC retain low-level continuous motor control; this supersedes planner-free statements below. The defaults remain the experiment caps. Any new A*-guided final config must be frozen before training; preserve the completed mapless runs separately. No paid compute or cloud purchases. Never modify criteria to manufacture the desired outcome.
 
 | Setting | Default cap / rule |
 |---|---|
@@ -22,7 +22,7 @@
 Use an unambiguous memory monitor (RSS process tree sampling, record interval and possible shared pages) and safe stop margin. Report actual sampling, elapsed vs sim time and stop reason. Apply the same instrumentation to both. Do not exceed machine capacity. Avoid destructive system changes. On runtime/usage interruption, resume only within cumulative budgets.
 
 ## Shared environment
-Use same geometry, goal/start, reset distribution, observation normalization, action bounds, kinematics, collision semantics, reward, dt, termination/truncation. Verify historical constants in actual code. Use only goal + sensor observations; no hidden map features, geodesic reward, planner, route replay, pretrained demonstrations or hidden steering. Geometry inside simulator only. If observation includes action history for smoothness or partial observability, both methods get identical information. Freeze these decisions before final training.
+Use the same geometry, A* route/subgoals, goal/start, reset distribution, observation normalization, action bounds, kinematics, collision semantics, reward, dt and termination/truncation. A* route geometry is private; only current numeric subgoal-relative bearing/distance enters both policies' observations. A* never issues actions. No route replay, pretrained demonstrations or hidden steering. If observation includes action history, give both methods the same information. Freeze these decisions before final training.
 
 ## Tabular baseline
 High-precision numerical state keys (starting proposal: normalized float32 keys rounded to 4 decimal places; exact chosen precision logged). Finite, seeded numeric action bank sampled from the feasible Box (starting proposal: 64 candidates, include mathematically valid zero if appropriate, no named motions). Record bank/hash, dtype, epsilon, alpha/gamma, initial Q, tie breaking, unseen key behavior. Do not claim exact maximization over continuous domain. Sparse table; no dense allocation. Track observed state/action counts, revisit denominator, bytes and RSS. Budget stop is not proof of impossibility. If Q reaches goal, report it.

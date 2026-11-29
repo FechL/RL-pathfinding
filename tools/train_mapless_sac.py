@@ -47,7 +47,10 @@ class EvidenceCallback(BaseCallback):
         row={'run_id':self.run_id,'algorithm':'sac','phase':'training','global_step':step,
             'episode':i.get('episode_index'),'episode_step':i.get('episode_step'),
             'sim_time':i.get('simulation_time'),'pose':i.get('pose'),'goal':i.get('goal'),
-            'distance':i.get('distance_to_goal'),'bearing':i.get('relative_goal_bearing'),
+            'distance_to_goal':i.get('distance_to_goal'),'bearing_to_goal':i.get('relative_goal_bearing'),
+            'navigation':i.get('navigation','mapless'),'route_waypoint_index':i.get('route_waypoint_index'),
+            'navigation_subgoal':i.get('navigation_subgoal'),'route_subgoal_distance':i.get('route_subgoal_distance'),
+            'route_subgoal_bearing':i.get('route_subgoal_bearing'),
             'lidar_raw':i.get('lidar_raw'),'observation':None if self.model._last_obs is None else np.asarray(self.model._last_obs)[0],
             'action_commanded':i.get('commanded_velocity'),'action_executed':i.get('executed_velocity'),
             'action_policy_normalized':None if actions is None else np.asarray(actions)[0],
@@ -100,19 +103,20 @@ class EvidenceCallback(BaseCallback):
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--steps',type=int,required=True); p.add_argument('--seed',type=int,default=42); p.add_argument('--learning-starts',type=int,default=5_000)
+    p=argparse.ArgumentParser(); p.add_argument('--steps',type=int,required=True); p.add_argument('--seed',type=int,default=42); p.add_argument('--learning-starts',type=int,default=5_000); p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
     p.add_argument('--run-id',default=None); p.add_argument('--output',default=None); p.add_argument('--resume',default=None)
     p.add_argument('--checkpoint-every',type=int,default=10_000); p.add_argument('--wall-cap-seconds',type=int,default=14_400); p.add_argument('--rss-cap-gib',type=float,default=4.)
     a=p.parse_args(); run_id=a.run_id or ('sac_'+time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
-    out=Path(a.output or ROOT/'output/mapless/sac'/run_id); out.mkdir(parents=True,exist_ok=True)
+    base=ROOT/('output/astar_guided/sac' if a.navigation=='astar' else 'output/mapless/sac')
+    out=Path(a.output or base/run_id); out.mkdir(parents=True,exist_ok=True)
     np.random.seed(a.seed); random.seed(a.seed); torch.manual_seed(a.seed)
-    env=Monitor(MaplessEnv())
-    config={'algorithm':'stable_baselines3.SAC','fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
+    env=Monitor(MaplessEnv(navigation=a.navigation))
+    config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
         'policy':'MlpPolicy','policy_kwargs':{'net_arch':[256,256]},'learning_starts':a.learning_starts,
         'buffer_size':100_000,'batch_size':256,'learning_rate':3e-4,'gamma':.99,'tau':.005,
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
-    protocol=ROOT/'configs/mapless/experiment_v1.json'; world=ROOT/'worlds/world.wbt'
+    protocol=ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json'); world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
     commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()

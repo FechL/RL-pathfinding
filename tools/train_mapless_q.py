@@ -21,6 +21,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--steps', type=int, required=True)
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
     p.add_argument('--run-id', default=None)
     p.add_argument('--output', default=None)
     p.add_argument('--resume', default=None)
@@ -29,8 +30,9 @@ def main():
     p.add_argument('--rss-cap-gib', type=float, default=2.)
     a = p.parse_args()
     run_id = a.run_id or ('q_'+time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
-    out = Path(a.output or ROOT/'output/mapless/q_learning'/run_id); out.mkdir(parents=True, exist_ok=True)
-    env = MaplessEnv(); obs,_ = env.reset(seed=a.seed)
+    base=ROOT/('output/astar_guided/q_learning' if a.navigation=='astar' else 'output/mapless/q_learning')
+    out = Path(a.output or base/run_id); out.mkdir(parents=True, exist_ok=True)
+    env = MaplessEnv(navigation=a.navigation); obs,_ = env.reset(seed=a.seed)
     agent = SparseQAgent(env.action_space.low, env.action_space.high, seed=a.seed)
     prior_elapsed=0.; episodes=0; episode_return=0.; episode_step=0
     if a.resume:
@@ -42,14 +44,14 @@ def main():
         if state_path.exists():
             state=json.loads(state_path.read_text()); env.load_state_dict(state['environment']); obs=np.asarray(state['observation'],np.float32)
             episodes=int(state['episodes']); episode_return=float(state['episode_return']); episode_step=int(state['episode_step'])
-    config = {'algorithm':'sparse_tabular_q','seed':agent.seed,'requested_steps':a.steps,
+    config = {'algorithm':'sparse_tabular_q','navigation':a.navigation,'seed':agent.seed,'requested_steps':a.steps,
         'candidate_count':len(agent.actions),'action_bank_sha256':agent.action_bank_sha256,
         'state_precision_decimal':agent.precision,'alpha':agent.alpha,'gamma':agent.gamma,
         'epsilon_start':agent.epsilon_start,'epsilon_end':agent.epsilon_end,
         'epsilon_decay_steps':agent.epsilon_decay_steps,'initial_q':agent.initial_q,
         'env_config':vars(env._sim.config), 'wall_cap_seconds':a.wall_cap_seconds,
             'rss_cap_bytes':int(a.rss_cap_gib*1024**3),'prior_wall_seconds':prior_elapsed}
-    protocol=ROOT/'configs/mapless/experiment_v1.json'; world=ROOT/'worlds/world.wbt'
+    protocol=ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json'); world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
     meta = run_metadata(config, run_id, 'q_learning', __import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
@@ -78,8 +80,11 @@ def main():
             episode_return+=reward; episode_step+=1
             steps.write({'run_id':run_id,'algorithm':'q_learning','phase':'training','global_step':agent.steps,
                 'episode':episodes,'episode_step':episode_step,'sim_time':info['simulation_time'],
-                'pose':info['pose'],'goal':info['goal'],'distance':info['distance_to_goal'],
-                'bearing':info['relative_goal_bearing'],'lidar_raw':info['lidar_raw'],
+                'pose':info['pose'],'goal':info['goal'],'distance_to_goal':info['distance_to_goal'],
+                'bearing_to_goal':info['relative_goal_bearing'],'navigation':info.get('navigation','mapless'),
+                'route_waypoint_index':info.get('route_waypoint_index'),'navigation_subgoal':info.get('navigation_subgoal'),
+                'route_subgoal_distance':info.get('route_subgoal_distance'),'route_subgoal_bearing':info.get('route_subgoal_bearing'),
+                'lidar_raw':info['lidar_raw'],
                 'observation':obs,'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
                 'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],
                 'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
