@@ -55,3 +55,12 @@ Sparse numerical Q agent, fresh SB3 continuous SAC trainer, Q/SAC per-step telem
 
 ## Scope-change and SAC stop milestone — 29 November 2026
 User specified: retain Q vs SAC for motion control but use A* for navigation. A*-guided run path `output/astar_guided/` is separated from prior `output/mapless/` artifacts. The prior mapless SAC reached 250k and evaluated 0/12 successes; it was stopped at its valid 260,000-step checkpoint after the scope change. An additional 995 telemetry rows after that checkpoint are preserved in an incomplete gzip and excluded. This checkpoint is exploratory only.
+
+
+## SAC recovery v2 — 29 November 2026
+- Separate protocol `configs/mapless/experiment_astar_recovery_v2.json`, SHA-256 `98adf759f43995218c4efcf86ac7b497f89d79bab85492e1ce51eecbe2cbc295`; source/trainer protocol selection pushed at `11b61df`.
+- Resumed frozen v1 100k checkpoint for another 100k: total 200,000 steps, 195,000 gradient updates, incremental wall 1,654.9 s, cumulative 3,126.6 s, sampled peak RSS 425,234,432 bytes, stop `step_budget`. Final SAC checkpoint SHA-256 `8a5b2f15b8614d91c62275f19c55976d4b354dbb9c6792050da7284dbbcd8978`.
+- Frozen benchmark (12 headings, seed 20261129): 0/12 SAC success, 12/12 collision. Held-out (12 headings, seed 20261201): 0/12 success, 12/12 collision. Mean steps 218.2 and 211.9 respectively. Checkpoint 120k/160k diagnostics at four separate headings each had 0/4 success and 0/4 collision; diagnostic only.
+- SAC recovery FAILED. The unchanged additional training destabilized behavior relative to the v1 100k checkpoint (v1 had 0/12 success and 0/12 collision); it does not support claiming a successful SAC controller. Training/evaluation evidence and the final checkpoint are stored under `output/astar_guided/`. 100k-step training telemetry is split into four gzip shards under 100 MB each; the unsharded 141 MB local source log is excluded from GitHub push.
+- Verification: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, exit 0; gzip integrity passed for training shards/resources/episodes and both evaluation sets.
+- Next actionable step: diagnose SAC reward/waypoint interaction and train under a newly frozen protocol; do not continue the unchanged policy.

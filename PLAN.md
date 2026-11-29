@@ -38,3 +38,10 @@ Baca AGENTS.md, GOALS.md, docs/MAPLESS_RESEARCH_SPEC.md, docs/EXPERIMENT_PROTOCO
 
 ## Recovery
 Setiap milestone catat current HEAD, last completed step, output run ID, config hash, checkpoints, test command+exit status, next action. Resume dari checkpoint lengkap dan cek counters. Jangan menghapus run parsial; pisahkan dan jangan double-count. Jika resource cap, izin, atau dependensi tak teratasi, simpan hasil parsial, jelaskan stopping condition. Jangan diam-diam mengubah scope atau menjalankan pekerjaan di luar batas.
+
+
+## Recovery v2 milestone — 29 November 2026
+- [x] Resume SAC v1 extended 100k ke global step 200k memakai protokol v2 terpisah; 195,000 gradient updates, tambahan wall 1,654.9 s, kumulatif 3,126.6 s, peak RSS sampel 425,234,432 byte, stop `step_budget`. Config SHA `98adf759f43995218c4efcf86ac7b497f89d79bab85492e1ce51eecbe2cbc295`.
+- [x] Frozen benchmark seed 20261129: SAC 0/12 success, 12/12 collision. Frozen held-out seed 20261201: 0/12 success, 12/12 collision. Checkpoint diagnostics at 120k and 160k: each 0/4 success, 0/4 collision, four timeouts; diagnostic only. Recovery v2 does not meet acceptance rule and does not alter v1 evidence.
+- [x] Tests after trainer protocol-selection change: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 11 passed, exit 0 (one existing asymmetric Box advisory). All training/evaluation gzip data and shard record ranges validated.
+- [ ] SAC recovery is not successful. Do not extend the same unchanged policy further; any follow-up requires a new, explicit reward/waypoint/training protocol and fresh evaluation.
