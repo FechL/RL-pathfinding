@@ -1,0 +1,31 @@
+{
+  "run_id": "astar_sac_seed42_v4_clearance015_lookahead200k",
+  "status": "partial_stopped_at_checkpoint",
+  "stop_reason": "Stopped after checkpoint 40k because telemetric endpoint repeated the same waypoint-7 stall; heading-alignment reward v5 supersedes this diagnostic.",
+  "telemetry_complete_rows": 46715,
+  "telemetry_first_step": 1,
+  "telemetry_last_step": 46715,
+  "last_complete_checkpoint": "checkpoints/sac_00040000.zip",
+  "checkpoint_global_step": 40000,
+  "termination_events_observed": 584,
+  "success_events_observed": 0,
+  "collision_events_observed": 574,
+  "timeout_events_observed": 10,
+  "telemetry_shards": [
+    {
+      "file": "steps_partial_shard_01.jsonl.gz",
+      "rows": 25000,
+      "first_global_step": 1,
+      "last_global_step": 25000,
+      "bytes": 37636672
+    },
+    {
+      "file": "steps_partial_shard_02.jsonl.gz",
+      "rows": 21715,
+      "first_global_step": 25001,
+      "last_global_step": 46715,
+      "bytes": 32866263
+    }
+  ],
+  "original_incomplete_gzip_preserved_locally": true
+}

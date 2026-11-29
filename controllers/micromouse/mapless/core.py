@@ -24,6 +24,7 @@ class Config:
     lidar_range: float = 4.
     goal_tolerance: float = .09
     progress_weight: float = 4.
+    heading_alignment_weight: float = 0.
     clearance_weight: float = .45
     safe_distance: float = .24
     time_cost: float = .025  # per nominal decision
@@ -44,7 +45,7 @@ class Config:
             if not math.isclose(interval, round(interval), abs_tol=1e-8) or interval < 1:
                 raise ValueError('Time intervals must be integer multiples')
         if not all(math.isfinite(x) and x >= 0 for x in (self.progress_weight,
-                   self.clearance_weight, self.time_cost, self.goal_bonus)) or not (
+                   self.heading_alignment_weight,self.clearance_weight,self.time_cost,self.goal_bonus)) or not (
                    math.isfinite(self.collision_penalty) and self.collision_penalty <= 0):
             raise ValueError('Invalid reward coefficients')
 
@@ -251,7 +252,7 @@ class Simulator:
         command = np.clip(action,lo,hi)
         progress_goal=self.goal if progress_target is None else np.asarray(progress_target,dtype=float)
         if progress_goal.shape!=(2,) or not np.isfinite(progress_goal).all(): raise ValueError('Invalid progress target')
-        old_d,_ = goal_relative(self.pose,progress_goal)
+        old_d,old_b = goal_relative(self.pose,progress_goal)
         collision = success = False
         executed = np.zeros(2)
         active_substeps = 0
@@ -276,9 +277,10 @@ class Simulator:
         self.steps += 1
         self.raw_scan = self.geometry.scan(self.pose,c)
         d,_ = goal_relative(self.pose,self.goal)
-        new_progress_d,_=goal_relative(self.pose,progress_goal)
+        new_progress_d,new_progress_b=goal_relative(self.pose,progress_goal)
         clearance_deficit = max(0., c.safe_distance-float(self.raw_scan.min()))/c.safe_distance
         terms = dict(progress=c.progress_weight*(old_d-new_progress_d),
+                     heading_alignment=c.heading_alignment_weight*(math.cos(new_progress_b)-math.cos(old_b)),
                      clearance=-c.clearance_weight*clearance_deficit**2,
                      time=-c.time_cost, goal=c.goal_bonus if success else 0.,
                      collision=c.collision_penalty if collision else 0.)

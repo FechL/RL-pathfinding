@@ -86,6 +86,17 @@ def test_terminal_collision_goal_and_timeout():
     with pytest.raises(ValueError): d.step([2.,0.])
 
 
+def test_heading_alignment_reward_guides_turn_without_motor_override():
+    geom=Geometry([],[-3,3,-3,3])
+    sim=Simulator(geom,[-1.,0.],[1.,0.],Config(heading_alignment_weight=2.))
+    sim.reset(math.pi)
+    _,reward,term,trunc,info=sim.step([0.,-1.])
+    assert not term and not trunc
+    assert info['reward_components']['heading_alignment']>0
+    assert reward==pytest.approx(sum(info['reward_components'].values()))
+    assert info['commanded_velocity'].tolist()==[0.,-1.]
+
+
 def test_actual_world_if_available():
     path=ROOT/'worlds/world.wbt'
     if not path.exists(): pytest.skip('Full repository world not mounted in local test runtime')

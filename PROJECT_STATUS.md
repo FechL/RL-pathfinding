@@ -71,3 +71,9 @@ User specified: retain Q vs SAC for motion control but use A* for navigation. A*
 - v3 was deliberately stopped at its checkpoint 80k after telemetry through step 81,537 showed 659 episode endings, including 652 collisions and no success; collisions repeated around route waypoints 7/8. This run is partial and excluded from claims. Its telemetry was recovered as three valid gzip shards; the original incomplete gzip remains local.
 - v4 protocol `configs/mapless/experiment_astar_sac_clearance_v4.json` retains learned SAC motor control and lookahead, with A* clearance raised to 0.15 m to give the low-level policy additional margin. Fresh training is required because route geometry changed.
 - Verification after code change: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 12 passed, 0 skipped; A*-lookahead Gymnasium checker passed. v4 training/evaluation pending.
+
+
+## Recovery v4/v5 status — 30 November 2026
+- v4 at 0.15 m route clearance was stopped at complete checkpoint 40k after 46,715 telemetry rows recorded 584 terminal events: 574 collisions, 10 timeouts, no success. Endpoint again stalled at waypoint 7. Partial run is not a performance result. Checkpoint and two complete gzip telemetry shards retained at `output/astar_guided/sac/astar_sac_seed42_v4_clearance015_lookahead200k/`.
+- v5 protocol `configs/mapless/experiment_astar_sac_heading_reward_v5.json` keeps continuous SAC motor actions, 0.15 m A* clearance and current/next waypoint features. It adds only a bounded relative-heading potential-difference reward, allowing SAC to learn turning while preserving distance progress, collision penalty and goal bonus.
+- Implementation adds `Config.heading_alignment_weight` defaulting to 0, preserving v1-v4 dynamics when omitted. Tests: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 13 passed; training/evaluation pending.

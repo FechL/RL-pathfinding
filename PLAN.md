@@ -52,3 +52,10 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] v3 stopped at the safe 80k checkpoint after 81,537 telemetry rows: 659 terminal events, 652 collisions, 0 successes; collisions recurred at waypoint 7/8. This is a partial diagnostic, not a completed experiment. Complete telemetry rows and checkpoint are preserved under `output/astar_guided/sac/astar_sac_seed42_v3_lookahead200k/`.
 - [x] Freeze v4 with route clearance 0.15 m (0.063 m beyond the 0.087 m footprint), next-waypoint lookahead retained, fresh policy and replay buffer. Actual-world A* route exists at this clearance; tests => 12 passed.
 - [ ] Train/evaluate v4 before considering SAC successful.
+
+
+## Recovery v4/v5 steering signal — 30 November 2026
+- [x] v4 tested 0.15 m A* clearance with 13-D lookahead; stopped at checkpoint 40k after 46,715 rows, 584 episode endings, 574 collision episodes, 10 timeouts, 0 successes. This is partial diagnostic evidence; checkpoint/telemetry retained.
+- [x] Diagnosis: at waypoint 7 the controller repeatedly commanded near-zero forward speed while turning; distance progress alone supplied no direct signal for the required rotation.
+- [x] Freeze v5 with additive heading-alignment potential-difference reward weight 2.0, v4 clearance, and lookahead. Tests: 13 passed; fresh SAC training/evaluation pending.
+- [ ] Run v5 from scratch and evaluate benchmark + held-out headings.
