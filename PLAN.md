@@ -59,3 +59,10 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] Diagnosis: at waypoint 7 the controller repeatedly commanded near-zero forward speed while turning; distance progress alone supplied no direct signal for the required rotation.
 - [x] Freeze v5 with additive heading-alignment potential-difference reward weight 2.0, v4 clearance, and lookahead. Tests: 13 passed; fresh SAC training/evaluation pending.
 - [ ] Run v5 from scratch and evaluate benchmark + held-out headings.
+
+
+## Recovery v5/v6 observation resolution — 30 November 2026
+- [x] v5 heading alignment potential shaping verified by unit test and recorded in telemetry. The run stopped at checkpoint 20k after 27,529 rows showed 586 terminal events: 585 collisions, 1 timeout, 0 successes.
+- [x] Diagnosed that five broad lidar minima sectors were not resolving local corridor openings; freeze v6 with 16 forward sectors, retaining v5 heading shaping, v4 clearance and waypoint lookahead.
+- [x] Tests: 14 passed, 0 skipped; high-resolution observation checkpoint-schema tests pass. Fresh v6 SAC training/evaluation pending.
+- [ ] Run v6 to budget and evaluate benchmark + held-out headings.

@@ -77,3 +77,9 @@ User specified: retain Q vs SAC for motion control but use A* for navigation. A*
 - v4 at 0.15 m route clearance was stopped at complete checkpoint 40k after 46,715 telemetry rows recorded 584 terminal events: 574 collisions, 10 timeouts, no success. Endpoint again stalled at waypoint 7. Partial run is not a performance result. Checkpoint and two complete gzip telemetry shards retained at `output/astar_guided/sac/astar_sac_seed42_v4_clearance015_lookahead200k/`.
 - v5 protocol `configs/mapless/experiment_astar_sac_heading_reward_v5.json` keeps continuous SAC motor actions, 0.15 m A* clearance and current/next waypoint features. It adds only a bounded relative-heading potential-difference reward, allowing SAC to learn turning while preserving distance progress, collision penalty and goal bonus.
 - Implementation adds `Config.heading_alignment_weight` defaulting to 0, preserving v1-v4 dynamics when omitted. Tests: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 13 passed; training/evaluation pending.
+
+
+## Recovery v5/v6 status — 30 November 2026
+- v5 added heading-alignment potential-difference reward weight 2.0; partial run stopped at checkpoint 20k after 27,529 telemetry rows and 586 episode endings (585 collisions, 1 timeout, 0 successes). Checkpoint and valid telemetry shards retained under `output/astar_guided/sac/astar_sac_seed42_v5_headingreward200k/`.
+- v6 protocol `configs/mapless/experiment_astar_sac_lidar16_v6.json` retains 0.15 m route clearance, current/next A* waypoint features and heading reward, increasing forward LiDAR summaries from 5 to 16 sectors (24-D SAC observation). This addresses repeated early collisions while leaving motor-action selection to SAC.
+- Verification: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests` => 14 passed; v6 training/evaluation pending.

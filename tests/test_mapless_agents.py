@@ -87,3 +87,20 @@ def test_astar_lookahead_features_and_checkpoint_schema():
     with pytest.raises(ValueError,match='clearance'):
         wider_clearance.load_state_dict(state)
     env.close(); compatible.close(); incompatible.close(); wider_clearance.close()
+
+
+def test_astar_high_resolution_lidar_observation():
+    env=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,astar_lidar_sectors=16)
+    obs,_=env.reset(seed=83,options={'heading':-.4})
+    assert obs.shape==(24,) and env.observation_space.contains(obs)
+    assert np.all((obs[6:22]>=0.) & (obs[6:22]<=1.))
+    state=env.state_dict()
+    compatible=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,astar_lidar_sectors=16)
+    compatible.reset(seed=5); compatible.load_state_dict(state)
+    next_obs,*_=compatible.step(np.array([.06,.2],np.float32))
+    assert next_obs.shape==(24,) and np.isfinite(next_obs).all()
+    incompatible=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,astar_lidar_sectors=5)
+    incompatible.reset(seed=5)
+    with pytest.raises(ValueError,match='LiDAR observation mode'):
+        incompatible.load_state_dict(state)
+    env.close(); compatible.close(); incompatible.close()

@@ -171,14 +171,28 @@ def read_world(path):
     return Geometry(walls, (-w/2,w/2,-h/2,h/2)), start, goal
 
 
-def sectors(scan, c):
-    # Five angular regions, continuous minimum range; not discrete distance bins.
+def sectors(scan, c, count=5):
+    # Continuous minimum range per angular region, not discrete distance bins.
     angles = np.linspace(-math.pi/2, math.pi/2, len(scan))
-    bins = np.clip(np.floor(angles/(math.pi/4)+2.5).astype(int),0,4)
-    order = np.array([3,4,0,1,2])  # front, front-left, left, right, front-right
-    result = np.full(5, c.lidar_range, dtype=np.float32)
-    np.minimum.at(result, order[bins], scan)
-    return result
+    if not isinstance(count,int) or count<5:
+        raise ValueError('LiDAR sector count must be an integer >= 5')
+    if count==5:
+        # Preserve the frozen 5-sector order: front, front-left, left, right, front-right.
+        legacy_order=np.array([3,4,0,1,2])
+        legacy=np.full(5,c.lidar_range,dtype=np.float32)
+        old_bins=np.clip(np.floor(angles/(math.pi/4)+2.5).astype(int),0,4)
+        np.minimum.at(legacy,legacy_order[old_bins],scan)
+        return legacy
+    bins = np.clip(np.floor((angles+math.pi/2)/math.pi*count).astype(int),0,count-1)
+    result = np.full(count, c.lidar_range, dtype=np.float32)
+    np.minimum.at(result,bins,scan)
+    if count%2==0:
+        half=count//2
+        order=[half,half-1,*range(half+1,count),*range(half-2,-1,-1)]
+    else:
+        center=count//2
+        order=[center,*range(center+1,count),*range(center-1,-1,-1)]
+    return result[np.asarray(order,dtype=int)]
 
 
 class Simulator:

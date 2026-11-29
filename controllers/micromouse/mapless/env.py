@@ -3,7 +3,7 @@ from pathlib import Path
 import math
 import numpy as np
 import gymnasium as gym
-from .core import Config, Simulator, read_world, goal_relative
+from .core import Config, Simulator, read_world, goal_relative, sectors
 from .astar import AStarRoute
 
 
@@ -11,7 +11,7 @@ class MaplessEnv(gym.Env):
     metadata = {'render_modes': []}
 
     def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1,
-                 astar_lookahead=False, astar_clearance=.087):
+                 astar_lookahead=False, astar_clearance=.087, astar_lidar_sectors=5):
         super().__init__()
         config = config or Config()
         world = Path(world) if world is not None else Path(__file__).resolve().parents[3]/'worlds/world.wbt'
@@ -21,17 +21,20 @@ class MaplessEnv(gym.Env):
         self.navigation=navigation
         self.astar_lookahead=bool(astar_lookahead)
         self.astar_clearance=float(astar_clearance)
+        self.astar_lidar_sectors=int(astar_lidar_sectors)
         if self.astar_lookahead and navigation!='astar':
             raise ValueError('A* route lookahead requires navigation="astar"')
         if not math.isfinite(self.astar_clearance) or self.astar_clearance<=0:
             raise ValueError('A* clearance must be positive')
+        if self.astar_lidar_sectors<5 or (self.astar_lidar_sectors!=5 and navigation!='astar'):
+            raise ValueError('Expanded LiDAR sectors require A* navigation and at least five sectors')
         self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution,
                               clearance=self.astar_clearance) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
         if self.astar_lookahead: low += [-1.,-1.,0.]; high += [1.,1.,1.]
-        low += [0.,0.,0.,0.,0.,-1.,-1.]; high += [1.]*7
+        low += [0.]*self.astar_lidar_sectors+[-1.,-1.]; high += [1.]*(self.astar_lidar_sectors+2)
         self.observation_space = gym.spaces.Box(np.asarray(low,dtype=np.float32),
                                                 np.asarray(high,dtype=np.float32),dtype=np.float32)
 
@@ -67,18 +70,21 @@ class MaplessEnv(gym.Env):
         return obs,reward,terminated,truncated,info
 
     def _route_observation(self,observation):
-        out=np.asarray(observation,dtype=np.float32).copy()
+        base=np.asarray(observation,dtype=np.float32)
         d,b=goal_relative(self._sim.pose,self.route.waypoint)
         current=np.array([np.sin(b),np.cos(b),d/self._sim.geometry.diagonal],dtype=np.float32)
-        if not self.astar_lookahead: out[:3]=current; return out
-        next_d,next_b=goal_relative(self._sim.pose,self.route.next_waypoint)
-        lookahead=np.array([np.sin(next_b),np.cos(next_b),next_d/self._sim.geometry.diagonal],dtype=np.float32)
-        return np.concatenate([current,lookahead,out[3:]])
+        parts=[current]
+        if self.astar_lookahead:
+            next_d,next_b=goal_relative(self._sim.pose,self.route.next_waypoint)
+            parts.append(np.array([np.sin(next_b),np.cos(next_b),next_d/self._sim.geometry.diagonal],dtype=np.float32))
+        lidar=sectors(self._sim.raw_scan,self._sim.config,count=self.astar_lidar_sectors)/self._sim.config.lidar_range
+        parts.extend([lidar.astype(np.float32),base[-2:]])
+        return np.concatenate(parts)
 
     def state_dict(self):
         result={'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state,
                 'navigation':self.navigation,'astar_lookahead':self.astar_lookahead,
-                'astar_clearance':self.astar_clearance}
+                'astar_clearance':self.astar_clearance,'astar_lidar_sectors':self.astar_lidar_sectors}
         if self.route: result['route']=self.route.state_dict()
         return result
 
@@ -89,4 +95,6 @@ class MaplessEnv(gym.Env):
         if state.get('astar_lookahead',False)!=self.astar_lookahead: raise ValueError('A* observation mode does not match checkpoint')
         if not math.isclose(float(state.get('astar_clearance',.087)),self.astar_clearance,abs_tol=1e-9):
             raise ValueError('A* route clearance does not match checkpoint')
+        if int(state.get('astar_lidar_sectors',5))!=self.astar_lidar_sectors:
+            raise ValueError('A* LiDAR observation mode does not match checkpoint')
         if self.route: self.route.load_state_dict(state['route'])
