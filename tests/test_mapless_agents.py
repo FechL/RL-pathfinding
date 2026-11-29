@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'controllers/micromouse'))
@@ -62,3 +63,22 @@ def test_astar_route_is_deterministic_safe_and_shared():
     aa=env_a.step(np.array([.08,.1],np.float32)); bb=env_b.step(np.array([.08,.1],np.float32))
     np.testing.assert_array_equal(aa[0],bb[0]); assert aa[1:4]==bb[1:4]
     env_a.close(); env_b.close()
+
+
+def test_astar_lookahead_features_and_checkpoint_schema():
+    env=MaplessEnv(navigation='astar',astar_lookahead=True)
+    obs,info=env.reset(seed=71,options={'heading':.3})
+    assert obs.shape==(13,) and env.observation_space.contains(obs)
+    assert info['lookahead_navigation_subgoal'].shape==(2,)
+    d=np.linalg.norm(info['lookahead_navigation_subgoal']-info['pose'][:2])
+    assert obs[5]==np.float32(d/env._sim.geometry.diagonal)
+    state=env.state_dict()
+    compatible=MaplessEnv(navigation='astar',astar_lookahead=True)
+    compatible.reset(seed=8); compatible.load_state_dict(state)
+    next_obs,*_=compatible.step(np.array([.08,.1],np.float32))
+    assert next_obs.shape==(13,) and np.isfinite(next_obs).all()
+    incompatible=MaplessEnv(navigation='astar')
+    incompatible.reset(seed=9)
+    with pytest.raises(ValueError,match='observation mode'):
+        incompatible.load_state_dict(state)
+    env.close(); compatible.close(); incompatible.close()

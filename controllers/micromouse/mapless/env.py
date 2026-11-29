@@ -10,7 +10,8 @@ from .astar import AStarRoute
 class MaplessEnv(gym.Env):
     metadata = {'render_modes': []}
 
-    def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1):
+    def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1,
+                 astar_lookahead=False):
         super().__init__()
         config = config or Config()
         world = Path(world) if world is not None else Path(__file__).resolve().parents[3]/'worlds/world.wbt'
@@ -18,11 +19,17 @@ class MaplessEnv(gym.Env):
         self._sim = Simulator(geometry,start,goal,config)
         if navigation not in ('mapless','astar'): raise ValueError('navigation must be mapless or astar')
         self.navigation=navigation
+        self.astar_lookahead=bool(astar_lookahead)
+        if self.astar_lookahead and navigation!='astar':
+            raise ValueError('A* route lookahead requires navigation="astar"')
         self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
-        self.observation_space = gym.spaces.Box(np.array([-1.,-1.,0.,0.,0.,0.,0.,0.,-1.,-1.],dtype=np.float32),
-                                                np.ones(10,dtype=np.float32),dtype=np.float32)
+        low=[-1.,-1.,0.]; high=[1.,1.,1.]
+        if self.astar_lookahead: low += [-1.,-1.,0.]; high += [1.,1.,1.]
+        low += [0.,0.,0.,0.,0.,-1.,-1.]; high += [1.]*7
+        self.observation_space = gym.spaces.Box(np.asarray(low,dtype=np.float32),
+                                                np.asarray(high,dtype=np.float32),dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -39,6 +46,7 @@ class MaplessEnv(gym.Env):
             info.update(navigation='astar',route_waypoint_index=self.route.waypoint_index,
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,
                 route_subgoal_bearing=subgoal_b,route_length=float(sum(np.linalg.norm(b-a) for a,b in zip(self.route.path,self.route.path[1:]))))
+            if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,info
 
     def step(self, action):
@@ -51,16 +59,21 @@ class MaplessEnv(gym.Env):
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,
                 route_subgoal_bearing=subgoal_b,progress_distance_before=info['progress_distance_before'],
                 progress_distance_after=info['progress_distance_after'])
+            if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,reward,terminated,truncated,info
 
     def _route_observation(self,observation):
         out=np.asarray(observation,dtype=np.float32).copy()
         d,b=goal_relative(self._sim.pose,self.route.waypoint)
-        out[0]=np.sin(b); out[1]=np.cos(b); out[2]=d/self._sim.geometry.diagonal
-        return out
+        current=np.array([np.sin(b),np.cos(b),d/self._sim.geometry.diagonal],dtype=np.float32)
+        if not self.astar_lookahead: out[:3]=current; return out
+        next_d,next_b=goal_relative(self._sim.pose,self.route.next_waypoint)
+        lookahead=np.array([np.sin(next_b),np.cos(next_b),next_d/self._sim.geometry.diagonal],dtype=np.float32)
+        return np.concatenate([current,lookahead,out[3:]])
 
     def state_dict(self):
-        result={'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state,'navigation':self.navigation}
+        result={'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state,
+                'navigation':self.navigation,'astar_lookahead':self.astar_lookahead}
         if self.route: result['route']=self.route.state_dict()
         return result
 
@@ -68,4 +81,5 @@ class MaplessEnv(gym.Env):
         self._sim.load_state_dict(state['simulator'])
         self.np_random.bit_generator.state=state['rng']
         if state.get('navigation')!=self.navigation: raise ValueError('Navigation mode does not match checkpoint')
+        if state.get('astar_lookahead',False)!=self.astar_lookahead: raise ValueError('A* observation mode does not match checkpoint')
         if self.route: self.route.load_state_dict(state['route'])

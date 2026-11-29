@@ -111,15 +111,18 @@ def main():
     base=ROOT/('output/astar_guided/sac' if a.navigation=='astar' else 'output/mapless/sac')
     out=Path(a.output or base/run_id); out.mkdir(parents=True,exist_ok=True)
     np.random.seed(a.seed); random.seed(a.seed); torch.manual_seed(a.seed)
-    env=Monitor(MaplessEnv(navigation=a.navigation))
+    protocol=ROOT/a.protocol_file if a.protocol_file else ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json')
+    protocol=protocol.resolve()
+    if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
+    protocol_data=json.loads(protocol.read_text())
+    lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
+    env=Monitor(MaplessEnv(navigation=a.navigation,astar_lookahead=lookahead))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
         'policy':'MlpPolicy','policy_kwargs':{'net_arch':[256,256]},'learning_starts':a.learning_starts,
         'buffer_size':100_000,'batch_size':256,'learning_rate':3e-4,'gamma':.99,'tau':.005,
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
+        'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
-    protocol=ROOT/a.protocol_file if a.protocol_file else ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json')
-    protocol=protocol.resolve()
-    if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
     world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()

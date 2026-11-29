@@ -17,8 +17,8 @@ from mapless.q_agent import SparseQAgent
 from mapless.runtime import Jsonl, canonical_hash
 
 
-def evaluate(algo, checkpoint, headings, out, label, navigation):
-    env=MaplessEnv(navigation=navigation); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
+def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead=False):
+    env=MaplessEnv(navigation=navigation,astar_lookahead=astar_lookahead); episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
     policy=SparseQAgent.load(checkpoint) if algo=='q_learning' else SAC.load(checkpoint,device='cpu')
     totals=[]
     for episode,heading in enumerate(headings):
@@ -58,13 +58,22 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument('--q-checkpoint',default=None); p.add_argument('--sac-checkpoint',required=True)
     p.add_argument('--output',required=True); p.add_argument('--study-id',default=time.strftime('study_%Y%m%d_%H%M%S'))
     p.add_argument('--headings-seed',type=int,default=20261129); p.add_argument('--episodes',type=int,default=12); p.add_argument('--label',default='matched'); p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
+    p.add_argument('--protocol-file',default=None)
     a=p.parse_args(); out=Path(a.output); out.mkdir(parents=True,exist_ok=True)
+    protocol=ROOT/a.protocol_file if a.protocol_file else ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json')
+    protocol=protocol.resolve()
+    if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
+    protocol_data=json.loads(protocol.read_text())
+    lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
+    if a.q_checkpoint and lookahead: raise ValueError('Q checkpoint does not match the SAC lookahead observation schema')
     headings=np.random.default_rng(a.headings_seed).uniform(-np.pi,np.pi,size=a.episodes).tolist()
     manifest={'study_id':a.study_id,'navigation':a.navigation,'headings_seed':a.headings_seed,'headings_radians':headings,
-        'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True}
+        'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True,
+        'protocol_file':str(protocol.relative_to(ROOT)),'protocol_file_sha256':hashlib.sha256(protocol.read_bytes()).hexdigest(),
+        'astar_lookahead':lookahead}
     (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label,a.navigation)}
-    if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label,a.navigation)
+    result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label,a.navigation,lookahead)}
+    if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label,a.navigation,lookahead)
     (out/'paired_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0
 

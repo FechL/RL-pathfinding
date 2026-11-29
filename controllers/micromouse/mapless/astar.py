@@ -72,6 +72,12 @@ class AStarRoute:
     @property
     def waypoint(self): return self.waypoints[self.waypoint_index].copy()
 
+    @property
+    def next_waypoint(self):
+        """Next route point for policy lookahead; this never emits a motor action."""
+        index=min(self.waypoint_index+1,len(self.waypoints)-1)
+        return self.waypoints[index].copy()
+
     def advance(self,position):
         p=np.asarray(position,dtype=float)
         while self.waypoint_index<len(self.waypoints)-1 and np.linalg.norm(p-self.waypoints[self.waypoint_index])<=self.waypoint_tolerance:
