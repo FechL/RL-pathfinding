@@ -61,12 +61,22 @@ class AStarRoute:
         raise ValueError('A* found no collision-free route')
 
     def _compress(self,path,spacing):
-        selected=[path[0]]; accumulated=0.
-        for a,b in zip(path,path[1:]):
-            accumulated+=float(np.linalg.norm(b-a))
-            if accumulated>=spacing:
-                selected.append(b); accumulated=0.
-        if not np.array_equal(selected[-1],path[-1]): selected.append(path[-1])
+        # Keep each policy subgoal reachable by a straight, collision-free
+        # segment. Sampling the A* polyline by arc length alone can put two
+        # consecutive waypoints on opposite sides of a wall at a corner.
+        selected=[path[0]]; anchor=0
+        while anchor<len(path)-1:
+            farthest=None; arc_length=0.
+            for candidate in range(anchor+1,len(path)):
+                arc_length+=float(np.linalg.norm(path[candidate]-path[candidate-1]))
+                if arc_length>spacing+1e-9: break
+                if self.geometry.free(path[anchor],path[candidate],self.clearance):
+                    farthest=candidate
+            if farthest is None:
+                # Consecutive raw A* grid edges already passed the same
+                # swept-clearance check in _search.
+                farthest=anchor+1
+            selected.append(path[farthest]); anchor=farthest
         return np.asarray(selected,dtype=np.float64)
 
     @property

@@ -142,3 +142,14 @@ def test_astar_waypoint_tolerance_can_skip_unreachable_close_subgoal():
     assert buffered_info['route_waypoint_index']==2
     assert strict_info['route_length']==pytest.approx(buffered_info['route_length'])
     strict.close(); buffered.close()
+
+
+def test_astar_compressed_waypoints_are_swept_clear_and_locally_reachable():
+    env=MaplessEnv(navigation='astar',astar_clearance=.15,astar_lidar_sectors=16)
+    points=env.route.waypoints
+    lengths=[]
+    for a,b in zip(points,points[1:]):
+        assert env._sim.geometry.free(a,b,.15)
+        lengths.append(float(np.linalg.norm(b-a)))
+    assert max(lengths)<=.4+1e-9
+    env.close()

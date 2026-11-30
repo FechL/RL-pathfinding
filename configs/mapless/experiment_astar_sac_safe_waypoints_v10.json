@@ -1,0 +1,106 @@
+{
+  "protocol_id": "astar_sac_line_of_sight_waypoints_v10",
+  "scope": "Fresh SAC-only recovery condition. Retain the buffered A* route, current/next waypoint features, 16-sector LiDAR, shaping and training heading curriculum; fix waypoint compression so every consecutive route subgoal segment is swept-clear at the robot clearance and no more than 0.4 m of A* path apart. Restore 0.2 m waypoint advance tolerance. SAC alone selects continuous motor actions. Do not pool with previous conditions or Q.",
+  "seed": 42,
+  "navigation": {
+    "planner": "A*",
+    "grid_resolution_m": 0.1,
+    "clearance_m": 0.15,
+    "connectivity": 8,
+    "waypoint_spacing_m": 0.4,
+    "waypoint_tolerance_m": 0.2,
+    "motor_action_source": "learned Q or SAC policy only",
+    "include_next_waypoint_lookahead": true,
+    "observation_features": "current and next route waypoint relative bearing and normalized distance; 16 ordered LiDAR minima sectors across the forward hemisphere; normalized linear/angular velocity",
+    "minimum_clearance_margin_over_footprint_m": 0.063,
+    "lidar_sector_count": 16,
+    "training_heading_bias_probability": 0.75,
+    "training_heading_bias_half_width_rad": 0.5235987755982988,
+    "training_heading_curriculum": "75% training resets face first route subgoal with uniform +/-30 degree jitter; 25% uniform random heading. Explicit frozen evaluation headings bypass curriculum.",
+    "waypoint_tolerance_rationale": "v9 diagnostics stalled at waypoint 3. Geometric audit found 19 of 36 consecutive route segments were not swept-clear at 0.15 m clearance, including the start-to-waypoint-2 shortcut created by the 0.55 m tolerance. v10 preserves the original 0.2 m arrival tolerance and constructs locally reachable, collision-free route segments.",
+    "waypoint_compression": "Greedy farthest point on the raw A* path within 0.4 m arc length whose straight segment from the previous subgoal passes swept-footprint clearance; each subgoal segment is independently safe."
+  },
+  "environment": {
+    "world": "worlds/world.wbt",
+    "action_bounds": [
+      [
+        0.0,
+        -2.7
+      ],
+      [
+        0.23,
+        2.7
+      ]
+    ],
+    "observation_size": 24,
+    "observation_navigation_features": "relative bearing and Euclidean distance to current shared A* subgoal",
+    "reward_progress_target": "current shared A* subgoal",
+    "goal_tolerance_m": 0.09,
+    "decision_dt_s": 0.16,
+    "timeout_s": 300.0,
+    "progress_weight": 4.0,
+    "clearance_weight": 0.45,
+    "safe_distance_m": 0.24,
+    "time_cost_per_step": 0.025,
+    "goal_bonus": 120.0,
+    "collision_penalty": -100.0,
+    "heading_alignment_weight": 2.0,
+    "heading_alignment_reward": "2.0 * (cos(new relative bearing to active A* subgoal) - cos(previous relative bearing)); additive potential-difference shaping only, with no motor action override",
+    "waypoint_progress_bonus": 2.0,
+    "waypoint_progress_reward": "2.0 per route waypoint advanced within the configured tolerance; no action override"
+  },
+  "q_learning": {
+    "planned_steps": 50000,
+    "maximum_steps": 100000,
+    "maximum_wall_seconds_cumulative": 1800,
+    "maximum_process_tree_rss_bytes": 2147483648,
+    "action_candidates": 64,
+    "state_key_decimal_precision": 4,
+    "initial_q": 0.0,
+    "alpha": 0.15,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 80000,
+    "checkpoint_interval_steps": 10000
+  },
+  "sac": {
+    "matched_steps": null,
+    "planned_total_steps_including_extended": 200000,
+    "maximum_steps_including_matched": 200000,
+    "maximum_wall_seconds_cumulative": 14400,
+    "maximum_process_tree_rss_bytes": 4294967296,
+    "policy": "MlpPolicy",
+    "hidden_layers": [
+      256,
+      256
+    ],
+    "learning_starts": 5000,
+    "replay_capacity": 100000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "train_frequency_steps": 1,
+    "gradient_steps_per_environment_step": 1,
+    "entropy_coefficient": "auto",
+    "checkpoint_interval_steps": 10000
+  },
+  "evaluation": {
+    "episodes": 12,
+    "heading_seed": 20261129,
+    "success_stop_rule": "at least 10 of 12 goal successes with zero collision events",
+    "extended_checkpoint_interval_steps": 50000,
+    "evaluation_headings_seed": 20261129,
+    "heldout_headings_seed": 20261201
+  },
+  "smoke_max_steps_per_algorithm": 2000,
+  "prior_mapless_condition": "separate exploratory outputs; do not pool",
+  "recovery": {
+    "parent_protocol": "configs/mapless/experiment_astar_sac_tolerance055_v9.json",
+    "parent_checkpoint": "output/astar_guided/sac/astar_sac_seed42_v9_tolerance055_200k/checkpoints/sac_00060000.zip",
+    "initialization": "fresh SAC; route waypoint geometry and progression changed, so do not reuse v9 policy or replay buffer",
+    "reason": "A* grid edges were swept-clear, but arc-length-only waypoint compression yielded 19/36 consecutive compressed segments that crossed walls at the configured robot clearance. v10 greedily selects only line-of-sight-safe subgoals at <=0.4 m path arc spacing and restores 0.2 m waypoint tolerance.",
+    "acceptance": "Report only measured success; target >=10/12 success and zero collision on each frozen 12-heading set"
+  }
+}
