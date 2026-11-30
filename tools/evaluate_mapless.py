@@ -18,10 +18,11 @@ from mapless.q_agent import SparseQAgent
 from mapless.runtime import Jsonl, canonical_hash
 
 
-def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead=False, astar_clearance=.087, heading_alignment_weight=0., astar_lidar_sectors=5, heading_bias_probability=0., heading_bias_width=0., waypoint_progress_bonus=0.):
+def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead=False, astar_clearance=.087, heading_alignment_weight=0., astar_lidar_sectors=5, heading_bias_probability=0., heading_bias_width=0., waypoint_progress_bonus=0., astar_waypoint_tolerance=.2):
     env=MaplessEnv(config=Config(heading_alignment_weight=heading_alignment_weight,waypoint_progress_bonus=waypoint_progress_bonus),navigation=navigation,
         astar_lookahead=astar_lookahead,astar_clearance=astar_clearance,astar_lidar_sectors=astar_lidar_sectors,
-        training_heading_bias_probability=heading_bias_probability,heading_bias_half_width=heading_bias_width)
+        astar_waypoint_tolerance=astar_waypoint_tolerance,training_heading_bias_probability=heading_bias_probability,
+        heading_bias_half_width=heading_bias_width)
     episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
     policy=SparseQAgent.load(checkpoint) if algo=='q_learning' else SAC.load(checkpoint,device='cpu')
     totals=[]
@@ -70,6 +71,7 @@ def main():
     protocol_data=json.loads(protocol.read_text())
     lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
     clearance=float(protocol_data.get('navigation',{}).get('clearance_m',.087))
+    waypoint_tolerance=float(protocol_data.get('navigation',{}).get('waypoint_tolerance_m',.2))
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
     heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
@@ -81,15 +83,16 @@ def main():
         'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True,
         'protocol_file':str(protocol.relative_to(ROOT)),'protocol_file_sha256':hashlib.sha256(protocol.read_bytes()).hexdigest(),
         'astar_lookahead':lookahead,'astar_clearance_m':clearance,
-        'astar_lidar_sector_count':lidar_sectors,'heading_alignment_weight':heading_weight,
+        'astar_lidar_sector_count':lidar_sectors,'astar_waypoint_tolerance_m':waypoint_tolerance,
+        'heading_alignment_weight':heading_weight,
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,
         'waypoint_progress_bonus':waypoint_bonus,
         'evaluation_heading_mode':'explicit frozen headings; training curriculum is bypassed'}
     (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
     result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label,a.navigation,
-        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus)}
+        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance)}
     if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label,a.navigation,
-        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus)
+        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance)
     (out/'paired_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0
 

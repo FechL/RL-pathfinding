@@ -78,4 +78,6 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 ## Recovery v7/v8 waypoint feedback — 30 November 2026
 - [x] v7 stopped at checkpoint 60k after 60,472 telemetry rows: 410 episode endings, 398 collisions, 12 timeouts, 0 successes. Route-aligned reset mixture and richer observations still stalled at waypoint 7.
 - [x] Freeze v8 with an additional reward of +2 per physical A* waypoint advance; action selection remains SAC continuous motor control. Tests: 16 passed, 0 skipped.
-- [ ] Train fresh v8 SAC to 200k and evaluate on benchmark and held-out random headings.
+- [x] v8 fresh SAC reached 200k steps / 195k updates (3,210.3 s, stop `step_budget`). Frozen benchmark: 0/12 success, 2 collisions; held-out: 0/12 success, 5 collisions. Waypoint 7 remained the terminal stall. v8 did not meet the acceptance rule.
+- [x] Freeze v9 with 0.55 m subgoal tolerance based on v8's measured 0.52–0.59 m waypoint-7 stall distance. Tests: 17 passed; actual-world Gymnasium `check_env` passed, 24-D observation and initial reset advanced to waypoint 2.
+- [ ] Train fresh v9 SAC to 200k and evaluate benchmark and held-out headings; report success only if measured.

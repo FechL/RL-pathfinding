@@ -12,6 +12,7 @@ class MaplessEnv(gym.Env):
 
     def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1,
                  astar_lookahead=False, astar_clearance=.087, astar_lidar_sectors=5,
+                 astar_waypoint_tolerance=.2,
                  training_heading_bias_probability=0., heading_bias_half_width=0.):
         super().__init__()
         config = config or Config()
@@ -23,12 +24,15 @@ class MaplessEnv(gym.Env):
         self.astar_lookahead=bool(astar_lookahead)
         self.astar_clearance=float(astar_clearance)
         self.astar_lidar_sectors=int(astar_lidar_sectors)
+        self.astar_waypoint_tolerance=float(astar_waypoint_tolerance)
         self.training_heading_bias_probability=float(training_heading_bias_probability)
         self.heading_bias_half_width=float(heading_bias_half_width)
         if self.astar_lookahead and navigation!='astar':
             raise ValueError('A* route lookahead requires navigation="astar"')
         if not math.isfinite(self.astar_clearance) or self.astar_clearance<=0:
             raise ValueError('A* clearance must be positive')
+        if not math.isfinite(self.astar_waypoint_tolerance) or self.astar_waypoint_tolerance<=0:
+            raise ValueError('A* waypoint tolerance must be positive')
         if self.astar_lidar_sectors<5 or (self.astar_lidar_sectors!=5 and navigation!='astar'):
             raise ValueError('Expanded LiDAR sectors require A* navigation and at least five sectors')
         if not 0.<=self.training_heading_bias_probability<=1. or not 0.<=self.heading_bias_half_width<=math.pi:
@@ -36,7 +40,8 @@ class MaplessEnv(gym.Env):
         if self.training_heading_bias_probability and navigation!='astar':
             raise ValueError('Training heading curriculum requires A* navigation')
         self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution,
-                              clearance=self.astar_clearance) if navigation=='astar' else None
+                              clearance=self.astar_clearance,
+                              waypoint_tolerance=self.astar_waypoint_tolerance) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
@@ -106,6 +111,7 @@ class MaplessEnv(gym.Env):
         result={'simulator':self._sim.state_dict(),'rng':self.np_random.bit_generator.state,
                 'navigation':self.navigation,'astar_lookahead':self.astar_lookahead,
                 'astar_clearance':self.astar_clearance,'astar_lidar_sectors':self.astar_lidar_sectors,
+                'astar_waypoint_tolerance':self.astar_waypoint_tolerance,
                 'training_heading_bias_probability':self.training_heading_bias_probability,
                 'heading_bias_half_width':self.heading_bias_half_width}
         if self.route: result['route']=self.route.state_dict()
@@ -120,6 +126,8 @@ class MaplessEnv(gym.Env):
             raise ValueError('A* route clearance does not match checkpoint')
         if int(state.get('astar_lidar_sectors',5))!=self.astar_lidar_sectors:
             raise ValueError('A* LiDAR observation mode does not match checkpoint')
+        if not math.isclose(float(state.get('astar_waypoint_tolerance',.2)),self.astar_waypoint_tolerance,abs_tol=1e-9):
+            raise ValueError('A* waypoint tolerance does not match checkpoint')
         if not math.isclose(float(state.get('training_heading_bias_probability',0.)),self.training_heading_bias_probability,abs_tol=1e-9):
             raise ValueError('Training heading curriculum does not match checkpoint')
         if not math.isclose(float(state.get('heading_bias_half_width',0.)),self.heading_bias_half_width,abs_tol=1e-9):

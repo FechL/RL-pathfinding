@@ -131,3 +131,14 @@ def test_astar_waypoint_progress_bonus_rewards_route_advance():
     assert reward==pytest.approx(sum(info['reward_components'].values()))
     assert info['episode_return']==pytest.approx(reward)
     env.close()
+
+
+def test_astar_waypoint_tolerance_can_skip_unreachable_close_subgoal():
+    strict=MaplessEnv(navigation='astar',astar_waypoint_tolerance=.2)
+    buffered=MaplessEnv(navigation='astar',astar_waypoint_tolerance=.55)
+    _,strict_info=strict.reset(seed=31,options={'heading':0.})
+    _,buffered_info=buffered.reset(seed=31,options={'heading':0.})
+    assert strict_info['route_waypoint_index']==1
+    assert buffered_info['route_waypoint_index']==2
+    assert strict_info['route_length']==pytest.approx(buffered_info['route_length'])
+    strict.close(); buffered.close()
