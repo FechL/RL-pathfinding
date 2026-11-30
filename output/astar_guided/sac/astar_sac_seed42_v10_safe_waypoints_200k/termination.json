@@ -1,0 +1,10 @@
+{
+  "status": "partial",
+  "reason": "stopped_at_last_complete_checkpoint_after_occluded_subgoal_diagnosis",
+  "observed_steps": 105963,
+  "last_complete_checkpoint_steps": 100000,
+  "uncheckpointed_steps_excluded": 5963,
+  "gradient_updates_at_last_complete_checkpoint": 95000,
+  "checkpoint_prefix": "checkpoints/sac_00100000",
+  "geometry_audit": "all compressed waypoint segments passed swept clearance; deterministic 100k evaluations placed the robot near waypoint 7 while waypoint 9 and later subgoals were occluded; waypoint 7 was visible; see v11 protocol"
+}
