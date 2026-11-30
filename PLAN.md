@@ -89,4 +89,5 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] Freeze v11 route recovery: when the active A* waypoint is occluded, backtrack the shared route target to the nearest earlier visible A* waypoint. The action remains continuous SAC output. Tests: 19 passed; actual-world Gymnasium checker passed; a replay of the measured pose returns waypoint 7 with recovery active; smoke SAC reached 1k steps / 500 updates and evaluation completed.
 - [x] v11 checkpoint 20k diagnostic: 0/4 successes, 4 collision episodes, mean path 2.910 m. Diagnostic only; continue the frozen SAC budget.
 - [x] v11 checkpoint 30k diagnostic: 0/4 successes, 4 collision episodes, mean path 3.663 m. Diagnostic only; continue the frozen SAC budget.
+- [x] v11 checkpoint 50k diagnostic: 0/4 successes, 4 collision episodes, mean path 5.654 m. Travel distance improved; collision-free success remains unmet.
 - [ ] Run fresh SAC under `configs/mapless/experiment_astar_sac_visible_waypoint_recovery_v11.json`; evaluate frozen benchmark and held-out headings; report success only if measured.
