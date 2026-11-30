@@ -1,0 +1,32 @@
+{
+  "study_id": "astar_sac_v8_heldout",
+  "navigation": "astar",
+  "headings_seed": 20261201,
+  "headings_radians": [
+    1.0470546471567515,
+    -2.788607135085729,
+    -0.7002302919143144,
+    -0.9216430444555939,
+    0.773364778349821,
+    -2.1682164989055663,
+    -0.9354726613816706,
+    -0.027674472122079408,
+    -1.9606022582201164,
+    0.014246595356184777,
+    -2.6311776168618413,
+    -1.617353690835053
+  ],
+  "headings_sha256": "f76265febebd5606c8b51229bf1136fc37315b73a06f8296606b6af72024adfe",
+  "episode_count": 12,
+  "frozen": true,
+  "protocol_file": "configs/mapless/experiment_astar_sac_waypoint_reward_v8.json",
+  "protocol_file_sha256": "353e92f5ad0801d36acdae326d7628c5238b551783817013f35bfe8b07056704",
+  "astar_lookahead": true,
+  "astar_clearance_m": 0.15,
+  "astar_lidar_sector_count": 16,
+  "heading_alignment_weight": 2.0,
+  "training_heading_bias_probability": 0.75,
+  "training_heading_bias_half_width_rad": 0.5235987755982988,
+  "waypoint_progress_bonus": 2.0,
+  "evaluation_heading_mode": "explicit frozen headings; training curriculum is bypassed"
+}
