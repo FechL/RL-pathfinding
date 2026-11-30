@@ -81,4 +81,5 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] v8 fresh SAC reached 200k steps / 195k updates (3,210.3 s, stop `step_budget`). Frozen benchmark: 0/12 success, 2 collisions; held-out: 0/12 success, 5 collisions. Waypoint 7 remained the terminal stall. v8 did not meet the acceptance rule.
 - [x] Freeze v9 with 0.55 m subgoal tolerance based on v8's measured 0.52–0.59 m waypoint-7 stall distance. Tests: 17 passed; actual-world Gymnasium `check_env` passed, 24-D observation and initial reset advanced to waypoint 2.
 - [x] v9 checkpoint 20k diagnostic: 0/4 successes, 3 collision episodes and 1 timeout; mean path 1.336 m. Diagnostic only; continue the frozen run to its budget and evaluate both full frozen sets.
+- [x] v9 checkpoint 30k diagnostic: 0/4 successes or collisions, all four timed out at waypoint 3 (0.74–0.87 m away); mean path 4.275 m and mean commanded forward speed about 0.014 m/s. Safety improved, navigation remains stalled; diagnostic only.
 - [ ] Train fresh v9 SAC to 200k and evaluate benchmark and held-out headings; report success only if measured.
