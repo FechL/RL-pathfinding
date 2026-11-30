@@ -90,4 +90,5 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] v11 checkpoint 20k diagnostic: 0/4 successes, 4 collision episodes, mean path 2.910 m. Diagnostic only; continue the frozen SAC budget.
 - [x] v11 checkpoint 30k diagnostic: 0/4 successes, 4 collision episodes, mean path 3.663 m. Diagnostic only; continue the frozen SAC budget.
 - [x] v11 checkpoint 50k diagnostic: 0/4 successes, 4 collision episodes, mean path 5.654 m. Travel distance improved; collision-free success remains unmet.
+- [x] v11 checkpoint 100k diagnostic: 0/4 successes, 4 collision episodes, mean path 12.540 m. All four reached the same late-route point (waypoint 32) before collision; continue to the frozen 200k cap.
 - [ ] Run fresh SAC under `configs/mapless/experiment_astar_sac_visible_waypoint_recovery_v11.json`; evaluate frozen benchmark and held-out headings; report success only if measured.
