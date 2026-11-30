@@ -53,6 +53,8 @@ class EvidenceCallback(BaseCallback):
             'navigation_subgoal':i.get('navigation_subgoal'),'lookahead_navigation_subgoal':i.get('lookahead_navigation_subgoal'),
             'route_subgoal_distance':i.get('route_subgoal_distance'),
             'route_subgoal_bearing':i.get('route_subgoal_bearing'),
+            'route_furthest_waypoint_index':i.get('route_furthest_waypoint_index'),
+            'route_recovery_active':i.get('route_recovery_active'),
             'lidar_raw':i.get('lidar_raw'),'observation':None if self.model._last_obs is None else np.asarray(self.model._last_obs)[0],
             'action_commanded':i.get('commanded_velocity'),'action_executed':i.get('executed_velocity'),
             'action_policy_normalized':None if actions is None else np.asarray(actions)[0],
@@ -120,6 +122,7 @@ def main():
     lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
     clearance=float(protocol_data.get('navigation',{}).get('clearance_m',.087))
     waypoint_tolerance=float(protocol_data.get('navigation',{}).get('waypoint_tolerance_m',.2))
+    route_recovery=bool(protocol_data.get('navigation',{}).get('recover_to_visible_previous_waypoint',False))
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
     heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
@@ -129,6 +132,7 @@ def main():
     env=Monitor(MaplessEnv(config=env_config,navigation=a.navigation,astar_lookahead=lookahead,
                            astar_clearance=clearance,astar_lidar_sectors=lidar_sectors,
                            astar_waypoint_tolerance=waypoint_tolerance,
+                           astar_recover_to_visible_waypoint=route_recovery,
                            training_heading_bias_probability=heading_bias_p,
                            heading_bias_half_width=heading_bias_width))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
@@ -137,6 +141,7 @@ def main():
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
         'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,'astar_clearance_m':clearance,
         'astar_lidar_sector_count':lidar_sectors,'astar_waypoint_tolerance_m':waypoint_tolerance,
+        'astar_recover_to_visible_waypoint':route_recovery,
         'heading_alignment_weight':heading_weight,
         'waypoint_progress_bonus':waypoint_bonus,
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,

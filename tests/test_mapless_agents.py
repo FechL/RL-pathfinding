@@ -153,3 +153,24 @@ def test_astar_compressed_waypoints_are_swept_clear_and_locally_reachable():
         lengths.append(float(np.linalg.norm(b-a)))
     assert max(lengths)<=.4+1e-9
     env.close()
+
+
+def test_astar_route_recovers_to_previous_visible_subgoal_after_deviation():
+    env=MaplessEnv(navigation='astar',astar_clearance=.15,astar_lidar_sectors=16,
+                   astar_recover_to_visible_waypoint=True)
+    env.route.waypoint_index=9
+    env.route.furthest_waypoint_index=9
+    pose=np.array([-2.48,-1.38])
+    assert not env._sim.geometry.free(pose,env.route.waypoints[9],.15)
+    assert env._sim.geometry.free(pose,env.route.waypoints[7],.15)
+    env.route.recover_to_visible_waypoint(pose)
+    assert env.route.waypoint_index==7
+    assert env.route.furthest_waypoint_index==9
+    assert env.route.recovery_active
+    state=env.route.state_dict()
+    clone=MaplessEnv(navigation='astar',astar_clearance=.15,astar_lidar_sectors=16,
+                     astar_recover_to_visible_waypoint=True)
+    clone.route.load_state_dict(state)
+    assert clone.route.waypoint_index==7
+    assert clone.route.furthest_waypoint_index==9
+    env.close(); clone.close()

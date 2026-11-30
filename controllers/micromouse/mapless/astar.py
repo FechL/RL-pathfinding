@@ -9,7 +9,8 @@ import numpy as np
 
 class AStarRoute:
     def __init__(self, geometry, start, goal, *, clearance=.087, resolution=.1,
-                 waypoint_spacing=.4, waypoint_tolerance=.2):
+                 waypoint_spacing=.4, waypoint_tolerance=.2,
+                 recover_to_visible_previous_waypoint=False):
         if resolution<=0 or waypoint_spacing<=0 or waypoint_tolerance<=0:
             raise ValueError('Planner distances must be positive')
         self.geometry=geometry; self.start=np.asarray(start,dtype=float); self.goal=np.asarray(goal,dtype=float)
@@ -20,10 +21,13 @@ class AStarRoute:
             raise ValueError('Grid resolution must divide arena dimensions')
         self.origin=np.array([x0,y0]); self.nx,self.ny=nx,ny
         self.waypoint_tolerance=float(waypoint_tolerance)
+        self.recover_to_visible_previous_waypoint=bool(recover_to_visible_previous_waypoint)
         source=self._index(self.start); target=self._index(self.goal)
         self.path=self._search(source,target)
         self.waypoints=self._compress(self.path,float(waypoint_spacing))
         self.waypoint_index=1 if len(self.waypoints)>1 else 0
+        self.furthest_waypoint_index=self.waypoint_index
+        self.recovery_active=False
 
     def _index(self,point):
         ij=np.rint((np.asarray(point)-self.origin)/self.resolution).astype(int)
@@ -92,11 +96,33 @@ class AStarRoute:
         p=np.asarray(position,dtype=float)
         while self.waypoint_index<len(self.waypoints)-1 and np.linalg.norm(p-self.waypoints[self.waypoint_index])<=self.waypoint_tolerance:
             self.waypoint_index+=1
+        self.furthest_waypoint_index=max(self.furthest_waypoint_index,self.waypoint_index)
         return self.waypoint
 
-    def state_dict(self): return {'waypoint_index':self.waypoint_index}
+    def recover_to_visible_waypoint(self,position):
+        """Backtrack to the closest earlier route point visible from the robot."""
+        self.recovery_active=False
+        if not self.recover_to_visible_previous_waypoint:
+            return self.waypoint
+        p=np.asarray(position,dtype=float)
+        if self.geometry.free(p,self.waypoints[self.waypoint_index],self.clearance):
+            self.recovery_active=self.waypoint_index<self.furthest_waypoint_index
+            return self.waypoint
+        for index in range(self.waypoint_index-1,-1,-1):
+            if self.geometry.free(p,self.waypoints[index],self.clearance):
+                self.waypoint_index=index
+                self.recovery_active=index<self.furthest_waypoint_index
+                return self.waypoint
+        return self.waypoint
+
+    def state_dict(self):
+        return {'waypoint_index':self.waypoint_index,
+                'furthest_waypoint_index':self.furthest_waypoint_index}
 
     def load_state_dict(self,state):
         index=int(state['waypoint_index'])
         if not 0<=index<len(self.waypoints): raise ValueError('Invalid A* route checkpoint index')
         self.waypoint_index=index
+        furthest=int(state.get('furthest_waypoint_index',index))
+        if not index<=furthest<len(self.waypoints): raise ValueError('Invalid A* furthest waypoint checkpoint index')
+        self.furthest_waypoint_index=furthest

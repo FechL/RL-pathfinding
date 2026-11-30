@@ -13,6 +13,7 @@ class MaplessEnv(gym.Env):
     def __init__(self, world=None, config=None, *, navigation='mapless', astar_resolution=.1,
                  astar_lookahead=False, astar_clearance=.087, astar_lidar_sectors=5,
                  astar_waypoint_tolerance=.2,
+                 astar_recover_to_visible_waypoint=False,
                  training_heading_bias_probability=0., heading_bias_half_width=0.):
         super().__init__()
         config = config or Config()
@@ -25,6 +26,7 @@ class MaplessEnv(gym.Env):
         self.astar_clearance=float(astar_clearance)
         self.astar_lidar_sectors=int(astar_lidar_sectors)
         self.astar_waypoint_tolerance=float(astar_waypoint_tolerance)
+        self.astar_recover_to_visible_waypoint=bool(astar_recover_to_visible_waypoint)
         self.training_heading_bias_probability=float(training_heading_bias_probability)
         self.heading_bias_half_width=float(heading_bias_half_width)
         if self.astar_lookahead and navigation!='astar':
@@ -41,7 +43,8 @@ class MaplessEnv(gym.Env):
             raise ValueError('Training heading curriculum requires A* navigation')
         self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution,
                               clearance=self.astar_clearance,
-                              waypoint_tolerance=self.astar_waypoint_tolerance) if navigation=='astar' else None
+                              waypoint_tolerance=self.astar_waypoint_tolerance,
+                              recover_to_visible_previous_waypoint=self.astar_recover_to_visible_waypoint) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
@@ -55,7 +58,10 @@ class MaplessEnv(gym.Env):
         options = options or {}
         if set(options)-{'heading'}:
             raise ValueError('Only heading reset option supported; fixed start and goal')
-        if self.route: self.route.waypoint_index=1 if len(self.route.waypoints)>1 else 0
+        if self.route:
+            self.route.waypoint_index=1 if len(self.route.waypoints)>1 else 0
+            self.route.furthest_waypoint_index=self.route.waypoint_index
+            self.route.recovery_active=False
         if 'heading' in options:
             heading=float(options['heading'])
         elif self.route and self.np_random.random()<self.training_heading_bias_probability:
@@ -67,21 +73,27 @@ class MaplessEnv(gym.Env):
         obs,info=self._sim.reset(heading)
         if self.route:
             self.route.advance(self._sim.pose[:2])
+            self.route.recover_to_visible_waypoint(self._sim.pose[:2])
             obs=self._route_observation(obs)
             subgoal_d,subgoal_b=goal_relative(self._sim.pose,self.route.waypoint)
             info.update(navigation='astar',route_waypoint_index=self.route.waypoint_index,
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,
                 route_subgoal_bearing=subgoal_b,route_length=float(sum(np.linalg.norm(b-a) for a,b in zip(self.route.path,self.route.path[1:]))))
+            info.update(route_furthest_waypoint_index=self.route.furthest_waypoint_index,
+                        route_recovery_active=self.route.recovery_active)
             if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,info
 
     def step(self, action):
+        if self.route: self.route.recover_to_visible_waypoint(self._sim.pose[:2])
         target=self.route.waypoint if self.route else None
         waypoint_index_before=self.route.waypoint_index if self.route else 0
         obs,reward,terminated,truncated,info=self._sim.step(action,progress_target=target)
         if self.route:
-            self.route.advance(self._sim.pose[:2]); obs=self._route_observation(obs)
-            waypoint_count=self.route.waypoint_index-waypoint_index_before
+            self.route.advance(self._sim.pose[:2])
+            self.route.recover_to_visible_waypoint(self._sim.pose[:2])
+            obs=self._route_observation(obs)
+            waypoint_count=max(0,self.route.waypoint_index-waypoint_index_before)
             waypoint_bonus=waypoint_count*self._sim.config.waypoint_progress_bonus
             reward+=waypoint_bonus
             self._sim.episode_return+=waypoint_bonus
@@ -91,7 +103,9 @@ class MaplessEnv(gym.Env):
             info.update(navigation='astar',route_waypoint_index=self.route.waypoint_index,
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,
                 route_subgoal_bearing=subgoal_b,progress_distance_before=info['progress_distance_before'],
-                progress_distance_after=info['progress_distance_after'])
+                progress_distance_after=info['progress_distance_after'],
+                route_furthest_waypoint_index=self.route.furthest_waypoint_index,
+                route_recovery_active=self.route.recovery_active)
             if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,reward,terminated,truncated,info
 
@@ -112,6 +126,7 @@ class MaplessEnv(gym.Env):
                 'navigation':self.navigation,'astar_lookahead':self.astar_lookahead,
                 'astar_clearance':self.astar_clearance,'astar_lidar_sectors':self.astar_lidar_sectors,
                 'astar_waypoint_tolerance':self.astar_waypoint_tolerance,
+                'astar_recover_to_visible_waypoint':self.astar_recover_to_visible_waypoint,
                 'training_heading_bias_probability':self.training_heading_bias_probability,
                 'heading_bias_half_width':self.heading_bias_half_width}
         if self.route: result['route']=self.route.state_dict()
@@ -128,6 +143,8 @@ class MaplessEnv(gym.Env):
             raise ValueError('A* LiDAR observation mode does not match checkpoint')
         if not math.isclose(float(state.get('astar_waypoint_tolerance',.2)),self.astar_waypoint_tolerance,abs_tol=1e-9):
             raise ValueError('A* waypoint tolerance does not match checkpoint')
+        if bool(state.get('astar_recover_to_visible_waypoint',False))!=self.astar_recover_to_visible_waypoint:
+            raise ValueError('A* route recovery mode does not match checkpoint')
         if not math.isclose(float(state.get('training_heading_bias_probability',0.)),self.training_heading_bias_probability,abs_tol=1e-9):
             raise ValueError('Training heading curriculum does not match checkpoint')
         if not math.isclose(float(state.get('heading_bias_half_width',0.)),self.heading_bias_half_width,abs_tol=1e-9):
