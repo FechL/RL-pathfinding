@@ -1,0 +1,25 @@
+{
+  "study_id": "astar_v9_checkpoint20k_diagnostic",
+  "navigation": "astar",
+  "headings_seed": 20261129,
+  "headings_radians": [
+    -1.7543916358619738,
+    -2.1367210950009117,
+    -1.4269970922253448,
+    2.2105018338641234
+  ],
+  "headings_sha256": "f0ec19b25f6cdd835aacb9c7e8786cad39d87eb4dd5350fcdb9e18dc0c7da006",
+  "episode_count": 4,
+  "frozen": true,
+  "protocol_file": "configs/mapless/experiment_astar_sac_tolerance055_v9.json",
+  "protocol_file_sha256": "edcf21f78cec9f1897d5e2ed6a387d29574717768a325780368636362384ebd2",
+  "astar_lookahead": true,
+  "astar_clearance_m": 0.15,
+  "astar_lidar_sector_count": 16,
+  "astar_waypoint_tolerance_m": 0.55,
+  "heading_alignment_weight": 2.0,
+  "training_heading_bias_probability": 0.75,
+  "training_heading_bias_half_width_rad": 0.5235987755982988,
+  "waypoint_progress_bonus": 2.0,
+  "evaluation_heading_mode": "explicit frozen headings; training curriculum is bypassed"
+}

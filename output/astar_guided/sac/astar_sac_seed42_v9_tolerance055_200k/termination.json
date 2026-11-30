@@ -1,0 +1,10 @@
+{
+  "status": "partial",
+  "reason": "stopped_at_last_complete_checkpoint_after_route_geometry_defect",
+  "observed_steps": 61873,
+  "last_complete_checkpoint_steps": 60000,
+  "uncheckpointed_steps_excluded": 1873,
+  "gradient_updates_at_last_complete_checkpoint": 55000,
+  "checkpoint_prefix": "checkpoints/sac_00060000",
+  "geometry_audit": "19 of 36 consecutive compressed waypoint segments failed swept-clearance at 0.15 m; see configs/mapless/experiment_astar_sac_safe_waypoints_v10.json"
+}
