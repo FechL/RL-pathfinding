@@ -18,7 +18,7 @@ from mapless.q_agent import SparseQAgent
 from mapless.runtime import Jsonl, canonical_hash
 
 
-def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead=False, astar_clearance=.087, heading_alignment_weight=0., astar_lidar_sectors=5, heading_bias_probability=0., heading_bias_width=0., waypoint_progress_bonus=0., astar_waypoint_tolerance=.2, astar_recover_to_visible_waypoint=False, astar_atomic_waypoint_advance=False, astar_transition_clearance=None, astar_recovery_clearance=None):
+def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead=False, astar_clearance=.087, heading_alignment_weight=0., astar_lidar_sectors=5, heading_bias_probability=0., heading_bias_width=0., waypoint_progress_bonus=0., astar_waypoint_tolerance=.2, astar_recover_to_visible_waypoint=False, astar_atomic_waypoint_advance=False, astar_transition_clearance=None, astar_recovery_clearance=None, astar_observation_profile='legacy_v1'):
     env=MaplessEnv(config=Config(heading_alignment_weight=heading_alignment_weight,waypoint_progress_bonus=waypoint_progress_bonus),navigation=navigation,
         astar_lookahead=astar_lookahead,astar_clearance=astar_clearance,astar_lidar_sectors=astar_lidar_sectors,
         astar_waypoint_tolerance=astar_waypoint_tolerance,
@@ -26,6 +26,7 @@ def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead
         astar_atomic_waypoint_advance=astar_atomic_waypoint_advance,
         astar_transition_clearance=astar_transition_clearance,
         astar_recovery_clearance=astar_recovery_clearance,
+        astar_observation_profile=astar_observation_profile,
         training_heading_bias_probability=heading_bias_probability,
         heading_bias_half_width=heading_bias_width)
     episodes=Jsonl(out/f'{algo}_{label}_episodes.jsonl.gz'); steps=Jsonl(out/f'{algo}_{label}_steps.jsonl.gz')
@@ -52,6 +53,7 @@ def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead
                 'route_advance_from':info.get('route_advance_from'),'route_advance_to':info.get('route_advance_to'),
                 'route_transition_clearance_m':info.get('route_transition_clearance_m'),
                 'route_recovery_clearance_m':info.get('route_recovery_clearance_m'),
+                'route_observation_profile':astar_observation_profile,
                 'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
                 'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],
                 'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
@@ -89,6 +91,7 @@ def main():
     atomic_advance=bool(protocol_data.get('navigation',{}).get('atomic_waypoint_advance',False))
     transition_clearance=protocol_data.get('navigation',{}).get('waypoint_transition_clearance_m')
     recovery_clearance=protocol_data.get('navigation',{}).get('recovery_visibility_clearance_m')
+    observation_profile=str(protocol_data.get('navigation',{}).get('observation_profile','legacy_v1'))
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
     heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
@@ -105,15 +108,16 @@ def main():
         'astar_atomic_waypoint_advance':atomic_advance,
         'astar_transition_clearance_m':transition_clearance,
         'astar_recovery_clearance_m':recovery_clearance,
+        'astar_observation_profile':observation_profile,
         'heading_alignment_weight':heading_weight,
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,
         'waypoint_progress_bonus':waypoint_bonus,
         'evaluation_heading_mode':'explicit frozen headings; training curriculum is bypassed'}
     (out/'evaluation_config.json').write_text(json.dumps(manifest,indent=2)+'\n')
     result={'reset_manifest':manifest,'sac':evaluate('sac',a.sac_checkpoint,headings,out,a.label,a.navigation,
-        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance,route_recovery,atomic_advance,transition_clearance,recovery_clearance)}
+        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance,route_recovery,atomic_advance,transition_clearance,recovery_clearance,observation_profile)}
     if a.q_checkpoint: result['q_learning']=evaluate('q_learning',a.q_checkpoint,headings,out,a.label,a.navigation,
-        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance,route_recovery,atomic_advance,transition_clearance,recovery_clearance)
+        lookahead,clearance,heading_weight,lidar_sectors,heading_bias_p,heading_bias_width,waypoint_bonus,waypoint_tolerance,route_recovery,atomic_advance,transition_clearance,recovery_clearance,observation_profile)
     (out/'paired_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0
 

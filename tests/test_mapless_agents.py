@@ -253,3 +253,40 @@ def test_terminal_collision_never_advances_or_rewards_waypoint(monkeypatch):
     assert info['reward_components']['waypoint_progress']==pytest.approx(0.)
     assert reward==pytest.approx(-100.)
     env.close()
+
+
+def test_recovery_scaled_observation_conditioning_and_progress_state():
+    from mapless.core import goal_relative, sectors
+    env=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,
+        astar_lidar_sectors=16,astar_waypoint_tolerance=.1,
+        astar_atomic_waypoint_advance=True,astar_transition_clearance=.09,
+        astar_recovery_clearance=.09,astar_observation_profile='recovery_scaled_v1')
+    obs,info=env.reset(seed=24,options={'heading':0.})
+    assert obs.shape==(26,) and env.observation_space.shape==(26,)
+    assert env.observation_space.contains(obs)
+    d,_=goal_relative(info['pose'],env.route.waypoint)
+    next_d,_=goal_relative(info['pose'],env.route.next_waypoint)
+    assert obs[2]==pytest.approx(d/(d+.4))
+    assert obs[5]==pytest.approx(next_d/(next_d+.4))
+    assert obs[6]==pytest.approx(0.) and obs[7]==pytest.approx(0.)
+    raw=sectors(info['lidar_raw'],env._sim.config,count=16)
+    np.testing.assert_allclose(obs[8:24],raw/(raw+.24))
+    env.route.validated_progress_index=5; env.route.recovery_active=True
+    next_obs=env._route_observation(env._sim.observation())
+    assert next_obs[6]==pytest.approx(5/(len(env.route.waypoints)-1))
+    assert next_obs[7]==pytest.approx(1.)
+    state=env.state_dict()
+    clone=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,
+        astar_lidar_sectors=16,astar_waypoint_tolerance=.1,
+        astar_atomic_waypoint_advance=True,astar_transition_clearance=.09,
+        astar_recovery_clearance=.09,astar_observation_profile='recovery_scaled_v1')
+    clone.reset(seed=2); clone.load_state_dict(state)
+    assert clone.route.validated_progress_index==5
+    incompatible=MaplessEnv(navigation='astar',astar_lookahead=True,astar_clearance=.15,
+        astar_lidar_sectors=16,astar_waypoint_tolerance=.1,
+        astar_atomic_waypoint_advance=True,astar_transition_clearance=.09,
+        astar_recovery_clearance=.09)
+    incompatible.reset(seed=3)
+    with pytest.raises(ValueError,match='observation profile'):
+        incompatible.load_state_dict(state)
+    env.close(); clone.close(); incompatible.close()

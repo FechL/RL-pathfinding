@@ -44,6 +44,7 @@ def main():
     atomic_advance=bool(navcfg.get('atomic_waypoint_advance',False))
     transition_clearance=navcfg.get('waypoint_transition_clearance_m')
     recovery_clearance=navcfg.get('recovery_visibility_clearance_m')
+    observation_profile=str(navcfg.get('observation_profile','legacy_v1'))
     heading_bias_p=float(navcfg.get('training_heading_bias_probability',0.))
     heading_bias_width=float(navcfg.get('training_heading_bias_half_width_rad',0.))
     from mapless.core import Config
@@ -53,6 +54,7 @@ def main():
         astar_lidar_sectors=lidar_sectors,astar_waypoint_tolerance=waypoint_tolerance,
         astar_recover_to_visible_waypoint=route_recovery,astar_atomic_waypoint_advance=atomic_advance,
         astar_transition_clearance=transition_clearance,astar_recovery_clearance=recovery_clearance,
+        astar_observation_profile=observation_profile,
         training_heading_bias_probability=heading_bias_p,heading_bias_half_width=heading_bias_width)
     obs,_ = env.reset(seed=a.seed)
     agent = SparseQAgent(env.action_space.low, env.action_space.high, seed=a.seed)
@@ -77,6 +79,7 @@ def main():
         'astar_atomic_waypoint_advance':atomic_advance,
         'astar_transition_clearance_m':env.route.transition_clearance if a.navigation=='astar' else None,
         'astar_recovery_clearance_m':env.route.recovery_clearance if a.navigation=='astar' else None,
+        'astar_observation_profile':observation_profile,
         'heading_alignment_weight':envcfg.get('heading_alignment_weight',0.),
         'waypoint_progress_bonus':envcfg.get('waypoint_progress_bonus',0.),
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,

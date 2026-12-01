@@ -36,6 +36,7 @@ def run(headings, output, protocol_data=None):
         astar_atomic_waypoint_advance=atomic_advance,
         astar_transition_clearance=transition_clearance,
         astar_recovery_clearance=recovery_clearance,
+        astar_observation_profile=str(nav.get("observation_profile", "legacy_v1")),
         training_heading_bias_probability=0.75,
         heading_bias_half_width=math.pi / 6,
     )

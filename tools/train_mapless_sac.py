@@ -141,6 +141,7 @@ def main():
     atomic_advance=bool(protocol_data.get('navigation',{}).get('atomic_waypoint_advance',False))
     transition_clearance=protocol_data.get('navigation',{}).get('waypoint_transition_clearance_m')
     recovery_clearance=protocol_data.get('navigation',{}).get('recovery_visibility_clearance_m')
+    observation_profile=str(protocol_data.get('navigation',{}).get('observation_profile','legacy_v1'))
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
     heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
@@ -154,6 +155,7 @@ def main():
                            astar_atomic_waypoint_advance=atomic_advance,
                            astar_transition_clearance=transition_clearance,
                            astar_recovery_clearance=recovery_clearance,
+                           astar_observation_profile=observation_profile,
                            training_heading_bias_probability=heading_bias_p,
                            heading_bias_half_width=heading_bias_width))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
@@ -165,6 +167,7 @@ def main():
         'astar_recover_to_visible_waypoint':route_recovery,'astar_atomic_waypoint_advance':atomic_advance,
         'astar_transition_clearance_m':env.env.route.transition_clearance if a.navigation=='astar' else None,
         'astar_recovery_clearance_m':env.env.route.recovery_clearance if a.navigation=='astar' else None,
+        'astar_observation_profile':observation_profile,
         'heading_alignment_weight':heading_weight,
         'waypoint_progress_bonus':waypoint_bonus,
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,

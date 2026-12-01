@@ -17,6 +17,7 @@ class MaplessEnv(gym.Env):
                  astar_atomic_waypoint_advance=False,
                  astar_transition_clearance=None,
                  astar_recovery_clearance=None,
+                 astar_observation_profile='legacy_v1',
                  training_heading_bias_probability=0., heading_bias_half_width=0.):
         super().__init__()
         config = config or Config()
@@ -33,6 +34,11 @@ class MaplessEnv(gym.Env):
         self.astar_atomic_waypoint_advance=bool(astar_atomic_waypoint_advance)
         self.astar_transition_clearance=(None if astar_transition_clearance is None else float(astar_transition_clearance))
         self.astar_recovery_clearance=(None if astar_recovery_clearance is None else float(astar_recovery_clearance))
+        if astar_observation_profile not in ('legacy_v1','recovery_scaled_v1'):
+            raise ValueError('Unknown A* observation profile')
+        if astar_observation_profile!='legacy_v1' and navigation!='astar':
+            raise ValueError('Recovery observation profile requires A* navigation')
+        self.astar_observation_profile=astar_observation_profile
         self.training_heading_bias_probability=float(training_heading_bias_probability)
         self.heading_bias_half_width=float(heading_bias_half_width)
         if self.astar_lookahead and navigation!='astar':
@@ -58,6 +64,8 @@ class MaplessEnv(gym.Env):
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
         if self.astar_lookahead: low += [-1.,-1.,0.]; high += [1.,1.,1.]
+        if self.astar_observation_profile=='recovery_scaled_v1':
+            low += [0.,0.]; high += [1.,1.]
         low += [0.]*self.astar_lidar_sectors+[-1.,-1.]; high += [1.]*(self.astar_lidar_sectors+2)
         self.observation_space = gym.spaces.Box(np.asarray(low,dtype=np.float32),
                                                 np.asarray(high,dtype=np.float32),dtype=np.float32)
@@ -146,12 +154,21 @@ class MaplessEnv(gym.Env):
     def _route_observation(self,observation):
         base=np.asarray(observation,dtype=np.float32)
         d,b=goal_relative(self._sim.pose,self.route.waypoint)
-        current=np.array([np.sin(b),np.cos(b),d/self._sim.geometry.diagonal],dtype=np.float32)
+        scale_distance=lambda value: value/(value+0.4)
+        current_distance=scale_distance(d) if self.astar_observation_profile=='recovery_scaled_v1' else d/self._sim.geometry.diagonal
+        current=np.array([np.sin(b),np.cos(b),current_distance],dtype=np.float32)
         parts=[current]
         if self.astar_lookahead:
             next_d,next_b=goal_relative(self._sim.pose,self.route.next_waypoint)
-            parts.append(np.array([np.sin(next_b),np.cos(next_b),next_d/self._sim.geometry.diagonal],dtype=np.float32))
-        lidar=sectors(self._sim.raw_scan,self._sim.config,count=self.astar_lidar_sectors)/self._sim.config.lidar_range
+            next_distance=scale_distance(next_d) if self.astar_observation_profile=='recovery_scaled_v1' else next_d/self._sim.geometry.diagonal
+            parts.append(np.array([np.sin(next_b),np.cos(next_b),next_distance],dtype=np.float32))
+        if self.astar_observation_profile=='recovery_scaled_v1':
+            progress=self.route.validated_progress_index/max(1,len(self.route.waypoints)-1)
+            parts.append(np.array([progress,float(self.route.recovery_active)],dtype=np.float32))
+            lidar=sectors(self._sim.raw_scan,self._sim.config,count=self.astar_lidar_sectors)
+            lidar=lidar/(lidar+0.24)
+        else:
+            lidar=sectors(self._sim.raw_scan,self._sim.config,count=self.astar_lidar_sectors)/self._sim.config.lidar_range
         parts.extend([lidar.astype(np.float32),base[-2:]])
         return np.concatenate(parts)
 
@@ -164,6 +181,7 @@ class MaplessEnv(gym.Env):
                 'astar_atomic_waypoint_advance':self.astar_atomic_waypoint_advance,
                 'astar_transition_clearance':self.astar_transition_clearance,
                 'astar_recovery_clearance':self.astar_recovery_clearance,
+                'astar_observation_profile':self.astar_observation_profile,
                 'training_heading_bias_probability':self.training_heading_bias_probability,
                 'heading_bias_half_width':self.heading_bias_half_width}
         if self.route: result['route']=self.route.state_dict()
@@ -188,6 +206,8 @@ class MaplessEnv(gym.Env):
             raise ValueError('A* transition clearance does not match checkpoint')
         if state.get('astar_recovery_clearance')!=self.astar_recovery_clearance:
             raise ValueError('A* recovery clearance does not match checkpoint')
+        if state.get('astar_observation_profile','legacy_v1')!=self.astar_observation_profile:
+            raise ValueError('A* observation profile does not match checkpoint')
         if not math.isclose(float(state.get('training_heading_bias_probability',0.)),self.training_heading_bias_probability,abs_tol=1e-9):
             raise ValueError('Training heading curriculum does not match checkpoint')
         if not math.isclose(float(state.get('heading_bias_half_width',0.)),self.heading_bias_half_width,abs_tol=1e-9):
