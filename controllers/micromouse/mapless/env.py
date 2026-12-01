@@ -14,6 +14,9 @@ class MaplessEnv(gym.Env):
                  astar_lookahead=False, astar_clearance=.087, astar_lidar_sectors=5,
                  astar_waypoint_tolerance=.2,
                  astar_recover_to_visible_waypoint=False,
+                 astar_atomic_waypoint_advance=False,
+                 astar_transition_clearance=None,
+                 astar_recovery_clearance=None,
                  training_heading_bias_probability=0., heading_bias_half_width=0.):
         super().__init__()
         config = config or Config()
@@ -27,6 +30,9 @@ class MaplessEnv(gym.Env):
         self.astar_lidar_sectors=int(astar_lidar_sectors)
         self.astar_waypoint_tolerance=float(astar_waypoint_tolerance)
         self.astar_recover_to_visible_waypoint=bool(astar_recover_to_visible_waypoint)
+        self.astar_atomic_waypoint_advance=bool(astar_atomic_waypoint_advance)
+        self.astar_transition_clearance=(None if astar_transition_clearance is None else float(astar_transition_clearance))
+        self.astar_recovery_clearance=(None if astar_recovery_clearance is None else float(astar_recovery_clearance))
         self.training_heading_bias_probability=float(training_heading_bias_probability)
         self.heading_bias_half_width=float(heading_bias_half_width)
         if self.astar_lookahead and navigation!='astar':
@@ -44,7 +50,10 @@ class MaplessEnv(gym.Env):
         self.route=AStarRoute(geometry,start,goal,resolution=astar_resolution,
                               clearance=self.astar_clearance,
                               waypoint_tolerance=self.astar_waypoint_tolerance,
-                              recover_to_visible_previous_waypoint=self.astar_recover_to_visible_waypoint) if navigation=='astar' else None
+                              recover_to_visible_previous_waypoint=self.astar_recover_to_visible_waypoint,
+                              atomic_waypoint_advance=self.astar_atomic_waypoint_advance,
+                              transition_clearance=self.astar_transition_clearance,
+                              recovery_clearance=self.astar_recovery_clearance) if navigation=='astar' else None
         self.action_space = gym.spaces.Box(np.array([0.,-config.w_max],dtype=np.float32),
                                            np.array([config.v_max,config.w_max],dtype=np.float32),dtype=np.float32)
         low=[-1.,-1.,0.]; high=[1.,1.,1.]
@@ -61,6 +70,7 @@ class MaplessEnv(gym.Env):
         if self.route:
             self.route.waypoint_index=1 if len(self.route.waypoints)>1 else 0
             self.route.furthest_waypoint_index=self.route.waypoint_index
+            self.route.validated_progress_index=0
             self.route.recovery_active=False
         if 'heading' in options:
             heading=float(options['heading'])
@@ -80,7 +90,13 @@ class MaplessEnv(gym.Env):
                 navigation_subgoal=self.route.waypoint.copy(),route_subgoal_distance=subgoal_d,
                 route_subgoal_bearing=subgoal_b,route_length=float(sum(np.linalg.norm(b-a) for a,b in zip(self.route.path,self.route.path[1:]))))
             info.update(route_furthest_waypoint_index=self.route.furthest_waypoint_index,
-                        route_recovery_active=self.route.recovery_active)
+                        route_recovery_active=self.route.recovery_active,
+                        route_recovery_reason=self.route.last_recovery_reason,
+                        route_validated_progress_index=self.route.validated_progress_index,
+                        route_advance_reason='reset',route_advance_from=self.route.waypoint_index,
+                        route_advance_to=self.route.waypoint_index,
+                        route_transition_clearance_m=self.route.transition_clearance,
+                        route_recovery_clearance_m=self.route.recovery_clearance)
             if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,info
 
@@ -88,12 +104,23 @@ class MaplessEnv(gym.Env):
         if self.route: self.route.recover_to_visible_waypoint(self._sim.pose[:2])
         target=self.route.waypoint if self.route else None
         waypoint_index_before=self.route.waypoint_index if self.route else 0
+        validated_progress_before=self.route.validated_progress_index if self.route else 0
         obs,reward,terminated,truncated,info=self._sim.step(action,progress_target=target)
         if self.route:
-            self.route.advance(self._sim.pose[:2])
-            self.route.recover_to_visible_waypoint(self._sim.pose[:2])
+            if terminated or truncated:
+                # A terminal transition cannot claim route progress. In
+                # particular, a collision at a waypoint must not earn a bonus.
+                self.route.last_advance_from=self.route.waypoint_index
+                self.route.last_advance_to=self.route.waypoint_index
+                self.route.last_advance_reason='terminal_transition_no_progress'
+            else:
+                self.route.advance(self._sim.pose[:2])
+                self.route.recover_to_visible_waypoint(self._sim.pose[:2])
             obs=self._route_observation(obs)
-            waypoint_count=max(0,self.route.waypoint_index-waypoint_index_before)
+            if self.astar_atomic_waypoint_advance:
+                waypoint_count=max(0,self.route.validated_progress_index-validated_progress_before)
+            else:
+                waypoint_count=max(0,self.route.waypoint_index-waypoint_index_before)
             waypoint_bonus=waypoint_count*self._sim.config.waypoint_progress_bonus
             reward+=waypoint_bonus
             self._sim.episode_return+=waypoint_bonus
@@ -105,7 +132,14 @@ class MaplessEnv(gym.Env):
                 route_subgoal_bearing=subgoal_b,progress_distance_before=info['progress_distance_before'],
                 progress_distance_after=info['progress_distance_after'],
                 route_furthest_waypoint_index=self.route.furthest_waypoint_index,
-                route_recovery_active=self.route.recovery_active)
+                route_recovery_active=self.route.recovery_active,
+                route_recovery_reason=self.route.last_recovery_reason,
+                route_validated_progress_index=self.route.validated_progress_index,
+                route_advance_reason=self.route.last_advance_reason,
+                route_advance_from=self.route.last_advance_from,
+                route_advance_to=self.route.last_advance_to,
+                route_transition_clearance_m=self.route.transition_clearance,
+                route_recovery_clearance_m=self.route.recovery_clearance)
             if self.astar_lookahead: info['lookahead_navigation_subgoal']=self.route.next_waypoint
         return obs,reward,terminated,truncated,info
 
@@ -127,6 +161,9 @@ class MaplessEnv(gym.Env):
                 'astar_clearance':self.astar_clearance,'astar_lidar_sectors':self.astar_lidar_sectors,
                 'astar_waypoint_tolerance':self.astar_waypoint_tolerance,
                 'astar_recover_to_visible_waypoint':self.astar_recover_to_visible_waypoint,
+                'astar_atomic_waypoint_advance':self.astar_atomic_waypoint_advance,
+                'astar_transition_clearance':self.astar_transition_clearance,
+                'astar_recovery_clearance':self.astar_recovery_clearance,
                 'training_heading_bias_probability':self.training_heading_bias_probability,
                 'heading_bias_half_width':self.heading_bias_half_width}
         if self.route: result['route']=self.route.state_dict()
@@ -145,6 +182,12 @@ class MaplessEnv(gym.Env):
             raise ValueError('A* waypoint tolerance does not match checkpoint')
         if bool(state.get('astar_recover_to_visible_waypoint',False))!=self.astar_recover_to_visible_waypoint:
             raise ValueError('A* route recovery mode does not match checkpoint')
+        if bool(state.get('astar_atomic_waypoint_advance',False))!=self.astar_atomic_waypoint_advance:
+            raise ValueError('A* atomic progress mode does not match checkpoint')
+        if state.get('astar_transition_clearance')!=self.astar_transition_clearance:
+            raise ValueError('A* transition clearance does not match checkpoint')
+        if state.get('astar_recovery_clearance')!=self.astar_recovery_clearance:
+            raise ValueError('A* recovery clearance does not match checkpoint')
         if not math.isclose(float(state.get('training_heading_bias_probability',0.)),self.training_heading_bias_probability,abs_tol=1e-9):
             raise ValueError('Training heading curriculum does not match checkpoint')
         if not math.isclose(float(state.get('heading_bias_half_width',0.)),self.heading_bias_half_width,abs_tol=1e-9):

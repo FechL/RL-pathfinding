@@ -28,11 +28,12 @@ class BudgetStop(Exception):
 
 
 class EvidenceCallback(BaseCallback):
-    def __init__(self, out, run_id, checkpoint_every, wall_cap, rss_cap, prior_elapsed=0., verbose=0):
+    def __init__(self, out, run_id, checkpoint_every, selection_checkpoint_every, wall_cap, rss_cap, prior_elapsed=0., verbose=0):
         super().__init__(verbose); self.out=Path(out); self.run_id=run_id
-        self.checkpoint_every=checkpoint_every; self.wall_cap=wall_cap; self.rss_cap=rss_cap
+        self.checkpoint_every=checkpoint_every; self.selection_checkpoint_every=selection_checkpoint_every
+        self.wall_cap=wall_cap; self.rss_cap=rss_cap
         self.steps=Jsonl(self.out/'telemetry/steps.jsonl.gz'); self.resources=Jsonl(self.out/'telemetry/resources.jsonl.gz')
-        self.episodes=Jsonl(self.out/'telemetry/episodes.jsonl.gz'); self.start=None; self.last_sample=0.; self.last_cpu_ticks=None; self.stop_reason='step_budget'; self.last_checkpoint=0; self.prior_elapsed=float(prior_elapsed)
+        self.episodes=Jsonl(self.out/'telemetry/episodes.jsonl.gz'); self.start=None; self.last_sample=0.; self.last_cpu_ticks=None; self.stop_reason='step_budget'; self.last_checkpoint=0; self.last_selection_checkpoint=0; self.prior_elapsed=float(prior_elapsed)
 
     def _on_training_start(self):
         self.start=time.monotonic(); self.last_sample=self.start
@@ -55,6 +56,12 @@ class EvidenceCallback(BaseCallback):
             'route_subgoal_bearing':i.get('route_subgoal_bearing'),
             'route_furthest_waypoint_index':i.get('route_furthest_waypoint_index'),
             'route_recovery_active':i.get('route_recovery_active'),
+            'route_recovery_reason':i.get('route_recovery_reason'),
+            'route_validated_progress_index':i.get('route_validated_progress_index'),
+            'route_advance_reason':i.get('route_advance_reason'),
+            'route_advance_from':i.get('route_advance_from'),'route_advance_to':i.get('route_advance_to'),
+            'route_transition_clearance_m':i.get('route_transition_clearance_m'),
+            'route_recovery_clearance_m':i.get('route_recovery_clearance_m'),
             'lidar_raw':i.get('lidar_raw'),'observation':None if self.model._last_obs is None else np.asarray(self.model._last_obs)[0],
             'action_commanded':i.get('commanded_velocity'),'action_executed':i.get('executed_velocity'),
             'action_policy_normalized':None if actions is None else np.asarray(actions)[0],
@@ -82,6 +89,11 @@ class EvidenceCallback(BaseCallback):
         if getattr(self,'pending_checkpoint',False):
             self.save_checkpoint(f'sac_{self.num_timesteps:08d}')
             self.last_checkpoint=self.num_timesteps; self.pending_checkpoint=False
+        if (self.selection_checkpoint_every>0 and self.num_timesteps>0
+                and self.num_timesteps%self.selection_checkpoint_every==0
+                and self.num_timesteps!=self.last_selection_checkpoint):
+            self.save_checkpoint(f'selection_{self.num_timesteps:08d}')
+            self.last_selection_checkpoint=self.num_timesteps
         if self.stop_reason!='step_budget':
             self.save_checkpoint('final'); self.finish(); raise BudgetStop(self.stop_reason)
 
@@ -110,6 +122,7 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument('--steps',type=int,required=True); p.add_argument('--seed',type=int,default=42); p.add_argument('--learning-starts',type=int,default=5_000); p.add_argument('--navigation',choices=['mapless','astar'],default='mapless')
     p.add_argument('--run-id',default=None); p.add_argument('--output',default=None); p.add_argument('--resume',default=None)
     p.add_argument('--checkpoint-every',type=int,default=10_000); p.add_argument('--wall-cap-seconds',type=int,default=14_400); p.add_argument('--rss-cap-gib',type=float,default=4.)
+    p.add_argument('--selection-checkpoint-every',type=int,default=None)
     p.add_argument('--protocol-file',default=None)
     a=p.parse_args(); run_id=a.run_id or ('sac_'+time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
     base=ROOT/('output/astar_guided/sac' if a.navigation=='astar' else 'output/mapless/sac')
@@ -119,10 +132,15 @@ def main():
     protocol=protocol.resolve()
     if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
     protocol_data=json.loads(protocol.read_text())
+    selection_checkpoint_every=(a.selection_checkpoint_every if a.selection_checkpoint_every is not None
+        else int(protocol_data.get('recovery',{}).get('selection_checkpoint_interval_steps',25_000)))
     lookahead=bool(protocol_data.get('navigation',{}).get('include_next_waypoint_lookahead',False))
     clearance=float(protocol_data.get('navigation',{}).get('clearance_m',.087))
     waypoint_tolerance=float(protocol_data.get('navigation',{}).get('waypoint_tolerance_m',.2))
     route_recovery=bool(protocol_data.get('navigation',{}).get('recover_to_visible_previous_waypoint',False))
+    atomic_advance=bool(protocol_data.get('navigation',{}).get('atomic_waypoint_advance',False))
+    transition_clearance=protocol_data.get('navigation',{}).get('waypoint_transition_clearance_m')
+    recovery_clearance=protocol_data.get('navigation',{}).get('recovery_visibility_clearance_m')
     lidar_sectors=int(protocol_data.get('navigation',{}).get('lidar_sector_count',5))
     heading_bias_p=float(protocol_data.get('navigation',{}).get('training_heading_bias_probability',0.))
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
@@ -133,6 +151,9 @@ def main():
                            astar_clearance=clearance,astar_lidar_sectors=lidar_sectors,
                            astar_waypoint_tolerance=waypoint_tolerance,
                            astar_recover_to_visible_waypoint=route_recovery,
+                           astar_atomic_waypoint_advance=atomic_advance,
+                           astar_transition_clearance=transition_clearance,
+                           astar_recovery_clearance=recovery_clearance,
                            training_heading_bias_probability=heading_bias_p,
                            heading_bias_half_width=heading_bias_width))
     config={'algorithm':'stable_baselines3.SAC','navigation':a.navigation,'fresh_training':not bool(a.resume),'seed':a.seed,'requested_steps':a.steps,
@@ -141,11 +162,14 @@ def main():
         'train_freq':1,'gradient_steps':1,'ent_coef':'auto','env_config':vars(env.env._sim.config),
         'observation_size':int(env.observation_space.shape[0]),'astar_lookahead':lookahead,'astar_clearance_m':clearance,
         'astar_lidar_sector_count':lidar_sectors,'astar_waypoint_tolerance_m':waypoint_tolerance,
-        'astar_recover_to_visible_waypoint':route_recovery,
+        'astar_recover_to_visible_waypoint':route_recovery,'astar_atomic_waypoint_advance':atomic_advance,
+        'astar_transition_clearance_m':env.env.route.transition_clearance if a.navigation=='astar' else None,
+        'astar_recovery_clearance_m':env.env.route.recovery_clearance if a.navigation=='astar' else None,
         'heading_alignment_weight':heading_weight,
         'waypoint_progress_bonus':waypoint_bonus,
         'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,
         'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3)}
+    config['selection_checkpoint_interval_steps']=selection_checkpoint_every
     world=ROOT/'worlds/world.wbt'
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
@@ -162,7 +186,7 @@ def main():
             with Path(rng_path).open('rb') as f: rng=pickle.load(f)
             np.random.set_state(rng['numpy']); random.setstate(rng['python']); torch.set_rng_state(rng['torch'])
             env.env.load_state_dict(rng['environment'])
-        callback=EvidenceCallback(out,run_id,a.checkpoint_every,a.wall_cap_seconds,int(a.rss_cap_gib*1024**3),prior_elapsed)
+        callback=EvidenceCallback(out,run_id,a.checkpoint_every,selection_checkpoint_every,a.wall_cap_seconds,int(a.rss_cap_gib*1024**3),prior_elapsed)
         try: model.learn(total_timesteps=a.steps,reset_num_timesteps=False,callback=callback)
         except BudgetStop: pass
     else:
@@ -170,7 +194,7 @@ def main():
             batch_size=config['batch_size'],learning_rate=config['learning_rate'],gamma=config['gamma'],tau=config['tau'],
             train_freq=config['train_freq'],gradient_steps=config['gradient_steps'],ent_coef='auto',seed=a.seed,
             policy_kwargs=config['policy_kwargs'],verbose=0,device='cpu')
-        callback=EvidenceCallback(out,run_id,a.checkpoint_every,a.wall_cap_seconds,int(a.rss_cap_gib*1024**3),prior_elapsed)
+        callback=EvidenceCallback(out,run_id,a.checkpoint_every,selection_checkpoint_every,a.wall_cap_seconds,int(a.rss_cap_gib*1024**3),prior_elapsed)
         try: model.learn(total_timesteps=a.steps,callback=callback)
         except BudgetStop: pass
     env.close(); return 0

@@ -28,11 +28,33 @@ def main():
     p.add_argument('--checkpoint-every', type=int, default=10_000)
     p.add_argument('--wall-cap-seconds', type=int, default=1800)
     p.add_argument('--rss-cap-gib', type=float, default=2.)
+    p.add_argument('--protocol-file', default=None)
     a = p.parse_args()
     run_id = a.run_id or ('q_'+time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
     base=ROOT/('output/astar_guided/q_learning' if a.navigation=='astar' else 'output/mapless/q_learning')
     out = Path(a.output or base/run_id); out.mkdir(parents=True, exist_ok=True)
-    env = MaplessEnv(navigation=a.navigation); obs,_ = env.reset(seed=a.seed)
+    protocol=ROOT/a.protocol_file if a.protocol_file else ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json')
+    protocol=protocol.resolve()
+    if ROOT not in protocol.parents or not protocol.is_file(): raise ValueError('Protocol file must be within the repository')
+    protocol_data=json.loads(protocol.read_text()); navcfg=protocol_data.get('navigation',{}); envcfg=protocol_data.get('environment',{})
+    lookahead=bool(navcfg.get('include_next_waypoint_lookahead',False))
+    clearance=float(navcfg.get('clearance_m',.087)); lidar_sectors=int(navcfg.get('lidar_sector_count',5))
+    waypoint_tolerance=float(navcfg.get('waypoint_tolerance_m',.2))
+    route_recovery=bool(navcfg.get('recover_to_visible_previous_waypoint',False))
+    atomic_advance=bool(navcfg.get('atomic_waypoint_advance',False))
+    transition_clearance=navcfg.get('waypoint_transition_clearance_m')
+    recovery_clearance=navcfg.get('recovery_visibility_clearance_m')
+    heading_bias_p=float(navcfg.get('training_heading_bias_probability',0.))
+    heading_bias_width=float(navcfg.get('training_heading_bias_half_width_rad',0.))
+    from mapless.core import Config
+    env=MaplessEnv(config=Config(heading_alignment_weight=float(envcfg.get('heading_alignment_weight',0.)),
+                                 waypoint_progress_bonus=float(envcfg.get('waypoint_progress_bonus',0.))),
+        navigation=a.navigation,astar_lookahead=lookahead,astar_clearance=clearance,
+        astar_lidar_sectors=lidar_sectors,astar_waypoint_tolerance=waypoint_tolerance,
+        astar_recover_to_visible_waypoint=route_recovery,astar_atomic_waypoint_advance=atomic_advance,
+        astar_transition_clearance=transition_clearance,astar_recovery_clearance=recovery_clearance,
+        training_heading_bias_probability=heading_bias_p,heading_bias_half_width=heading_bias_width)
+    obs,_ = env.reset(seed=a.seed)
     agent = SparseQAgent(env.action_space.low, env.action_space.high, seed=a.seed)
     prior_elapsed=0.; episodes=0; episode_return=0.; episode_step=0
     if a.resume:
@@ -50,8 +72,17 @@ def main():
         'epsilon_start':agent.epsilon_start,'epsilon_end':agent.epsilon_end,
         'epsilon_decay_steps':agent.epsilon_decay_steps,'initial_q':agent.initial_q,
         'env_config':vars(env._sim.config), 'wall_cap_seconds':a.wall_cap_seconds,
-            'rss_cap_bytes':int(a.rss_cap_gib*1024**3),'prior_wall_seconds':prior_elapsed}
-    protocol=ROOT/('configs/mapless/experiment_astar_v1.json' if a.navigation=='astar' else 'configs/mapless/experiment_v1.json'); world=ROOT/'worlds/world.wbt'
+        'astar_lookahead':lookahead,'astar_clearance_m':clearance,'astar_lidar_sector_count':lidar_sectors,
+        'astar_waypoint_tolerance_m':waypoint_tolerance,'astar_recover_to_visible_waypoint':route_recovery,
+        'astar_atomic_waypoint_advance':atomic_advance,
+        'astar_transition_clearance_m':env.route.transition_clearance if a.navigation=='astar' else None,
+        'astar_recovery_clearance_m':env.route.recovery_clearance if a.navigation=='astar' else None,
+        'heading_alignment_weight':envcfg.get('heading_alignment_weight',0.),
+        'waypoint_progress_bonus':envcfg.get('waypoint_progress_bonus',0.),
+        'training_heading_bias_probability':heading_bias_p,'training_heading_bias_half_width_rad':heading_bias_width,
+        'wall_cap_seconds':a.wall_cap_seconds,'rss_cap_bytes':int(a.rss_cap_gib*1024**3),'prior_wall_seconds':prior_elapsed}
+    world=ROOT/'worlds/world.wbt'
+    config['protocol_file']=str(protocol.relative_to(ROOT))
     config['protocol_file_sha256']=hashlib.sha256(protocol.read_bytes()).hexdigest()
     config['world_file_sha256']=hashlib.sha256(world.read_bytes()).hexdigest()
     meta = run_metadata(config, run_id, 'q_learning', __import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
@@ -84,6 +115,13 @@ def main():
                 'bearing_to_goal':info['relative_goal_bearing'],'navigation':info.get('navigation','mapless'),
                 'route_waypoint_index':info.get('route_waypoint_index'),'navigation_subgoal':info.get('navigation_subgoal'),
                 'route_subgoal_distance':info.get('route_subgoal_distance'),'route_subgoal_bearing':info.get('route_subgoal_bearing'),
+                'route_furthest_waypoint_index':info.get('route_furthest_waypoint_index'),
+                'route_recovery_active':info.get('route_recovery_active'),'route_recovery_reason':info.get('route_recovery_reason'),
+                'route_validated_progress_index':info.get('route_validated_progress_index'),
+                'route_advance_reason':info.get('route_advance_reason'),'route_advance_from':info.get('route_advance_from'),
+                'route_advance_to':info.get('route_advance_to'),
+                'route_transition_clearance_m':info.get('route_transition_clearance_m'),
+                'route_recovery_clearance_m':info.get('route_recovery_clearance_m'),
                 'lidar_raw':info['lidar_raw'],
                 'observation':obs,'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
                 'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],

@@ -10,7 +10,9 @@ import numpy as np
 class AStarRoute:
     def __init__(self, geometry, start, goal, *, clearance=.087, resolution=.1,
                  waypoint_spacing=.4, waypoint_tolerance=.2,
-                 recover_to_visible_previous_waypoint=False):
+                 recover_to_visible_previous_waypoint=False,
+                 atomic_waypoint_advance=False, transition_clearance=None,
+                 recovery_clearance=None):
         if resolution<=0 or waypoint_spacing<=0 or waypoint_tolerance<=0:
             raise ValueError('Planner distances must be positive')
         self.geometry=geometry; self.start=np.asarray(start,dtype=float); self.goal=np.asarray(goal,dtype=float)
@@ -22,12 +24,23 @@ class AStarRoute:
         self.origin=np.array([x0,y0]); self.nx,self.ny=nx,ny
         self.waypoint_tolerance=float(waypoint_tolerance)
         self.recover_to_visible_previous_waypoint=bool(recover_to_visible_previous_waypoint)
+        self.atomic_waypoint_advance=bool(atomic_waypoint_advance)
+        self.transition_clearance=float(clearance if transition_clearance is None else transition_clearance)
+        self.recovery_clearance=float(clearance if recovery_clearance is None else recovery_clearance)
+        if (not math.isfinite(self.transition_clearance) or self.transition_clearance<=0
+                or not math.isfinite(self.recovery_clearance) or self.recovery_clearance<=0):
+            raise ValueError('Waypoint transition and recovery clearances must be positive')
         source=self._index(self.start); target=self._index(self.goal)
         self.path=self._search(source,target)
         self.waypoints=self._compress(self.path,float(waypoint_spacing))
         self.waypoint_index=1 if len(self.waypoints)>1 else 0
         self.furthest_waypoint_index=self.waypoint_index
+        self.validated_progress_index=0
         self.recovery_active=False
+        self.last_advance_reason='not_checked'
+        self.last_advance_from=self.waypoint_index
+        self.last_advance_to=self.waypoint_index
+        self.last_recovery_reason='not_checked'
 
     def _index(self,point):
         ij=np.rint((np.asarray(point)-self.origin)/self.resolution).astype(int)
@@ -94,8 +107,30 @@ class AStarRoute:
 
     def advance(self,position):
         p=np.asarray(position,dtype=float)
-        while self.waypoint_index<len(self.waypoints)-1 and np.linalg.norm(p-self.waypoints[self.waypoint_index])<=self.waypoint_tolerance:
-            self.waypoint_index+=1
+        before=self.waypoint_index
+        if self.atomic_waypoint_advance:
+            if before<len(self.waypoints)-1 and np.linalg.norm(p-self.waypoints[before])<=self.waypoint_tolerance:
+                proposed=self.waypoints[before+1]
+                if self.geometry.free(p,proposed,self.transition_clearance):
+                    self.waypoint_index=before+1
+                    # Count only the waypoint physically reached. The new active
+                    # target is not progress until the robot reaches it.
+                    self.validated_progress_index=max(self.validated_progress_index,before)
+                    self.last_advance_reason='validated_arrival'
+                else:
+                    self.last_advance_reason='next_target_not_swept_reachable'
+            else:
+                self.last_advance_reason='outside_arrival_tolerance'
+        else:
+            while self.waypoint_index<len(self.waypoints)-1 and np.linalg.norm(p-self.waypoints[self.waypoint_index])<=self.waypoint_tolerance:
+                self.waypoint_index+=1
+            if self.waypoint_index>before:
+                self.validated_progress_index=max(self.validated_progress_index,self.waypoint_index-1)
+                self.last_advance_reason='legacy_index_advance'
+            else:
+                self.last_advance_reason='outside_arrival_tolerance'
+        self.last_advance_from=before
+        self.last_advance_to=self.waypoint_index
         self.furthest_waypoint_index=max(self.furthest_waypoint_index,self.waypoint_index)
         return self.waypoint
 
@@ -103,21 +138,26 @@ class AStarRoute:
         """Backtrack to the closest earlier route point visible from the robot."""
         self.recovery_active=False
         if not self.recover_to_visible_previous_waypoint:
+            self.last_recovery_reason='recovery_disabled'
             return self.waypoint
         p=np.asarray(position,dtype=float)
-        if self.geometry.free(p,self.waypoints[self.waypoint_index],self.clearance):
+        if self.geometry.free(p,self.waypoints[self.waypoint_index],self.recovery_clearance):
             self.recovery_active=self.waypoint_index<self.furthest_waypoint_index
+            self.last_recovery_reason='current_target_reachable'
             return self.waypoint
         for index in range(self.waypoint_index-1,-1,-1):
-            if self.geometry.free(p,self.waypoints[index],self.clearance):
+            if self.geometry.free(p,self.waypoints[index],self.recovery_clearance):
                 self.waypoint_index=index
                 self.recovery_active=index<self.furthest_waypoint_index
+                self.last_recovery_reason='backtracked_to_visible_target'
                 return self.waypoint
+        self.last_recovery_reason='no_visible_route_waypoint'
         return self.waypoint
 
     def state_dict(self):
         return {'waypoint_index':self.waypoint_index,
-                'furthest_waypoint_index':self.furthest_waypoint_index}
+                'furthest_waypoint_index':self.furthest_waypoint_index,
+                'validated_progress_index':self.validated_progress_index}
 
     def load_state_dict(self,state):
         index=int(state['waypoint_index'])
@@ -126,3 +166,6 @@ class AStarRoute:
         furthest=int(state.get('furthest_waypoint_index',index))
         if not index<=furthest<len(self.waypoints): raise ValueError('Invalid A* furthest waypoint checkpoint index')
         self.furthest_waypoint_index=furthest
+        validated=int(state.get('validated_progress_index',min(index,furthest)))
+        if not 0<=validated<len(self.waypoints): raise ValueError('Invalid validated waypoint progress checkpoint index')
+        self.validated_progress_index=validated

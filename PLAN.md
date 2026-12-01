@@ -98,8 +98,8 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 
 ## Active recovery v12 — 1 December 2026
 See [SAC recovery README](docs/SAC_RECOVERY_V12_README.md) for ordered gates and stopping criteria. Previous stages and v1 artifacts are historical evidence, not navigation acceptance.
-- [ ] R0: finish v11 200k frozen eval, forensic telemetry audit and separate route-feasibility diagnostic.
-- [ ] R1: regression-test and fix physical progress reward / atomic target switching / recovery.
+- [x] R0: finish v11 200k frozen eval, forensic telemetry audit and separate route-feasibility diagnostic. Re-ran both original 12-heading sets to new output paths; v11 scored 0/12 success with 10/12 benchmark collisions and 11/12 held-out collisions. Forensic summary and diagnostic-only A* tracking result are stored under `output/astar_guided/recovery_v12/R0/`; tracker reached the real goal 12/12 with no collision, which proves route feasibility only and is not learned-policy evidence. See `PROJECT_STATUS.md`.
+- [x] R1: regression-test and fix physical progress reward / atomic target switching / recovery. v12a adds one-waypoint-at-a-time advancement, a 0.10 m physical arrival tolerance, swept reachability at 0.09 m (0.087 m envelope + 3 mm margin), monotone validated progress, no terminal-transition bonuses, and explicit recovery/blocked reasons; old protocols retain legacy defaults. Regression suite 22 passed and actual-world Gymnasium check passed. v12a diagnostic tracker reached the real goal 12/12 with zero collision. Frozen config SHA `10c55ad08e230209ac7e894b21f13e8bff5dedb4a281782fc522803a71ede829`; smoke details in PROJECT_STATUS.
 - [ ] R2: freeze and test observation scaling and reward/discount ablations as justified.
 - [ ] R3: exploring-start curriculum if needed, preserve full-route evaluation.
 - [ ] R4: lock best checkpoint, complete benchmark/held-out/new confirmation, fair limited Q matched comparison, regenerate artifacts/reports and publish. If v11 itself passes, skip unnecessary v12 training, retain fair comparison requirements.

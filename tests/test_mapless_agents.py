@@ -174,3 +174,82 @@ def test_astar_route_recovers_to_previous_visible_subgoal_after_deviation():
     assert clone.route.waypoint_index==7
     assert clone.route.furthest_waypoint_index==9
     env.close(); clone.close()
+
+
+def test_atomic_waypoint_advance_is_single_and_requires_swept_reachability(monkeypatch):
+    env=MaplessEnv(navigation='astar',astar_clearance=.15,astar_atomic_waypoint_advance=True,
+                   astar_waypoint_tolerance=.1,astar_transition_clearance=.09)
+    route=env.route
+    route.waypoints=np.array([[-3.,-3.],[-2.9,-3.],[-2.8,-3.],[-2.7,-3.]])
+    route.waypoint_index=1; route.furthest_waypoint_index=1; route.validated_progress_index=0
+    route.advance(np.array([-2.9,-3.]))
+    assert route.waypoint_index==2  # one validated arrival, never multi-skips
+    assert route.validated_progress_index==1
+    original=route.geometry.free
+    def block_next(start,end,clearance):
+        if np.allclose(end,route.waypoints[route.waypoint_index+1]) and clearance==pytest.approx(.09):
+            return False
+        return original(start,end,clearance)
+    monkeypatch.setattr(route.geometry,'free',block_next)
+    route.waypoint_index=1; route.validated_progress_index=0
+    route.advance(np.array([-2.9,-3.]))
+    assert route.waypoint_index==1
+    assert route.validated_progress_index==0
+    assert route.last_advance_reason=='next_target_not_swept_reachable'
+    env.close()
+
+
+def test_atomic_waypoint_bonus_is_monotone_after_recovery_and_reset():
+    from mapless.core import Config
+    env=MaplessEnv(config=Config(waypoint_progress_bonus=2.),navigation='astar',
+        astar_clearance=.15,astar_lidar_sectors=16,astar_waypoint_tolerance=.1,
+        astar_recover_to_visible_waypoint=True,astar_atomic_waypoint_advance=True,
+        astar_transition_clearance=.09,astar_recovery_clearance=.09)
+    env.reset(seed=13,options={'heading':0.})
+    env.route.waypoint_index=9; env.route.furthest_waypoint_index=9
+    env.route.validated_progress_index=9
+    pose=np.array([-2.48,-1.38])
+    env.route.recover_to_visible_waypoint(pose)
+    assert env.route.waypoint_index==7
+    env._sim.pose[:2]=env.route.waypoints[7]
+    env._sim.raw_scan=env._sim.geometry.scan(env._sim.pose,env._sim.config)
+    _,reward,terminated,truncated,info=env.step(np.array([0.,0.],np.float32))
+    assert not terminated and not truncated
+    assert info['route_waypoint_index']==8
+    assert info['route_validated_progress_index']==9
+    assert info['reward_components']['waypoint_progress']==pytest.approx(0.)
+    assert reward==pytest.approx(sum(info['reward_components'].values()))
+    # A genuine, previously uncredited physical arrival earns once.
+    env.route.waypoint_index=1; env.route.validated_progress_index=0
+    env._sim.pose[:2]=env.route.waypoints[1]
+    env._sim.raw_scan=env._sim.geometry.scan(env._sim.pose,env._sim.config)
+    _,_,_,_,earned=env.step(np.array([0.,0.],np.float32))
+    assert earned['route_validated_progress_index']==1
+    assert earned['reward_components']['waypoint_progress']==pytest.approx(2.)
+    env.reset(seed=14,options={'heading':0.})
+    assert env.route.validated_progress_index==0
+    env.close()
+
+
+def test_terminal_collision_never_advances_or_rewards_waypoint(monkeypatch):
+    from mapless.core import Config
+    env=MaplessEnv(config=Config(waypoint_progress_bonus=2.),navigation='astar',
+        astar_waypoint_tolerance=.1,astar_atomic_waypoint_advance=True,astar_transition_clearance=.09)
+    env.reset(seed=4,options={'heading':0.})
+    env._sim.pose[:2]=env.route.waypoint
+    env._sim.raw_scan=env._sim.geometry.scan(env._sim.pose,env._sim.config)
+    def collision_step(action,progress_target=None):
+        info=env._sim.info()
+        info.update(commanded_velocity=np.asarray(action),executed_velocity=np.zeros(2),
+            active_substeps=0,reward_components={'collision':-100.},progress_distance_before=0.,
+            progress_distance_after=0.,collision=True,collision_count=1,success=False,
+            terminated=True,truncated=False,termination_reason='collision')
+        return env._sim.observation(),-100.,True,False,info
+    monkeypatch.setattr(env._sim,'step',collision_step)
+    before=env.route.waypoint_index
+    _,reward,terminated,_,info=env.step(np.array([0.,0.],np.float32))
+    assert terminated and info['route_waypoint_index']==before
+    assert info['route_advance_reason']=='terminal_transition_no_progress'
+    assert info['reward_components']['waypoint_progress']==pytest.approx(0.)
+    assert reward==pytest.approx(-100.)
+    env.close()
