@@ -1,0 +1,152 @@
+{
+  "acceptance": {
+    "benchmark": {
+      "sac_successes": 12,
+      "sac_collisions": 0,
+      "passes": true
+    },
+    "heldout": {
+      "sac_successes": 12,
+      "sac_collisions": 0,
+      "passes": true
+    },
+    "confirmation": {
+      "sac_successes": 12,
+      "sac_collisions": 0,
+      "passes": true
+    },
+    "all_sets_pass": true
+  },
+  "evaluation_sets": {
+    "benchmark": {
+      "q_learning": {
+        "episodes": 12,
+        "step_rows": 162,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      },
+      "sac": {
+        "episodes": 12,
+        "step_rows": 10898,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      }
+    },
+    "heldout": {
+      "q_learning": {
+        "episodes": 12,
+        "step_rows": 138,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      },
+      "sac": {
+        "episodes": 12,
+        "step_rows": 10928,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      }
+    },
+    "confirmation": {
+      "q_learning": {
+        "episodes": 12,
+        "step_rows": 164,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      },
+      "sac": {
+        "episodes": 12,
+        "step_rows": 10913,
+        "hashes_match": true,
+        "episode_steps_reconcile": true
+      }
+    }
+  },
+  "videos": {
+    "training_comparison.mp4": {
+      "decoded_frames": 1933,
+      "width": 512,
+      "height": 512,
+      "sha256_match": true
+    },
+    "evaluation_side_by_side.mp4": {
+      "decoded_frames": 468,
+      "width": 1024,
+      "height": 512,
+      "sha256_match": true
+    },
+    "trajectory_comparison.mp4": {
+      "decoded_frames": 906,
+      "width": 512,
+      "height": 512,
+      "sha256_match": true
+    },
+    "q_table_growth.mp4": {
+      "decoded_frames": 1473,
+      "width": 512,
+      "height": 512,
+      "sha256_match": true
+    },
+    "continuous_action_comparison.mp4": {
+      "decoded_frames": 460,
+      "width": 512,
+      "height": 512,
+      "sha256_match": true
+    }
+  },
+  "reports": {
+    "q_learning": {
+      "docx_bytes": 200758,
+      "docx_text_chars": 5459,
+      "embedded_images": 2,
+      "docx_package_valid": true,
+      "pdf_pages": 3,
+      "pdf_text_chars": 5609,
+      "pdf_valid": true
+    },
+    "sac": {
+      "docx_bytes": 185318,
+      "docx_text_chars": 5113,
+      "embedded_images": 2,
+      "docx_package_valid": true,
+      "pdf_pages": 3,
+      "pdf_text_chars": 5263,
+      "pdf_valid": true
+    },
+    "comparative_analysis": {
+      "docx_bytes": 195898,
+      "docx_text_chars": 5979,
+      "embedded_images": 3,
+      "docx_package_valid": true,
+      "pdf_pages": 3,
+      "pdf_text_chars": 6129,
+      "pdf_valid": true
+    }
+  },
+  "figures": {
+    "frozen_steps_path.png": {
+      "bytes": 71326,
+      "sha256_match": true
+    },
+    "frozen_successes.png": {
+      "bytes": 43184,
+      "sha256_match": true
+    },
+    "action_distributions.png": {
+      "bytes": 73610,
+      "sha256_match": true
+    },
+    "training_reward.png": {
+      "bytes": 110022,
+      "sha256_match": true
+    },
+    "q_table_growth.png": {
+      "bytes": 63650,
+      "sha256_match": true
+    },
+    "sac_losses_actions.png": {
+      "bytes": 118428,
+      "sha256_match": true
+    }
+  },
+  "all_checks_pass": true
+}

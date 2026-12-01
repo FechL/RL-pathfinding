@@ -4,11 +4,11 @@ Studi membandingkan **Tabular Q-Learning** dan **Soft Actor-Critic (SAC)** untuk
 
 ## Status
 
-Stage A–C tersedia dan teruji menurut catatan repository. Studi v1 selesai sebagai baseline negatif (Q dan SAC 0/12). SAC v11 selesai 200k steps / 195k updates; evaluasi final 12+12 belum selesai. Diagnostik 100k mencapai waypoint 32 tetapi seluruhnya collision; 150k mengalami regresi. **Target SAC mencapai goal belum terverifikasi.** Fokus aktif adalah recovery v12, bukan mengulang fondasi.
+Stage A–C tersedia dan teruji menurut catatan repository. Studi v1 dan v11 tetap disimpan sebagai baseline historis negatif. Recovery v12b mencapai goal asli menggunakan policy SAC yang dikunci pada 25k training steps: 12/12 sukses tanpa collision pada benchmark, held-out, dan confirmation, dengan evaluasi start asli. Q-Learning matched 25k mendapat 0/12 sukses dan 12/12 collision pada setiap set. Hasil berlaku untuk simulator kinematik dan konfigurasi penelitian ini; Webots serta robot fisik belum divalidasi.
 
 ## Recovery v12 — mulai di sini
 
-Baca [README rancangan perbaikan SAC v12](docs/SAC_RECOVERY_V12_README.md). Dokumen tersebut mengatur diagnosis v11, reward waypoint anti-duplikasi, target switching yang aman, normalisasi lokal, curriculum, evaluasi, checkpoint selection, resource cap dan acceptance akhir. Ini rencana yang belum diimplementasikan. Jalankan satu [GOAL.txt](GOAL.txt) setelah memilih branch riset. Jangan mengulang Stage A–C atau melatih v11 ulang tanpa alasan.
+Baca [kontrak recovery SAC v12](docs/SAC_RECOVERY_V12_README.md) untuk kriteria, batas resource, dan hasil langkah per langkah. Recovery v12a/v12b, Q matched, final evaluation, video, grafik, dan laporan berada di `output/astar_guided/recovery_v12/` serta `reports/astar_guided/recovery_v12/`. Checkpoint SAC final yang dibekukan dan hasil tiap set dicatat di [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Mulai
 
@@ -30,4 +30,4 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests
 
 Plugin autoload dimatikan karena plugin ROS global pada mesin ini membutuhkan PyYAML yang tidak termasuk dependensi proyek.
 
-Generator analisis/video dan laporan: `tools/analyze_astar_guided.py` dan `tools/create_astar_reports.py`. Dependensi artefak tambahan tercantum di `requirements-reports.txt`.
+Generator analisis/video dan laporan recovery: `tools/analyze_recovery_v12.py` dan `tools/create_recovery_v12_reports.py`. Generator historis v1 tetap tersedia terpisah. Dependensi artefak tambahan tercantum di `requirements-reports.txt`.

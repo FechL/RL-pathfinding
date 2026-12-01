@@ -1,0 +1,11 @@
+{
+  "algorithm": "q_learning",
+  "checkpoint_label": "v12b_locked_25k",
+  "episodes": 12,
+  "successes": 0,
+  "success_rate": 0.0,
+  "collision_episodes": 12,
+  "mean_return": -102.03765499084756,
+  "mean_steps": 13.5,
+  "mean_path_length": 0.1838229896543759
+}

@@ -1,6 +1,6 @@
 # SAC recovery v12 — rancangan perbaikan sampai robot mencapai goal
 
-**Status: APPROVED OBJECTIVE / PROPOSED DESIGN / NOT YET IMPLEMENTED.** 1 Desember 2026.
+**Status: EXECUTED / NAVIGATION ACCEPTANCE PASSED for frozen kinematic A*-guided v12b.** Recovery outcomes are recorded in the execution section at the end of this contract.
 Baseline evidence: [commit f818e88](https://github.com/rafli5131/RL-pathfinding/commit/f818e88833890d8b73ef707377ac2a095f3dc80a). Repository `rafli5131/RL-pathfinding`, branch `research/mapless-q-sac`.
 
 ## 1. Tujuan dan batas penelitian
@@ -68,14 +68,21 @@ v11 selesai 200,000 env steps, 195,000 gradient updates, 3421.72 s wall, 437,424
 
 The objective is successful navigation, not merely spending steps. Proposed defaults selected by launching Goal, within prior protocol caps: **500,000 additional SAC environment steps total across all v12 candidates, smoke and resumes** (including any fresh matched run), **4 hours cumulative SAC training wall time**, **4 GiB process-tree RSS** or lower safe limit; Q <=100,000 steps / 30 minutes / 2 GiB, initially 50k. Overall local task/compute processing cap 6 hours for this recovery cycle, including diagnostics/eval/reporting; cap persists across resumes, not reset per candidate. Prior v11 budget is historical, not counted as new v12 training; its evaluation counts toward overall cap. No paid compute. Reserve matched Q/SAC evidence and final eval time rather than spending all budget on candidate search. Example allocation: 50k v12a, up to 100k v12b, up to 200k curriculum v12c, reserve 150k for matched/extension or evidence-driven one-variable ablation; smoke counts inside total. These allocations are proposals; log exact allocation and rationale before each run, do not exceed aggregate. Track elapsed/steps across all candidates in recovery ledger. At cap, save and report best measured result plus exact next blocker, not success. If budget or interruption stops work, resume only with remaining recorded budget. No routine user approvals for ordinary changes inside plan, but respect tool permission and genuine blockers.
 
-## 5. Definition of done (must not mark success early)
-- [ ] v11 200k final frozen evaluations completed or explicit evidence blocker; historical results preserved.
-- [ ] Per-step forensic report and repeatable regression tests; route feasibility diagnostic separate.
-- [ ] New environment passes correctness tests / actual maze Gymnasium checker; frozen config, hashes, no hidden motor control.
-- [ ] SAC obtains at least one full-route original-start success as intermediate milestone.
-- [ ] Locked checkpoint passes benchmark, historical held-out and new confirmation acceptance criteria above (else status NOT MET).
-- [ ] Matched Q/SAC evidence on common final protocol, or explicit incomplete evidence if resource cap.
-- [ ] Real telemetry, video/graph, three reports (DOCX/PDF), validation and traceable links.
-- [ ] PLAN, GOALS, PROJECT_STATUS, README updated truthfully, fast-forward commit/push under authorized rafli5131. Master/archive untouched. Verify actual remote SHA and identity.
+## 5. Definition of done
+- [x] v11 200k final frozen evaluations completed; historical outputs preserved.
+- [x] Forensic telemetry report, regression tests, and separate route feasibility diagnostic completed.
+- [x] Correctness tests and actual maze Gymnasium checker passed; frozen configurations and numerical policy observations contain no hidden motor control.
+- [x] SAC reached the true goal from the original start in selection and final episodes.
+- [x] Locked SAC passed benchmark, historical held-out and new confirmation criteria: 12/12 successes and 0 collision on each set.
+- [x] Matched Q/SAC comparison completed at 25k training decisions each on the same final environment protocol.
+- [x] Telemetry, six figures, five videos and three DOCX/PDF reports generated and validated. PDFs were rendered and visually inspected. The workspace LibreOffice failure prevented a DOCX render; DOCX XML and embedded assets were checked structurally, and this limitation is recorded.
+- [ ] Commit/push and verify remote SHA under authenticated `rafli5131`. No master/archive write or history rewrite.
 
-**Next action:** read root documents and this README; execute R0, then follow gates without restarting earlier project stages. Record each milestone with command, exit status, config hash, run ID, checkpoint, measured metrics, resource ledger and next action. No fabricated data, no guaranteed success, no claiming an untested plan is implementation.
+## Execution outcome
+
+- The v11 baseline failed both final sets (0/12 goal successes). R1 corrected physically validated route progress and atomic waypoint changes. v12a did not pass its selection gate and stopped at 25k; its evidence remains preserved. v12b changed only shared numeric observation conditioning and passed the separate frozen 12/12 selection set.
+- SAC step-25k checkpoint was locked before final evaluation (SHA-256 `63ec5a21afba16008ad8d72247d2412cd4b102f5bb864539dc376134ba0e897b`). It achieved 12/12 true-goal successes with zero collision on each of benchmark, held-out, and new confirmation sets. Thus the contract's >=10/12 plus zero-collision criterion is met on all three sets for the original maze/start/goal and deterministic evaluation protocol.
+- Q-Learning trained for the same 25k steps on the shared v12b protocol. Its observed outcome was 0/12 successes and 12/12 collisions on each final set. The report preserves this negative result; Q was not retuned after final evaluation.
+- Training telemetry logged 328 collision endings out of 336 SAC episodes and all 1,356 Q episode endings were collisions. Frozen policy success therefore does not imply collision-free exploration during training.
+- Reports, figures, videos, manifests, checkpoint and raw evidence are under `reports/astar_guided/recovery_v12/` and `output/astar_guided/recovery_v12/`. Results are from a kinematic simulator. Webots physics, sim-to-real transfer, and physical robot behavior were not validated.
+- Evaluation and artifact provenance, manifests, test results and resource accounting are recorded in root `PROJECT_STATUS.md`.

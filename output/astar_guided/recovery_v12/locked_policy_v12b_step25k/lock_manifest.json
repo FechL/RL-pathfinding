@@ -1,0 +1,20 @@
+{
+  "status": "LOCKED BEFORE FINAL BENCHMARK / HELD-OUT / CONFIRMATION EVALUATION",
+  "policy_file": "output/astar_guided/recovery_v12/locked_policy_v12b_step25k/sac_v12b_step25000_locked.zip",
+  "policy_sha256": "63ec5a21afba16008ad8d72247d2412cd4b102f5bb864539dc376134ba0e897b",
+  "candidate_run_id": "astar_sac_seed42_v12b_scaled_25k",
+  "global_training_steps": 25000,
+  "gradient_updates": 20000,
+  "training_source_commit": "bad38fefa89213dde6e814212ddc61b7c8dfa4e1",
+  "training_protocol_file": "configs/mapless/experiment_astar_sac_recovery_v12b_observation.json",
+  "training_protocol_sha256": "38bcbee3c3fbe6671b83a9a56c61ab560b0cd87498b09251831c3ab54237356e",
+  "run_config_sha256": "22c8b5c691400464aa3d97cdbf684edd89ea5c7654730e6d2afd0ebd91efddf4",
+  "selection_headings_seed": 20261202,
+  "selection_headings_sha256": "34cb46677a1131538f60597f87589405bac8c991b80885c0b31d9f19a5ecef9d",
+  "selection_successes": 12,
+  "selection_episodes": 12,
+  "selection_collision_episodes": 0,
+  "selection_mean_steps": 907.3333333333334,
+  "selection_mean_path_length_m": 15.41450939618491,
+  "selection_policy_rule": "success count, then collisions, then validated progress/remaining route distance, then successful-run time; this is the sole checkpoint selected before final sets."
+}
