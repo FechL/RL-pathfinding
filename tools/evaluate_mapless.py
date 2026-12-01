@@ -45,6 +45,7 @@ def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead
                 'route_subgoal_bearing':info.get('route_subgoal_bearing'),'lidar_raw':info['lidar_raw'],'observation':obs,
                 'navigation':info.get('navigation','mapless'),'route_waypoint_index':info.get('route_waypoint_index'),
                 'navigation_subgoal':info.get('navigation_subgoal'),
+                'lookahead_navigation_subgoal':info.get('lookahead_navigation_subgoal'),
                 'route_furthest_waypoint_index':info.get('route_furthest_waypoint_index'),
                 'route_recovery_active':info.get('route_recovery_active'),
                 'route_recovery_reason':info.get('route_recovery_reason'),
@@ -54,6 +55,7 @@ def evaluate(algo, checkpoint, headings, out, label, navigation, astar_lookahead
                 'route_transition_clearance_m':info.get('route_transition_clearance_m'),
                 'route_recovery_clearance_m':info.get('route_recovery_clearance_m'),
                 'route_observation_profile':astar_observation_profile,
+                'path_length':info['path_length'],
                 'action_commanded':info['commanded_velocity'],'action_executed':info['executed_velocity'],
                 'wheel_velocity':info['wheel_velocity'],'reward':reward,'reward_terms':info['reward_components'],
                 'collision':info['collision'],'collision_count':info['collision_count'],'success':info['success'],
@@ -97,7 +99,6 @@ def main():
     heading_bias_width=float(protocol_data.get('navigation',{}).get('training_heading_bias_half_width_rad',0.))
     heading_weight=float(protocol_data.get('environment',{}).get('heading_alignment_weight',0.))
     waypoint_bonus=float(protocol_data.get('environment',{}).get('waypoint_progress_bonus',0.))
-    if a.q_checkpoint and lookahead: raise ValueError('Q checkpoint does not match the SAC lookahead observation schema')
     headings=np.random.default_rng(a.headings_seed).uniform(-np.pi,np.pi,size=a.episodes).tolist()
     manifest={'study_id':a.study_id,'navigation':a.navigation,'headings_seed':a.headings_seed,'headings_radians':headings,
         'headings_sha256':canonical_hash(headings),'episode_count':a.episodes,'frozen':True,

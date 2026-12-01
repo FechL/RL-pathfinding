@@ -74,6 +74,8 @@ def main():
         'epsilon_start':agent.epsilon_start,'epsilon_end':agent.epsilon_end,
         'epsilon_decay_steps':agent.epsilon_decay_steps,'initial_q':agent.initial_q,
         'env_config':vars(env._sim.config), 'wall_cap_seconds':a.wall_cap_seconds,
+        'observation_size':int(env.observation_space.shape[0]),
+        'action_bounds_low':env.action_space.low.tolist(),'action_bounds_high':env.action_space.high.tolist(),
         'astar_lookahead':lookahead,'astar_clearance_m':clearance,'astar_lidar_sector_count':lidar_sectors,
         'astar_waypoint_tolerance_m':waypoint_tolerance,'astar_recover_to_visible_waypoint':route_recovery,
         'astar_atomic_waypoint_advance':atomic_advance,
