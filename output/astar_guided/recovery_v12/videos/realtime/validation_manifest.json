@@ -1,0 +1,334 @@
+{
+  "schema": "micromouse-realtime-replay-v1",
+  "created_utc": "2026-12-01T09:46:17.063123+00:00",
+  "source": {
+    "branch": "research/mapless-q-sac",
+    "published_locked_checkpoint": "output/astar_guided/recovery_v12/locked_policy_v12b_step25k/sac_v12b_step25000_locked.zip",
+    "checkpoint_sha256": "63ec5a21afba16008ad8d72247d2412cd4b102f5bb864539dc376134ba0e897b",
+    "checkpoint_was_loaded_or_modified": false,
+    "sac_log": "output/astar_guided/recovery_v12/final_evaluations/benchmark_12/sac_v12b_locked_25k_steps.jsonl.gz",
+    "sac_log_sha256": "d2ef91d92e934282e5170782c843a6911686bfbb3c69e1e2a3e7fba0d7ca9441",
+    "q_log": "output/astar_guided/recovery_v12/final_evaluations/benchmark_12/q_learning_v12b_locked_25k_steps.jsonl.gz",
+    "q_log_sha256": "2a7c11e84ce6194380e3135dbe98fc3f06998b744d7c681e16e28edd93940d1d",
+    "world_file": "worlds/world.wbt",
+    "world_sha256": "34ba4c8edd2df105811c4dd197457e8e845bf60db1b70da8ed45adf18cf7e816",
+    "protocol_file": "configs/mapless/experiment_astar_sac_recovery_v12b_final_comparison.json",
+    "protocol_sha256": "4664db5ad36983da856ee17f315065dadb7e33c0b2d7e18175a37591cecd7d73",
+    "source_sac_eval_run": "locked v12b deterministic benchmark episode 0",
+    "source_q_eval_run": "matched v12b deterministic benchmark episode 0"
+  },
+  "simulation": {
+    "control_interval_seconds": 0.16,
+    "kinematics_substep_seconds": 0.016,
+    "substeps_per_control": 10,
+    "video_fps": 30,
+    "canvas_px": [
+      1920,
+      1080
+    ],
+    "robot_footprint_model": "disc; radius .075 m plus .012 m collision margin; heading arrow length .22 m",
+    "lidar": "recomputed from original world at each rendered pose using 128 rays; angles heading-90deg + i*180deg/127; every fourth ray drawn",
+    "astar_waypoints_m": [
+      [
+        -3.0,
+        -3.0
+      ],
+      [
+        -2.6,
+        -3.0
+      ],
+      [
+        -2.2,
+        -3.0
+      ],
+      [
+        -2.2,
+        -2.6
+      ],
+      [
+        -2.2,
+        -2.2
+      ],
+      [
+        -2.2,
+        -1.8
+      ],
+      [
+        -2.2,
+        -1.4000000000000001
+      ],
+      [
+        -2.6,
+        -1.4000000000000001
+      ],
+      [
+        -2.6,
+        -1.8
+      ],
+      [
+        -3.0,
+        -1.8
+      ],
+      [
+        -3.0,
+        -1.4000000000000001
+      ],
+      [
+        -3.0,
+        -1.0
+      ],
+      [
+        -3.0,
+        -0.6000000000000001
+      ],
+      [
+        -2.6,
+        -0.6000000000000001
+      ],
+      [
+        -2.6,
+        -0.20000000000000018
+      ],
+      [
+        -2.2,
+        -0.20000000000000018
+      ],
+      [
+        -2.2,
+        0.20000000000000018
+      ],
+      [
+        -2.6,
+        0.20000000000000018
+      ],
+      [
+        -2.6,
+        0.6000000000000001
+      ],
+      [
+        -2.6,
+        1.0
+      ],
+      [
+        -2.2,
+        1.0
+      ],
+      [
+        -2.2,
+        0.6000000000000001
+      ],
+      [
+        -1.8,
+        0.6000000000000001
+      ],
+      [
+        -1.8,
+        1.0
+      ],
+      [
+        -1.4000000000000001,
+        1.0
+      ],
+      [
+        -1.4000000000000001,
+        0.6000000000000001
+      ],
+      [
+        -1.0,
+        0.6000000000000001
+      ],
+      [
+        -0.6000000000000001,
+        0.6000000000000001
+      ],
+      [
+        -0.6000000000000001,
+        1.0
+      ],
+      [
+        -0.20000000000000018,
+        1.0
+      ],
+      [
+        -0.20000000000000018,
+        1.4000000000000004
+      ],
+      [
+        0.20000000000000018,
+        1.4000000000000004
+      ],
+      [
+        0.20000000000000018,
+        1.7999999999999998
+      ],
+      [
+        0.20000000000000018,
+        2.2
+      ],
+      [
+        0.6000000000000001,
+        2.2
+      ],
+      [
+        1.0,
+        2.2
+      ],
+      [
+        1.4000000000000004,
+        2.2
+      ],
+      [
+        1.7999999999999998,
+        2.2
+      ],
+      [
+        2.2,
+        2.2
+      ],
+      [
+        2.2,
+        2.6000000000000005
+      ],
+      [
+        2.2,
+        3.0
+      ],
+      [
+        2.6000000000000005,
+        3.0
+      ],
+      [
+        2.8,
+        2.8
+      ]
+    ],
+    "original_wall_count": 217,
+    "goal_xy_m": [
+      2.8,
+      2.8
+    ],
+    "start_xy_m": [
+      -3.0,
+      -3.0
+    ]
+  },
+  "episodes": {
+    "sac": {
+      "episode": 0,
+      "heading_rad": -1.7543916358619738,
+      "success": true,
+      "collision_count": 0,
+      "termination_reason": "goal",
+      "logged_control_steps": 905,
+      "sim_duration_s": 144.8,
+      "reconstructed_end_pose": [
+        2.7128753438877498,
+        2.8059884573841027,
+        -0.723234122144869
+      ],
+      "goal_distance_at_end_m": 0.08733021999582417,
+      "max_pose_error_vs_log": 0.0,
+      "max_wheel_error_vs_log": 0.0,
+      "replayed_accepted_substeps": 18084,
+      "rejected_collision_substeps": 0,
+      "endpoint_reconstruction_pass": true
+    },
+    "q_learning": {
+      "episode": 0,
+      "heading_rad": -1.7543916358619738,
+      "success": false,
+      "collision_count": 1,
+      "termination_reason": "collision",
+      "logged_control_steps": 10,
+      "sim_duration_s": 1.6,
+      "reconstructed_end_pose": [
+        -3.0016721997831057,
+        -3.112820697077505,
+        -1.7041051122936064
+      ],
+      "goal_distance_at_end_m": 8.28377021105271,
+      "max_pose_error_vs_log": 0.0,
+      "max_wheel_error_vs_log": 0.0,
+      "replayed_accepted_substeps": 181,
+      "rejected_collision_substeps": 1,
+      "endpoint_reconstruction_pass": true
+    }
+  },
+  "independent_swept_footprint_check": {
+    "method": "Exact segment-to-AABB distance against every original world wall per accepted 16 ms kinematic interval; robot radius plus configured margin plus constant-twist arc-deviation bound. Arena boundary clearance checked separately.",
+    "wall_boxes_checked_by_episode": {
+      "sac": 1962114,
+      "q_learning": 19747
+    },
+    "sac_substeps_checked": 18084,
+    "sac_min_clearance_m": 0.014674776760638053,
+    "sac_min_clearance_time_s": 28.4,
+    "sac_pass": true,
+    "q_committed_substeps_checked": 181,
+    "q_committed_path_min_clearance_m": 0.00017912719096564722,
+    "q_min_clearance_time_s": 1.44,
+    "q_pass_before_logged_collision": true,
+    "q_rejected_collision_attempt_clearance_m": -0.0006076475284094024,
+    "q_collision_attempt_not_moved_or_drawn_through_wall": true
+  },
+  "playback": {
+    "SAC_Final_Realtime.mp4": {
+      "path": "output/astar_guided/recovery_v12/videos/realtime/SAC_Final_Realtime.mp4",
+      "sha256": "94c0522c71f390fe760f2abf3a359ffac61b093b96f0ba90fb9aad044b38b25d",
+      "bytes": 5900852,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 4344,
+      "decoded_frames": 4344,
+      "duration_s": 144.8,
+      "target_sim_playback_duration_s": 144.8,
+      "codec": "h264",
+      "decode_pass": true
+    },
+    "SAC_Final_2x.mp4": {
+      "path": "output/astar_guided/recovery_v12/videos/realtime/SAC_Final_2x.mp4",
+      "sha256": "fa61fe0112b7a7c614f7190514d7d8d50280ca0c4d8cd27fee8ef5323d74521e",
+      "bytes": 3241951,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 2172,
+      "decoded_frames": 2172,
+      "duration_s": 72.4,
+      "target_sim_playback_duration_s": 72.4,
+      "codec": "h264",
+      "decode_pass": true
+    },
+    "SAC_Final_5x.mp4": {
+      "path": "output/astar_guided/recovery_v12/videos/realtime/SAC_Final_5x.mp4",
+      "sha256": "df39410027add602239c5a9a0950e0571da3aa27c576576d0e140c73e2054004",
+      "bytes": 1517669,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 869,
+      "decoded_frames": 869,
+      "duration_s": 28.966667,
+      "target_sim_playback_duration_s": 28.96,
+      "codec": "h264",
+      "decode_pass": true
+    },
+    "Q_Learning_vs_SAC_Realtime.mp4": {
+      "path": "output/astar_guided/recovery_v12/videos/realtime/Q_Learning_vs_SAC_Realtime.mp4",
+      "sha256": "3dac94a145366c79e1f1297aabe29217b9a3fa19c56fa90f1407b9d074963501",
+      "bytes": 5079883,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frames": 4344,
+      "decoded_frames": 4344,
+      "duration_s": 144.8,
+      "target_sim_playback_duration_s": 144.8,
+      "codec": "h264",
+      "decode_pass": true
+    },
+    "comparison_q_panel_freezes_at_collision": true,
+    "comparison_clock_follows_sac_simulation_time": true
+  }
+}
