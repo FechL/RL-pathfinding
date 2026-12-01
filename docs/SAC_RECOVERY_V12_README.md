@@ -76,7 +76,7 @@ The objective is successful navigation, not merely spending steps. Proposed defa
 - [x] Locked SAC passed benchmark, historical held-out and new confirmation criteria: 12/12 successes and 0 collision on each set.
 - [x] Matched Q/SAC comparison completed at 25k training decisions each on the same final environment protocol.
 - [x] Telemetry, six figures, five videos and three DOCX/PDF reports generated and validated. PDFs were rendered and visually inspected. The workspace LibreOffice failure prevented a DOCX render; DOCX XML and embedded assets were checked structurally, and this limitation is recorded.
-- [ ] Commit/push and verify remote SHA under authenticated `rafli5131`. No master/archive write or history rewrite.
+- [x] Commit/push and verify remote SHA under authenticated `rafli5131`. Published commit `e3fea370cd67a1682b33262c3cf8230601f17970`; GitHub reports matching rafliansyah author/committer. No master/archive write or history rewrite.
 
 ## Execution outcome
 
