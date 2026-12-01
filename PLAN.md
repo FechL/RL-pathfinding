@@ -92,4 +92,6 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] v11 checkpoint 50k diagnostic: 0/4 successes, 4 collision episodes, mean path 5.654 m. Travel distance improved; collision-free success remains unmet.
 - [x] v11 checkpoint 100k diagnostic: 0/4 successes, 4 collision episodes, mean path 12.540 m. All four reached the same late-route point (waypoint 32) before collision; continue to the frozen 200k cap.
 - [x] v11 checkpoint 150k diagnostic regressed: 0/4 successes, 4 collision episodes; three runs stopped near 3.25 m and one at 10.925 m. Finish the already-frozen 200k run and evaluate both 12-heading sets.
+- [x] v11 fresh SAC training completed at exactly 200k steps / 195k gradient updates, 3,421.7 s, stop `step_budget`; peak sampled process-tree RSS 437,424,128 bytes. Four ordered telemetry shards reconcile to 200,000 rows; final policy/replay/RNG checkpoint preserved.
+- [ ] Finish frozen 12-heading benchmark and 12-heading held-out evaluation. Evaluation was interrupted before completion; partial files are not valid results. Do not claim SAC success.
 - [ ] Run fresh SAC under `configs/mapless/experiment_astar_sac_visible_waypoint_recovery_v11.json`; evaluate frozen benchmark and held-out headings; report success only if measured.
