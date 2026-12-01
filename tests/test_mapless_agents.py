@@ -37,6 +37,19 @@ def test_q_agent_uses_finite_numeric_continuous_candidates():
     assert q.actions.dtype==np.float32
 
 
+def test_sparse_q_supports_scaled_26d_route_observation_checkpoint(tmp_path):
+    q=SparseQAgent([0.,-2.7],[.23,2.7],seed=27,candidates=8,observation_size=26)
+    obs=np.linspace(0.,1.,26,dtype=np.float32)
+    action,meta=q.act(obs)
+    nxt=obs.copy(); nxt[6]=.1
+    q.update(obs,meta['action_index'],.25,nxt,False)
+    path=q.save(tmp_path/'q26.pkl'); clone=SparseQAgent.load(path)
+    assert clone.observation_size==26
+    assert clone.act(obs)[1]['action_index']==q.act(obs)[1]['action_index']
+    with pytest.raises(ValueError,match='26D'):
+        clone.key(np.zeros(10,dtype=np.float32))
+
+
 def test_environment_checkpoint_resume_exact_transition():
     a=MaplessEnv(); obs,_=a.reset(seed=51); a.step(np.array([.1,.3],np.float32))
     state=a.state_dict(); b=MaplessEnv(); b.reset(seed=99); b.load_state_dict(state)

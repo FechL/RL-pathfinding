@@ -57,7 +57,8 @@ def main():
         astar_observation_profile=observation_profile,
         training_heading_bias_probability=heading_bias_p,heading_bias_half_width=heading_bias_width)
     obs,_ = env.reset(seed=a.seed)
-    agent = SparseQAgent(env.action_space.low, env.action_space.high, seed=a.seed)
+    agent = SparseQAgent(env.action_space.low, env.action_space.high, seed=a.seed,
+                         observation_size=env.observation_space.shape[0])
     prior_elapsed=0.; episodes=0; episode_return=0.; episode_step=0
     if a.resume:
         agent = SparseQAgent.load(a.resume)
