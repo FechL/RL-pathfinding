@@ -24,5 +24,5 @@ Referensi: https://developers.openai.com/cookbook/examples/codex/using_goals_in_
 
 Kode dan tes, eksperimen Q-Learning terbatas, SAC matched + extended, telemetry asli, grafik, semua video episode, 3 DOCX + 3 PDF, serta branch penelitian dan status yang terverifikasi. Jika eksperimen tidak berhasil, laporan tetap harus menyatakan hasil sebenarnya. Jangan menganggap dokumen kit sebagai bukti implementasi.
 
-## Latest checkpoint
-Stage A done and Stage B core implemented. Codex first completes the pending Gymnasium integration gate, then Stage C. Read root PLAN.md and PROJECT_STATUS.md. No need to repeat prior stages. Local dependency install/test is still required; no training results exist.
+## Latest checkpoint — 2026-12-01
+Stage A–C complete; v1 baseline published, v11 training 200k finished, final frozen evaluation pending. Read [SAC recovery README](docs/SAC_RECOVERY_V12_README.md), then paste the updated root GOAL.txt. The recovery contract specifies cumulative caps and acceptance; no need to reinstall kit or restart training.

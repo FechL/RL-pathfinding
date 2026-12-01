@@ -4,7 +4,11 @@ Studi membandingkan **Tabular Q-Learning** dan **Soft Actor-Critic (SAC)** untuk
 
 ## Status
 
-Environment Gymnasium dan integrasi A* telah divalidasi pada maze asli. Run final Q-Learning 50 ribu langkah, SAC matched 50 ribu langkah, SAC extended 100 ribu langkah, dan evaluasi frozen 12 episode telah selesai. Keduanya meraih 0/12 sukses; SAC extended mencatat 0/12 tabrakan sementara Q mencatat 12/12. Tes dan validasi seluruh artefak lulus. Semua kode, data, grafik, video, serta laporan sudah dipublikasikan pada branch `research/mapless-q-sac`; bukti dan commit ada di [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Stage A–C tersedia dan teruji menurut catatan repository. Studi v1 selesai sebagai baseline negatif (Q dan SAC 0/12). SAC v11 selesai 200k steps / 195k updates; evaluasi final 12+12 belum selesai. Diagnostik 100k mencapai waypoint 32 tetapi seluruhnya collision; 150k mengalami regresi. **Target SAC mencapai goal belum terverifikasi.** Fokus aktif adalah recovery v12, bukan mengulang fondasi.
+
+## Recovery v12 — mulai di sini
+
+Baca [README rancangan perbaikan SAC v12](docs/SAC_RECOVERY_V12_README.md). Dokumen tersebut mengatur diagnosis v11, reward waypoint anti-duplikasi, target switching yang aman, normalisasi lokal, curriculum, evaluasi, checkpoint selection, resource cap dan acceptance akhir. Ini rencana yang belum diimplementasikan. Jalankan satu [GOAL.txt](GOAL.txt) setelah memilih branch riset. Jangan mengulang Stage A–C atau melatih v11 ulang tanpa alasan.
 
 ## Mulai
 

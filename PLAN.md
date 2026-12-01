@@ -94,4 +94,13 @@ Setiap milestone catat current HEAD, last completed step, output run ID, config 
 - [x] v11 checkpoint 150k diagnostic regressed: 0/4 successes, 4 collision episodes; three runs stopped near 3.25 m and one at 10.925 m. Finish the already-frozen 200k run and evaluate both 12-heading sets.
 - [x] v11 fresh SAC training completed at exactly 200k steps / 195k gradient updates, 3,421.7 s, stop `step_budget`; peak sampled process-tree RSS 437,424,128 bytes. Four ordered telemetry shards reconcile to 200,000 rows; final policy/replay/RNG checkpoint preserved.
 - [ ] Finish frozen 12-heading benchmark and 12-heading held-out evaluation. Evaluation was interrupted before completion; partial files are not valid results. Do not claim SAC success.
-- [ ] Run fresh SAC under `configs/mapless/experiment_astar_sac_visible_waypoint_recovery_v11.json`; evaluate frozen benchmark and held-out headings; report success only if measured.
+- [x] Fresh v11 training already completed; final evaluation remains pending above. Do not retrain from scratch merely to close this checklist.
+
+## Active recovery v12 — 1 December 2026
+See [SAC recovery README](docs/SAC_RECOVERY_V12_README.md) for ordered gates and stopping criteria. Previous stages and v1 artifacts are historical evidence, not navigation acceptance.
+- [ ] R0: finish v11 200k frozen eval, forensic telemetry audit and separate route-feasibility diagnostic.
+- [ ] R1: regression-test and fix physical progress reward / atomic target switching / recovery.
+- [ ] R2: freeze and test observation scaling and reward/discount ablations as justified.
+- [ ] R3: exploring-start curriculum if needed, preserve full-route evaluation.
+- [ ] R4: lock best checkpoint, complete benchmark/held-out/new confirmation, fair limited Q matched comparison, regenerate artifacts/reports and publish. If v11 itself passes, skip unnecessary v12 training, retain fair comparison requirements.
+- [ ] Navigation acceptance verified (>=10/12 successes and zero collisions on each required set) or explicitly NOT MET at stop cap; never mark a failed criterion done.
