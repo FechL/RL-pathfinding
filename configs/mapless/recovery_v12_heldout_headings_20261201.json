@@ -1,0 +1,27 @@
+{
+  "manifest_id": "astar_sac_v12b_final_heldout_12",
+  "navigation": "astar",
+  "headings_seed": 20261201,
+  "headings_radians": [
+    1.0470546471567515,
+    -2.788607135085729,
+    -0.7002302919143144,
+    -0.9216430444555939,
+    0.773364778349821,
+    -2.1682164989055663,
+    -0.9354726613816706,
+    -0.027674472122079408,
+    -1.9606022582201164,
+    0.014246595356184777,
+    -2.6311776168618413,
+    -1.617353690835053
+  ],
+  "headings_sha256": "f76265febebd5606c8b51229bf1136fc37315b73a06f8296606b6af72024adfe",
+  "episode_count": 12,
+  "frozen": true,
+  "protocol_file": "configs/mapless/experiment_astar_sac_recovery_v12b_final_comparison.json",
+  "protocol_file_sha256": "4664db5ad36983da856ee17f315065dadb7e33c0b2d7e18175a37591cecd7d73",
+  "start": "original (-3,-3)",
+  "goal": "original (2.8,2.8)",
+  "purpose": "Frozen full-route final policy evaluation; deterministic SAC and paired limited Q. Never use to select or tune a checkpoint."
+}

@@ -1,0 +1,11 @@
+{
+  "algorithm": "q_learning",
+  "checkpoint_label": "smoke",
+  "episodes": 2,
+  "successes": 0,
+  "success_rate": 0.0,
+  "collision_episodes": 2,
+  "mean_return": -101.21694486933848,
+  "mean_steps": 7.5,
+  "mean_path_length": 0.13160337182838916
+}

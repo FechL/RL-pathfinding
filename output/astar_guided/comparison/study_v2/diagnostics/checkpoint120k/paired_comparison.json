@@ -1,0 +1,27 @@
+{
+  "reset_manifest": {
+    "study_id": "checkpoint_diagnostic_seed20261202",
+    "navigation": "astar",
+    "headings_seed": 20261202,
+    "headings_radians": [
+      -0.7669488980859023,
+      -2.138491869782289,
+      -2.661309332240362,
+      1.982738373254601
+    ],
+    "headings_sha256": "fe10422cf22197d5a475e0a99bb5b3d12919141b0a90b83ce0794e5764633058",
+    "episode_count": 4,
+    "frozen": true
+  },
+  "sac": {
+    "algorithm": "sac",
+    "checkpoint_label": "checkpoint_120k",
+    "episodes": 4,
+    "successes": 0,
+    "success_rate": 0.0,
+    "collision_episodes": 0,
+    "mean_return": -110.04837131953502,
+    "mean_steps": 1875.0,
+    "mean_path_length": 8.822023456903118
+  }
+}

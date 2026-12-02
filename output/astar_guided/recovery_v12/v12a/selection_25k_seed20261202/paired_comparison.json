@@ -1,0 +1,50 @@
+{
+  "reset_manifest": {
+    "study_id": "astar_v12a_selection_step25k",
+    "navigation": "astar",
+    "headings_seed": 20261202,
+    "headings_radians": [
+      -0.7669488980859023,
+      -2.138491869782289,
+      -2.661309332240362,
+      1.982738373254601,
+      -0.8255314525180997,
+      -0.2668481747397955,
+      -3.1211653803163975,
+      1.4464330242926327,
+      0.21785369240102792,
+      -0.14006408056053843,
+      -0.2891916390278926,
+      1.7083816226106023
+    ],
+    "headings_sha256": "34cb46677a1131538f60597f87589405bac8c991b80885c0b31d9f19a5ecef9d",
+    "episode_count": 12,
+    "frozen": true,
+    "protocol_file": "configs/mapless/experiment_astar_sac_recovery_v12a_atomic.json",
+    "protocol_file_sha256": "10c55ad08e230209ac7e894b21f13e8bff5dedb4a281782fc522803a71ede829",
+    "astar_lookahead": true,
+    "astar_clearance_m": 0.15,
+    "astar_lidar_sector_count": 16,
+    "astar_waypoint_tolerance_m": 0.1,
+    "astar_recover_to_visible_waypoint": true,
+    "astar_atomic_waypoint_advance": true,
+    "astar_transition_clearance_m": 0.09,
+    "astar_recovery_clearance_m": 0.09,
+    "heading_alignment_weight": 2.0,
+    "training_heading_bias_probability": 0.75,
+    "training_heading_bias_half_width_rad": 0.5235987755982988,
+    "waypoint_progress_bonus": 2.0,
+    "evaluation_heading_mode": "explicit frozen headings; training curriculum is bypassed"
+  },
+  "sac": {
+    "algorithm": "sac",
+    "checkpoint_label": "v12a_step25k",
+    "episodes": 12,
+    "successes": 0,
+    "success_rate": 0.0,
+    "collision_episodes": 0,
+    "mean_return": -39.71284148432801,
+    "mean_steps": 1875.0,
+    "mean_path_length": 4.934175395169074
+  }
+}

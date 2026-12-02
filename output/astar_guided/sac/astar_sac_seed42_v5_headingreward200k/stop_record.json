@@ -1,0 +1,31 @@
+{
+  "run_id": "astar_sac_seed42_v5_headingreward200k",
+  "status": "partial_stopped_at_checkpoint",
+  "stop_reason": "Heading shaping was active, but repeated collisions persisted and telemetry showed SAC could not use the five broad LiDAR sectors to avoid them. Protocol superseded with finer sectors.",
+  "telemetry_complete_rows": 27529,
+  "telemetry_first_step": 1,
+  "telemetry_last_step": 27529,
+  "last_complete_checkpoint": "checkpoints/sac_00020000.zip",
+  "checkpoint_global_step": 20000,
+  "termination_events_observed": 586,
+  "success_events_observed": 0,
+  "collision_events_observed": 585,
+  "timeout_events_observed": 1,
+  "telemetry_shards": [
+    {
+      "file": "steps_partial_shard_01.jsonl.gz",
+      "rows": 15000,
+      "first_global_step": 1,
+      "last_global_step": 15000,
+      "bytes": 22702795
+    },
+    {
+      "file": "steps_partial_shard_02.jsonl.gz",
+      "rows": 12529,
+      "first_global_step": 15001,
+      "last_global_step": 27529,
+      "bytes": 19155053
+    }
+  ],
+  "original_incomplete_gzip_preserved_locally": true
+}

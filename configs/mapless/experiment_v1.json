@@ -1,0 +1,57 @@
+{
+  "protocol_id": "mapless_q_sac_v1",
+  "seed": 42,
+  "environment": {
+    "world": "worlds/world.wbt",
+    "action_bounds": [[0.0, -2.7], [0.23, 2.7]],
+    "observation_size": 10,
+    "goal_tolerance_m": 0.09,
+    "decision_dt_s": 0.16,
+    "timeout_s": 300.0,
+    "progress_weight": 4.0,
+    "clearance_weight": 0.45,
+    "safe_distance_m": 0.24,
+    "time_cost_per_step": 0.025,
+    "goal_bonus": 120.0,
+    "collision_penalty": -100.0
+  },
+  "q_learning": {
+    "maximum_steps": 100000,
+    "maximum_wall_seconds_cumulative": 1800,
+    "maximum_process_tree_rss_bytes": 2147483648,
+    "action_candidates": 64,
+    "state_key_decimal_precision": 4,
+    "initial_q": 0.0,
+    "alpha": 0.15,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 80000,
+    "checkpoint_interval_steps": 10000
+  },
+  "sac": {
+    "maximum_steps_including_matched": 500000,
+    "maximum_wall_seconds_cumulative": 14400,
+    "maximum_process_tree_rss_bytes": 4294967296,
+    "policy": "MlpPolicy",
+    "hidden_layers": [256, 256],
+    "learning_starts": 5000,
+    "replay_capacity": 100000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "train_frequency_steps": 1,
+    "gradient_steps_per_environment_step": 1,
+    "entropy_coefficient": "auto",
+    "checkpoint_interval_steps": 10000,
+    "frozen_evaluation": true
+  },
+  "evaluation": {
+    "episodes": 12,
+    "heading_seed": 20261129,
+    "success_stop_rule": "at least 10 of 12 goal successes with zero collision events",
+    "extended_checkpoint_interval_steps": 50000
+  },
+  "smoke_max_steps_per_algorithm": 2000
+}

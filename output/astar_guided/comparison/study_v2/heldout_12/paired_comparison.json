@@ -1,0 +1,46 @@
+{
+  "reset_manifest": {
+    "study_id": "astar_q_sac_v2_recovery_heldout",
+    "navigation": "astar",
+    "headings_seed": 20261201,
+    "headings_radians": [
+      1.0470546471567515,
+      -2.788607135085729,
+      -0.7002302919143144,
+      -0.9216430444555939,
+      0.773364778349821,
+      -2.1682164989055663,
+      -0.9354726613816706,
+      -0.027674472122079408,
+      -1.9606022582201164,
+      0.014246595356184777,
+      -2.6311776168618413,
+      -1.617353690835053
+    ],
+    "headings_sha256": "f76265febebd5606c8b51229bf1136fc37315b73a06f8296606b6af72024adfe",
+    "episode_count": 12,
+    "frozen": true
+  },
+  "sac": {
+    "algorithm": "sac",
+    "checkpoint_label": "recovery_200k",
+    "episodes": 12,
+    "successes": 0,
+    "success_rate": 0.0,
+    "collision_episodes": 12,
+    "mean_return": -109.82917265406036,
+    "mean_steps": 211.91666666666666,
+    "mean_path_length": 3.6005946638586495
+  },
+  "q_learning": {
+    "algorithm": "q_learning",
+    "checkpoint_label": "recovery_200k",
+    "episodes": 12,
+    "successes": 0,
+    "success_rate": 0.0,
+    "collision_episodes": 12,
+    "mean_return": -101.50715458747236,
+    "mean_steps": 22.166666666666668,
+    "mean_path_length": 0.33611666115130184
+  }
+}

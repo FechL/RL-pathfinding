@@ -1,0 +1,11 @@
+{
+  "algorithm": "sac",
+  "checkpoint_label": "sac_v11_30k",
+  "episodes": 4,
+  "successes": 0,
+  "success_rate": 0.0,
+  "collision_episodes": 4,
+  "mean_return": -113.24704538062818,
+  "mean_steps": 849.75,
+  "mean_path_length": 3.662995080593186
+}

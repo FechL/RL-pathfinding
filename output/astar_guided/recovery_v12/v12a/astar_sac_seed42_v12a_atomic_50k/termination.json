@@ -1,0 +1,7 @@
+{
+  "reason": "step_budget",
+  "actual_steps": 25000,
+  "elapsed_wall_seconds": 429.2218475120003,
+  "cumulative_wall_seconds": 429.22184965800034,
+  "gradient_updates": 20000
+}

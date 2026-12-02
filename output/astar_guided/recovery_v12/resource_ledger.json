@@ -1,0 +1,107 @@
+{
+  "protocol": "docs/SAC_RECOVERY_V12_README.md",
+  "caps": {
+    "additional_sac_environment_steps": 500000,
+    "cumulative_sac_training_wall_seconds": 14400,
+    "sac_process_tree_rss_bytes": 4294967296,
+    "q_environment_steps": 100000,
+    "q_training_wall_seconds": 1800,
+    "q_process_tree_rss_bytes": 2147483648,
+    "overall_local_task_wall_seconds": 21600
+  },
+  "spent": {
+    "new_sac_environment_steps": 54100,
+    "new_sac_training_wall_seconds": 994.1287538010001,
+    "new_sac_peak_process_tree_rss_bytes": 392462336,
+    "q_environment_steps": 26000,
+    "q_training_wall_seconds": 91.182073969,
+    "measured_r0_subprocess_wall_seconds": 215.8,
+    "measured_r0_subprocesses": {
+      "v11_benchmark_evaluation": 69.4,
+      "v11_heldout_evaluation": 53.8,
+      "v11_forensic_shard_audit": 26.6,
+      "route_feasibility_diagnostics": 66.0
+    },
+    "measured_r1_subprocess_wall_seconds": 85.7,
+    "measured_r1_subprocesses": {
+      "v12a_initial_clearance_smoke_2k": 30.291115017,
+      "v12a_initial_clearance_smoke_eval2": 2.9,
+      "v12a_final_clearance_smoke_1k": 11.760303618,
+      "v12a_final_clearance_smoke_eval2": 3.6,
+      "v12a_route_feasibility_12": 31.2,
+      "tests_checkers_and_inspection": 3.2,
+      "selection_checkpoint_callback_smokes": 2.7
+    },
+    "measured_total_subprocess_wall_seconds": 1499.2,
+    "note": "Historical v11 training is not charged to v12 new training caps. R0/R1/v12a diagnostics, evaluations, and smoke plus v12b candidate/selection, Q smoke and matched Q are charged to the overall task cap. The SAC selection checkpoint remains locked at 25k. Matched Q is exactly 25k steps; its separate 1k smoke is not included in comparison.",
+    "measured_v12a_25k_training_wall_seconds": 429.221847512,
+    "measured_v12a_selection_eval_12_wall_seconds": 81.2,
+    "v12a_selection_gate": {
+      "global_step": 25000,
+      "successes": 0,
+      "collision_episodes": 0,
+      "timeouts": 12,
+      "mean_path_length_m": 4.934175395169074,
+      "max_validated_waypoint": 12,
+      "mean_final_goal_distance_m": 6.725,
+      "action_collapse_last50_mean_abs_v_omega_about": 0.0001,
+      "decision": "stop candidate; do not spend remaining 25k"
+    },
+    "measured_v12b_smoke_training_wall_seconds": 11.310466871,
+    "measured_v12b_smoke_eval2_wall_seconds": 8.5,
+    "measured_v12b_25k_training_wall_seconds": 510.846020783,
+    "measured_v12b_selection_eval_12_wall_seconds": 59.9,
+    "v12b_selection_gate": {
+      "global_step": 25000,
+      "successes": 12,
+      "collision_episodes": 0,
+      "mean_steps": 907.3333333333334,
+      "mean_path_length_m": 15.41450939618491,
+      "goal": "original (2.8, 2.8)",
+      "new_checkpoint_locked": true,
+      "locked_policy_sha256": "63ec5a21afba16008ad8d72247d2412cd4b102f5bb864539dc376134ba0e897b",
+      "decision": "freeze this checkpoint before benchmark/heldout/new confirmation; no further SAC training"
+    },
+    "q_peak_process_tree_rss_bytes": 133029888,
+    "q_matched_run": {
+      "steps": 25000,
+      "termination_reason": "step_budget",
+      "episodes": 1356,
+      "collision_episodes": 1356,
+      "successes": 0,
+      "unique_states": 24954,
+      "unique_state_actions": 24997,
+      "max_validated_waypoint": 3
+    },
+    "final_frozen_evaluations": {
+      "episodes_per_split": 12,
+      "splits": {
+        "benchmark": {
+          "sac_successes": 12,
+          "sac_collisions": 0,
+          "q_successes": 0,
+          "q_collisions": 12
+        },
+        "heldout": {
+          "sac_successes": 12,
+          "sac_collisions": 0,
+          "q_successes": 0,
+          "q_collisions": 12
+        },
+        "confirmation": {
+          "sac_successes": 12,
+          "sac_collisions": 0,
+          "q_successes": 0,
+          "q_collisions": 12
+        }
+      },
+      "policy": "locked SAC v12b step 25000; SHA-256 63ec5a21afba16008ad8d72247d2412cd4b102f5bb864539dc376134ba0e897b",
+      "observed_wait_seconds_heldout_confirmation": 112.6,
+      "benchmark_process_wall_seconds": null,
+      "benchmark_timing_note": "Evaluation completed; console session wall duration was not retained in the resumed task context."
+    },
+    "artifact_generation_observed_wall_seconds": 20.1,
+    "resource_accounting_note": "Training caps use measured training telemetry. Overall task subprocess counter predates final frozen evaluation; held-out/confirmation observed wait is recorded above, while benchmark elapsed is unavailable. No additional training occurred after the SAC lock."
+  },
+  "note": "This ledger starts the v12 recovery cycle; historical v11 training is not charged to the new training cap. R0 evaluation and diagnostics are charged to the overall local-task cap. Subprocess wall time is summed from observed tool runtimes; full interactive task elapsed time was not separately sampled at launch."
+}
